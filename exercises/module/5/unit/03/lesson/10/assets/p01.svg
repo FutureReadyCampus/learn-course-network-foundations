@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 256" role="img" font-family="Pretendard, 'Noto Sans KR', -apple-system, 'Segoe UI', sans-serif" fill="#292929">
-  <title>자동 조치만 되돌리고 기존 잠금은 유지한 이유</title>
-  <desc>자동 조치를 되돌릴 때 기존 잠금도 풀릴 수 있음. 조치 전후를 비교해 바뀐 상태만 복구. 처음부터 잠겨 있던 계정의 잠금을 유지함.</desc>
-  <text x="20" y="35" font-size="20" font-weight="700">자동 조치만 되돌리고 기존 잠금은 유지한 이유</text>
+  <title>자동 조치를 되돌릴 때 기존 잠금을 유지하는 이유</title>
+  <desc>두 계정의 조치 전 잠금 상태. 기록의 before와 after 비교. 단계 5의 최종 잠금 목록를 차례로 확인합니다.</desc>
+  <text x="20" y="35" font-size="20" font-weight="700">자동 조치를 되돌릴 때 기존 잠금을 유지하는 이유</text>
   <rect x="20" y="60" width="680" height="52" rx="8" fill="#f1f1ef" stroke="#dededb"/>
   <text x="36" y="92" font-size="16" font-weight="700">관찰한 문제</text>
-  <text x="204" y="92" font-size="16">자동 조치를 되돌릴 때 기존 잠금도 풀릴 수 있음</text>
+  <text x="204" y="92" font-size="16">두 계정의 조치 전 잠금 상태</text>
   <rect x="20" y="122" width="680" height="52" rx="8" fill="#e6eefb" stroke="#2f6fd0"/>
   <text x="36" y="154" font-size="16" font-weight="700">확인한 기준</text>
-  <text x="204" y="154" font-size="16">조치 전후를 비교해 바뀐 상태만 복구</text>
+  <text x="204" y="154" font-size="16">기록의 before와 after 비교</text>
   <rect x="20" y="184" width="680" height="52" rx="8" fill="#e4f3ea" stroke="#1f7a4a"/>
   <text x="36" y="216" font-size="16" font-weight="700">다시 확인한 결과</text>
-  <text x="204" y="216" font-size="16">처음부터 잠겨 있던 계정의 잠금을 유지함</text>
+  <text x="204" y="216" font-size="16">단계 5의 최종 잠금 목록</text>
 </svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" font-family="Pretendard, 'Noto Sans KR', -apple-system, 'Segoe UI', sans-serif">
-<title>오늘 한 일과 파일을 확인하고, git status 로 살핀 뒤 보고서를 채우고 깃허브에 올린다</title>
-<desc>마무리 순서도다. 오늘 한 일 다섯 가지 확인, soar_response 폴더의 파일 확인, network-study-notes 으로 옮겨 git status 확인, 보고서 마무리 칸 채우기, git add · commit · push, 브라우저에서 확인 순서다. .env 가 보이면 멈춘다.</desc>
+<title>오늘 한 일과 파일을 확인하고, git status 로 올릴 파일을 살핀 뒤 깃허브에 올린다</title>
+<desc>마무리 순서도다. 오늘 한 일 다섯 가지 확인, soar_response 폴더의 파일 확인, network-study-notes 으로 옮겨 git status 와 공개할 파일 확인, git add · commit · push, 브라우저에서 확인 순서다. .env 가 보이면 멈춘다.</desc>
 <defs><marker id="a-p05" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666660"/></marker></defs>
 <text x="20" y="32" font-size="19" fill="#292929" font-weight="700">이번 Unit 마무리 · 깃허브에 올리기</text>
 <rect x="20" y="56" width="320" height="70" rx="8" fill="#e6eefb" stroke="#2f6fd0" stroke-width="1.5"/>
@@ -10,7 +10,7 @@
 <rect x="20" y="166" width="320" height="70" rx="8" fill="#f8e8e3" stroke="#e0442e" stroke-width="1.5"/>
 <text y="195.8" font-size="15" fill="#292929" text-anchor="middle"><tspan x="180.0" dy="0" font-weight="700">3. cd .. → git status</tspan><tspan x="180.0" dy="21.0">.env · .venv 가 보이면 멈춤</tspan></text>
 <rect x="380" y="166" width="320" height="70" rx="8" fill="#fbf0dc" stroke="#9a6200" stroke-width="1.5"/>
-<text y="195.8" font-size="15" fill="#292929" text-anchor="middle"><tspan x="540.0" dy="0" font-weight="700">4. 보고서 마무리 (가)</tspan><tspan x="540.0" dy="21.0">올리기 전에 채운다</tspan></text>
+<text y="195.8" font-size="15" fill="#292929" text-anchor="middle"><tspan x="540.0" dy="0" font-weight="700">4. 공개할 파일 확인</tspan><tspan x="540.0" dy="21.0">연습 파일인지 본다</tspan></text>
 <rect x="20" y="276" width="320" height="70" rx="8" fill="#e4f3ea" stroke="#1f7a4a" stroke-width="1.5"/>
 <text y="305.8" font-size="15" fill="#292929" text-anchor="middle"><tspan x="180.0" dy="0" font-weight="700">5. git add · commit · push</tspan><tspan x="180.0" dy="21.0">거절되면 git pull --no-rebase</tspan></text>
 <rect x="380" y="276" width="320" height="70" rx="8" fill="#ffffff" stroke="#dededb" stroke-width="1.5"/>

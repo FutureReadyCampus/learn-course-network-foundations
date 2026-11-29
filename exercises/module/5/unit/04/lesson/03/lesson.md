@@ -269,7 +269,6 @@ print("--- 단계 4: fp_results.json 에", len(results), "건 · fp_state_after.
 - [ ] `python exercise4-2_run.py` 를 실행해 걸린 시간 `25 분` · `5 분` 과 `dami 는 아직 잠김: True` 가 나왔다
 <!-- /checklist -->
 
-5. 실행 결과에서 선택한 글감의 근거를 찾아 초안의 ‘검증 결과’에 메모합니다.
 
 <!-- answer: 10|실습 4-2 정답 -->
 

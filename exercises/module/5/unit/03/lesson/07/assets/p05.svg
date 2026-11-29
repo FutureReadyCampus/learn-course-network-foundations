@@ -24,7 +24,7 @@
 <text x="580.0" y="142.2" font-size="15" fill="#292929" text-anchor="middle">2 · git status</text>
 <line x1="580" y1="159" x2="580" y2="176" stroke="#666660" stroke-width="2" marker-end="url(#a-p05)"/>
 <rect x="460" y="180" width="240" height="44" rx="8" fill="#fbf0dc" stroke="#9a6200" stroke-width="1.5"/>
-<text x="580.0" y="207.2" font-size="15" fill="#292929" text-anchor="middle">3 · 보고서 응용 칸</text>
+<text x="580.0" y="207.2" font-size="15" fill="#292929" text-anchor="middle">3 · 응용 결과 확인</text>
 <line x1="580" y1="224" x2="580" y2="241" stroke="#666660" stroke-width="2" marker-end="url(#a-p05)"/>
 <rect x="460" y="245" width="240" height="44" rx="8" fill="#ffffff" stroke="#dededb" stroke-width="1.5"/>
 <text x="580.0" y="272.2" font-size="15" fill="#292929" text-anchor="middle">4 · git add · commit · push</text>
