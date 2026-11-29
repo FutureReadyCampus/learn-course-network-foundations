@@ -135,7 +135,7 @@ False
 <h3><code>conditional.py</code></h3>
 
 ```python exercise
-from config_loader import load_json                              # M3 Unit 1에서 만든 안전한 설정 읽기 함수를 불러온다
+from config_loader import load_json                              # Lab 1 Unit 1에서 만든 안전한 설정 읽기 함수를 불러온다
 from policy import evaluate_access                               # 실습 1-3의 기본 판정 함수를 불러온다
 
 

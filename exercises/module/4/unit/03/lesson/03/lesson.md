@@ -18,7 +18,7 @@ source:
 > A사 보안 팀장이 보낸 메시지입니다:
 > 「11/2 에 판정 서버가 요청을 거절한 기록이 9건 있습니다. 판정 서버는 사용자가 누른 기능을 허용할지 정하는 서버입니다. 로그에는 `실패` 라고만 적혀 있어서 왜 거절했는지 알 수 없고, 9건을 하나씩 열어 볼 시간도 없습니다.
 >
-> 같은 사람이 여러 번 거절당한 기록부터 확인하고 싶습니다. Module 3에서 만든 권한 규칙으로 거절 이유도 붙여 주세요. 퇴사한 사람의 계정이면 가장 먼저 알려 주세요. 거절이 전부 문제는 아니니 공격이라고 단정하지는 말아 주세요.」
+> 같은 사람이 여러 번 거절당한 기록부터 확인하고 싶습니다. Lab 1에서 만든 권한 규칙으로 거절 이유도 붙여 주세요. 퇴사한 사람의 계정이면 가장 먼저 알려 주세요. 거절이 전부 문제는 아니니 공격이라고 단정하지는 말아 주세요.」
 > - **왜 중요한가**: <mark>거절 이유를 알아야 퇴사한 계정을 정리할지, 서버 설정을 확인할지 정할 수 있습니다.</mark>
 > - **이 실습에서 하는 일**: 대부분은 미리 채워 두었고, 직접 쓰는 곳은 세 줄(① ~ ③)입니다.
 
@@ -26,7 +26,7 @@ source:
 
 1. 판정 서버는 요청을 거절할 때마다 `실패` 로 기록합니다. 실습 2-3 에서는 웹 서버의 로그인 실패를 확인했습니다. 이번 실습에서는 **판정 서버 로그**의 거절 기록을 확인합니다.
 2. 이번 실습에서 먼저 확인할 거절은 <mark>**한 사용자가 3번 이상 거절당한 기록**</mark>입니다. 질문은 이것 하나입니다.
-3. Module 3의 권한 규칙(`check_permission`)으로 같은 요청을 다시 판정하면 **거절 이유**가 나옵니다. <mark>이유에 따라 할 일이 다릅니다.</mark>
+3. Lab 1의 권한 규칙(`check_permission`)으로 같은 요청을 다시 판정하면 **거절 이유**가 나옵니다. <mark>이유에 따라 할 일이 다릅니다.</mark>
 
 | 거절 이유 | 뜻 | 할 일 | 순서 |
 |---|---|---|---|
@@ -62,7 +62,7 @@ source:
 | 18:20 | seoyeon | `SALES:CHANGE` | 2번 | 아니오 |
 
 - 먼저 확인할 기록은 **7개**(gaeun 3 + dami 4)이고, seoyeon 의 2건만 빠집니다.
-- 7개를 Module 3 규칙으로 판정하면 dami 는 「퇴사한 계정」으로 1순위, gaeun 은 「허용」으로 3순위입니다. dami 는 `users.json` 에서 `employed` 가 `false` 이고, gaeun 의 역할 `account_admin` 은 `roles.json` 에 `ACCOUNT:CHANGE` 권한이 있기 때문입니다.
+- 7개를 Lab 1 규칙으로 판정하면 dami 는 「퇴사한 계정」으로 1순위, gaeun 은 「허용」으로 3순위입니다. dami 는 `users.json` 에서 `employed` 가 `false` 이고, gaeun 의 역할 `account_admin` 은 `roles.json` 에 `ACCOUNT:CHANGE` 권한이 있기 때문입니다.
 - 이 판정은 거절이 규칙대로였는지 확인하는 것이고, **공격이라고 확정하는 것이 아닙니다.**
 
 <h2>판다스 문법 상자 — 목록에 있는 사용자인지 <code>isin</code></h2>
@@ -216,7 +216,7 @@ print(names)                # 이름 리스트를 출력한다
 - **지금은**: <mark>판정 서버의 거절 9건을 하나씩 읽어야 하고, 어느 것이 급한지 알 수 없습니다</mark>.
 - **그래서 만드는 것**: `access_detection.py` 입니다.
   - 실패가 3번 이상 반복된 사용자의 이벤트를 고릅니다.
-  - 고른 이벤트를 Module 3 `check_permission` 으로 다시 판정해 이유를 알아냅니다.
+  - 고른 이벤트를 Lab 1 `check_permission` 으로 다시 판정해 이유를 알아냅니다.
   - 이유로 순서를 정합니다.
 - **실행하면**: <mark>단계 1: 서버 실패 이벤트 수, 단계 2: 먼저 확인할 이벤트 수, 단계 3: 순서대로 이벤트가 한 줄씩 나옵니다.</mark>
 - **현업에서는**: 같은 계정의 요청이 반복해서 거절되면 먼저 확인할 근거가 됩니다. 이유별로 순서를 정해 두면 퇴사자 계정처럼 급한 것을 빠뜨리지 않고, 서버 설정 문제는 따로 점검합니다.
@@ -230,7 +230,7 @@ print(names)                # 이름 리스트를 출력한다
 
 ```python exercise
 import pandas as pd                                   # 판다스를 pd 라는 짧은 이름으로 불러온다
-from rbac import check_permission                     # Module 3에서 만든 권한 판정 함수를 불러온다
+from rbac import check_permission                     # Lab 1에서 만든 권한 판정 함수를 불러온다
 
 EVENTS_PATH = "normalized_events.json"                # 읽을 정규화 이벤트 파일 이름
 REPEAT_LIMIT = 3                                      # 한 사용자의 실패가 이 횟수 이상이면 먼저 확인한다
@@ -278,7 +278,7 @@ def pick_suspicious(server_failures):                 # 서버 실패 표를 받
 
 
 def judge_failure(user, action):                      # 사용자와 행동을 받는 함수
-    """서버가 거절한 요청을 Module 3 권한 규칙으로 다시 판정해 이유와 우선순위를 리턴한다.
+    """서버가 거절한 요청을 Lab 1 권한 규칙으로 다시 판정해 이유와 우선순위를 리턴한다.
     거절이 규칙대로인지 확인할 때 쓴다.
     """
     parts = action.split(":")                         # ":" 로 나눠 두 조각의 리스트로 만든다 ("SALES:QUERY" → ["SALES", "QUERY"])
@@ -294,11 +294,11 @@ def judge_failure(user, action):                      # 사용자와 행동을 �
 
 - 주석 줄은 그대로 두고, **각 주석 바로 아래의 빈 줄**에 씁니다. ① ~ ③ 은 모두 함수 안이라 앞에 공백 4개(4칸)입니다.
 - 뒤 조각을 `action` 이 아니라 `permission_action` 에 담는 것은 `action` 이라는 이름이 이미 `"SALES:QUERY"` 전체를 담고 있기 때문입니다.
-- `PRIORITY.get(reason, 4)` 는 키가 딕셔너리에 없으면 기본값 4 를 돌려줍니다(Module 3 실습 1-3 의 `counts.get(키, 0)` 과 같은 모양).
+- `PRIORITY.get(reason, 4)` 는 키가 딕셔너리에 없으면 기본값 4 를 돌려줍니다(Lab 1 실습 1-3 의 `counts.get(키, 0)` 과 같은 모양).
 
 <h2>문법 상자 · ③ 의 모양 (예시 값 · 읽기만 합니다)</h2>
 
-`check_permission` 은 값 두 개를 함께 돌려주므로, `=` 왼쪽에 이름 두 개를 쉼표로 적어 나눠 받습니다(Module 3 실습 1-2).
+`check_permission` 은 값 두 개를 함께 돌려주므로, `=` 왼쪽에 이름 두 개를 쉼표로 적어 나눠 받습니다(Lab 1 실습 1-2).
 
 ```python
 is_allowed, reason = check_permission("dami", "SALES", "QUERY")  # 판정 결과와 이유를 나눠 받는다
@@ -349,7 +349,7 @@ print("--- 단계 2: 먼저 확인할 실패 이벤트", suspicious_count, "개"
 suspicious_list = suspicious.to_dict("records")              # 표를 이벤트 딕셔너리 리스트로 바꾼다
 judged_list = []                                             # 판정 결과를 담을 빈 리스트
 for event in suspicious_list:                                # 이벤트를 하나씩 꺼낸다
-    reason, priority = judge_failure(event["user"], event["action"])  # Module 3 규칙으로 다시 판정한다
+    reason, priority = judge_failure(event["user"], event["action"])  # Lab 1 규칙으로 다시 판정한다
     judged = {"priority": priority, "reason": reason, "event": event}  # 순서 · 이유 · 이벤트를 딕셔너리로 만든다
     judged_list.append(judged)                               # 판정 결과를 리스트에 추가한다
 
@@ -386,7 +386,7 @@ for priority in [1, 2, 3]:                                   # 우선순위대�
 
 5. 다음 질문으로 실습 결과를 점검합니다.
    - [핵심 질문] 실행한 출력을 보고, 서버 실패 수와 먼저 확인할 이벤트 수, 1순위 사용자를 적어 주세요.
-   - [핵심 판단 근거] ① dami 의 실패 4개는 Module 3 규칙으로 어떤 이유로 판정됐고, 왜 1순위일까요? ② gaeun 의 실패 3개는 규칙으로는 「허용」인데 서버가 거절했습니다. 공격이라고 확정할 수 있는지 적고, 먼저 무엇을 확인해야 하는지 적어 주세요.
+   - [핵심 판단 근거] ① dami 의 실패 4개는 Lab 1 규칙으로 어떤 이유로 판정됐고, 왜 1순위일까요? ② gaeun 의 실패 3개는 규칙으로는 「허용」인데 서버가 거절했습니다. 공격이라고 확정할 수 있는지 적고, 먼저 무엇을 확인해야 하는지 적어 주세요.
 
 **확인** — 단계 1 이 `9 개`, 단계 2 가 `7 개` 이고, 단계 3 의 일곱 줄 중 앞의 네 줄이 `1 퇴사한 계정 dami …`, 뒤의 세 줄이 `3 규칙은 허용인데 서버가 거절 gaeun …` 이면 성공입니다. 안 나오면 하단 바의 ‘정답 보기’로 연 해설의 출력과 맞춰 봅니다.
 
@@ -398,7 +398,7 @@ for priority in [1, 2, 3]:                                   # 우선순위대�
 |---|---|
 | 센 결과의 왼쪽 이름(인덱스) | `repeated_names = repeated_users.index` |
 | 리스트 안에 있는지 | `is_repeated_user = users.isin(repeated_names)` |
-| Module 3 규칙으로 판정 | `is_allowed, reason = check_permission(user, resource, permission_action)` |
+| Lab 1 규칙으로 판정 | `is_allowed, reason = check_permission(user, resource, permission_action)` |
 | 순서 (미리 채움) | `priority = PRIORITY.get(reason, 4)` |
 
 ---
@@ -410,7 +410,7 @@ for priority in [1, 2, 3]:                                   # 우선순위대�
 <h2>1. 오늘 한 일 확인</h2>
 
 1. 웹 서버 요청을 분마다 세고, 평소 평균의 3배(6.0번) 이상인 분을 찾았다 (실습 3-1)
-2. 판정 서버 거절 9건 중 반복된 7건을 Module 3 의 `check_permission` 으로 다시 판정하고, 이유로 순서를 정했다 (실습 3-2)
+2. 판정 서버 거절 9건 중 반복된 7건을 Lab 1의 `check_permission` 으로 다시 판정하고, 이유로 순서를 정했다 (실습 3-2)
 
 <h2>2. 파일 확인</h2>
 

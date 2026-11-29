@@ -35,14 +35,14 @@ pwd
 VS Code에서 저장소 `network-study-notes`를 엽니다. 블로그를 처음 설정한다면 [GitHub Pages 설정 안내](__SITE__/exercises/module/3/unit/1/lesson/1/page/4)를 먼저 따라 하세요.
 
 1. 저장소 바로 아래에 `_posts` 폴더를 만듭니다. 이미 있으면 그 폴더를 엽니다.
-2. **New File**을 누르고 `2026-11-20-m3-u2-request-review.md`처럼 이름을 짓습니다. 앞의 날짜는 오늘 날짜로 바꿉니다. 이번 유닛 글이 이미 있으면 그 파일을 이어 씁니다.
+2. **New File**을 누르고 `2026-11-20-request-review.md`처럼 이름을 짓습니다. 앞의 날짜는 오늘 날짜로 바꿉니다. 이번 유닛 글이 이미 있으면 그 파일을 이어 씁니다.
 3. 새 파일에만 아래 틀을 복사하고 `date`를 파일명의 날짜와 맞춥니다. `published: false`는 초안을 블로그 목록에서 숨깁니다. GitHub에 올린 원본은 저장소에서 읽을 수 있으니 실습 데이터만 씁니다.
 
 <pre class="copyable"><code>---
 layout: post
 title: "승인된 요청과 반려된 요청에서 어떤 값이 달랐나요?"
 date: 2026-11-20
-module: 3
+lab: 1
 unit: 2
 published: false
 ---

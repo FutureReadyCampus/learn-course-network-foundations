@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img">
-<title>Module 4 탐지 결과 5건을 엔진으로 처리한 로그: 자동 실행 2건 · 조치 없음 3건</title>
+<title>Lab 2 탐지 결과 5건을 엔진으로 처리한 로그: 자동 실행 2건 · 조치 없음 3건</title>
 <desc>unit05_risk_scores.json 의 5건을 알림 INC-501 ~ INC-505 로 바꿔 run_all 로 처리한 로그입니다. dami 잠금과 198.51.100.90 차단 두 건이 자동 실행이고 나머지 세 건은 조치 없음이며 티켓은 5장입니다. 실습 5-2가 두 번째 로그로 읽습니다.</desc>
 <defs><marker id="a-p02" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#666660"/></marker></defs>
 <g font-family="Pretendard, &#x27;Noto Sans KR&#x27;, -apple-system, &#x27;Segoe UI&#x27;, sans-serif">
 <text x="20" y="32" font-size="19" fill="#292929" text-anchor="start" font-weight="700">risk_engine_log.json 에 들어 있는 것</text>
 <rect x="20" y="56" width="170" height="84" rx="8" fill="#f1f1ef" stroke="#dededb" stroke-width="1.5"/>
-<text x="105" y="86" font-size="14" fill="#292929" text-anchor="middle" font-weight="700">Module 4</text>
+<text x="105" y="86" font-size="14" fill="#292929" text-anchor="middle" font-weight="700">Lab 2</text>
 <text x="105" y="105" font-size="14" fill="#292929" text-anchor="middle">unit05_risk</text>
 <text x="105" y="124" font-size="14" fill="#292929" text-anchor="middle">_scores.json 5건</text>
 <line x1="192" y1="98" x2="218" y2="98" stroke="#666660" stroke-width="2" marker-end="url(#a-p02)"/>

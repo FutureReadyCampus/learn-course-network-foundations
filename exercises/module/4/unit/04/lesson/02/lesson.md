@@ -8,7 +8,7 @@ render: markdown
 
 ## 핵심 실습에 필요한 입력
 
-실습 4-1은 서버 로그에서 Module 3 Unit 3 실습 3-2의 탐지 결과를 가져오고, 아래 여섯 신호를 고정 시나리오 입력으로 함께 점수화합니다. 이 여섯 신호는 선택 응용에서 생성하는 결과가 아닙니다. 지정된 시나리오 행을 입력으로 미리 정리한 것으로, 각 행에 근거 위치를 설명해 두었습니다.
+실습 4-1은 서버 로그에서 Lab 2 Unit 3 실습 3-2의 탐지 결과를 가져오고, 아래 여섯 신호를 고정 시나리오 입력으로 함께 점수화합니다. 이 여섯 신호는 선택 응용에서 생성하는 결과가 아닙니다. 지정된 시나리오 행을 입력으로 미리 정리한 것으로, 각 행에 근거 위치를 설명해 두었습니다.
 
 `anomaly_detection` 폴더에 **`risk_inputs.json`** 파일을 만들고 아래 내용을 붙여 넣습니다. `entity` 와 `rule` 은 점수 계산에 쓰고, `origin` 과 `evidence` 는 시나리오 입력의 출처를 이해하기 위한 설명입니다.
 
@@ -63,11 +63,11 @@ render: markdown
 
 시작하기 레슨의 확인에서 `Unit 3 파일 정상 57` 이 나왔다면 **이 페이지는 건너뜁니다.** Unit 3 실습 3-2에서 직접 만든 파일을 그대로 씁니다.
 
-`No module named 'access_detection'` 이나 `ImportError` 가 나왔다면 `anomaly_detection` 폴더에 **`access_detection.py`** 를 만들고 아래 내용을 붙여 넣습니다. Unit 3 실습 3-2의 완성본입니다. 판정 서버가 거절한 요청 가운데 3번 이상 반복된 사용자를 고르고, Module 3에서 만든 권한 판정 `check_permission` 으로 다시 판정해 이유를 붙입니다.
+`No module named 'access_detection'` 이나 `ImportError` 가 나왔다면 `anomaly_detection` 폴더에 **`access_detection.py`** 를 만들고 아래 내용을 붙여 넣습니다. Unit 3 실습 3-2의 완성본입니다. 판정 서버가 거절한 요청 가운데 3번 이상 반복된 사용자를 고르고, Lab 1에서 만든 권한 판정 `check_permission` 으로 다시 판정해 이유를 붙입니다.
 
 ```python
 import pandas as pd                                   # 판다스를 pd 라는 짧은 이름으로 불러온다
-from rbac import check_permission                     # Module 3(접근통제)에서 만든 권한 판정 함수를 불러온다
+from rbac import check_permission                     # Lab 1(접근통제)에서 만든 권한 판정 함수를 불러온다
 
 EVENTS_PATH = "normalized_events.json"                # 읽을 정규화 이벤트 파일 이름
 REPEAT_LIMIT = 3                                      # 한 사용자의 실패가 이 횟수 이상이면 먼저 확인한다
@@ -111,14 +111,14 @@ def pick_suspicious(server_failures):                 # 서버 실패 표를 받
 
 
 def judge_failure(user, action):                      # 사용자와 행동을 받는 함수
-    """서버가 거절한 요청을 Module 3(접근통제) 권한 규칙으로 다시 판정해 이유와 우선순위를 리턴한다.
+    """서버가 거절한 요청을 Lab 1(접근통제) 권한 규칙으로 다시 판정해 이유와 우선순위를 리턴한다.
     거절이 규칙대로인지 확인할 때 쓴다.
     """
     parts = action.split(":")                         # ":" 로 나눠 두 조각의 리스트로 만든다
     resource = parts[0]                               # 첫 번째 조각이 자원이다
     permission_action = parts[1]                      # 두 번째 조각이 행위이다
 
-    is_allowed, reason = check_permission(user, resource, permission_action)  # Module 3(접근통제) 판정 결과를 허용 여부와 이유로 나눠 받는다
+    is_allowed, reason = check_permission(user, resource, permission_action)  # Lab 1(접근통제) 판정 결과를 허용 여부와 이유로 나눠 받는다
     priority = PRIORITY.get(reason, 4)                # 이유의 우선순위를 꺼낸다(없으면 4)
     return reason, priority                           # 판정 이유와 우선순위를 리턴한다
 ```

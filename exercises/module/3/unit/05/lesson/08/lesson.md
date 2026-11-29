@@ -8,7 +8,7 @@ render: markdown
 
 ## 질문 하나 고르기
 
-`_posts`에서 실습 전에 만든 M3 Unit 5 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/module/3/unit/5/lesson/7/page/1)에서 시작합니다.
+`_posts`에서 실습 전에 만든 Lab 1 Unit 5 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/module/3/unit/5/lesson/7/page/1)에서 시작합니다.
 
 1. 퇴사자 계정 점검에서 어떤 값 때문에 점검에 실패했나요?
 2. 점검에 걸린 계정을 조사할 때 어떤 파일부터 확인할까요?
@@ -40,7 +40,7 @@ render: markdown
 
 글과 코드에서 비밀키, 개인정보, 실제 서비스 로그를 확인합니다. 초안의 `published: false` 줄을 지우고 저장하세요. 이미 공개한 글의 파일명과 날짜는 유지합니다.
 
-**Module 3 대표 글 고르기.** 다섯 편 가운데 질문과 근거가 가장 잘 연결된 글 하나를 엽니다. 머리말의 두 `---` 사이에 아래 두 줄을 넣고 요약을 내 결과로 바꿉니다. 이 모듈에서 이미 다른 대표 글을 골랐다면 그 글의 `featured: true`를 지웁니다.
+**Lab 1 대표 글 고르기.** 다섯 편 가운데 질문과 근거가 가장 잘 연결된 글 하나를 엽니다. 머리말의 두 `---` 사이에 아래 두 줄을 넣고 요약을 내 결과로 바꿉니다. 이 Lab에서 이미 다른 대표 글을 골랐다면 그 글의 `featured: true`를 지웁니다.
 
 <pre class="copyable"><code>featured: true
 summary: "어떤 문제를 살펴봤고 무엇을 확인했는지 한 문장으로 씁니다."</code></pre>
@@ -52,7 +52,7 @@ python check_publish.py
 git status --short
 git add _posts/ access_control/
 git diff --cached --stat
-git commit -m "Publish M3 Unit 5 practice post"
+git commit -m "Publish Lab 1 Unit 5 practice post"
 git push
 ```
 
@@ -61,5 +61,5 @@ GitHub Pages의 **전체 글**에서 제목을 누르고 본문과 코드 링크
 <!-- checklist -->
 - [ ] 독자가 제목에서 질문을, 본문에서 직접 확인한 근거를 찾을 수 있다
 - [ ] 공개한 글을 열어 본문과 근거를 확인했다
-- [ ] 블로그 홈의 대표 글에서 이번 모듈의 한 편과 요약을 확인했다
+- [ ] 블로그 홈의 대표 글에서 이번 Lab의 한 편과 요약을 확인했다
 <!-- /checklist -->

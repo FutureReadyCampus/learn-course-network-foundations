@@ -83,7 +83,7 @@ ls config
 
 **4. 이어지는 곳**
 
-1. `req_create.py` 의 요청서 모양(`id` · `user` · `permission` · `status` …)과 상태 이름(`reviewing` · `approved` · `rejected` · `granted`)은 Module 3 끝까지 같은 뜻으로 씁니다.
+1. `req_create.py` 의 요청서 모양(`id` · `user` · `permission` · `status` …)과 상태 이름(`reviewing` · `approved` · `rejected` · `granted`)은 Lab 1 끝까지 같은 뜻으로 씁니다.
 2. 다음 Unit 3(권한 점검하기)에서는 이렇게 준 권한 가운데 오래 쓰이지 않는 것을 찾습니다.
 
 **확인** — 깃허브의 `access_control` 폴더에 2번 표의 파일이 모두 보이고 `.env` 가 없으면 성공입니다. 안 보이는 파일이 있으면 `git status` 를 다시 쳐서 그 파일이 빨간 목록에 남아 있는지 보고 4번을 다시 합니다.

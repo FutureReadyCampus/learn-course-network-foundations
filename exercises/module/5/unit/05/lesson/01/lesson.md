@@ -18,7 +18,7 @@ Unit 1 ~ 4에서는 플레이북 찾기(Unit 1) · 계정 잠금과 IP 차단(Un
 |---|---|---|
 | 1. 시작하기 | 15분 | 이 레슨을 읽고 앞 Unit 파일과 알림 파일을 준비 |
 | 2. 블로그 초안 준비 | 5분 | 「블로그 초안 준비」에서 블로그 초안 만들기 |
-| 3. 핵심 실습 | 약 110분 | 실습 5-1 · Module 4 로그 입력 준비 · 실습 5-2 |
+| 3. 핵심 실습 | 약 110분 | 실습 5-1 · Lab 2 로그 입력 준비 · 실습 5-2 |
 | 4. 포트폴리오 기록 | 20분 | 승인 결정을 다시 계산한 이유를 같은 글에서 설명하기 |
 | 5. 선택 과제 | 남는 시간 | 응용 5-1은 원할 때만 진행 |
 
@@ -33,22 +33,22 @@ Unit 1 ~ 4에서는 플레이북 찾기(Unit 1) · 계정 잠금과 IP 차단(Un
 
 - 실습 5-1의 `soar_engine.py` 는 160줄이 넘게 길지만, 대부분 미리 채워 두었습니다. 붙여 넣고 두 줄만 씁니다.
 
-**실습 5-2의 고정 시나리오 입력** — Module 4 탐지 결과 다섯 건을 엔진으로 처리한 `risk_engine_log.json` 을 사용합니다. 블로그 초안 준비 뒤에 있는 전용 입력 레슨에서 준비합니다.
+**실습 5-2의 고정 시나리오 입력** — Lab 2 탐지 결과 다섯 건을 엔진으로 처리한 `risk_engine_log.json` 을 사용합니다. 블로그 초안 준비 뒤에 있는 전용 입력 레슨에서 준비합니다.
 
-**응용 5-1은 여유가 되면 해 보세요.** 핵심 실습 두 개와 글쓰기를 마치고 시간이 남을 때 합니다. 응용 5-1에서는 Module 4가 저장한 탐지 결과 `unit05_risk_scores.json` 을 엔진이 읽는 알림으로 바꾸고 운영 요약을 만듭니다. 핵심 실습의 `risk_engine_log.json` 은 이 변환 과제와 독립된 고정 시나리오 입력이므로, 선택 과제를 건너뛰어도 실습 5-2를 진행할 수 있습니다.
+**응용 5-1은 여유가 되면 해 보세요.** 핵심 실습 두 개와 글쓰기를 마치고 시간이 남을 때 합니다. 응용 5-1에서는 Lab 2가 저장한 탐지 결과 `unit05_risk_scores.json` 을 엔진이 읽는 알림으로 바꾸고 운영 요약을 만듭니다. 핵심 실습의 `risk_engine_log.json` 은 이 변환 과제와 독립된 고정 시나리오 입력이므로, 선택 과제를 건너뛰어도 실습 5-2를 진행할 수 있습니다.
 
-`try:` · `except` 는 Module 4 Unit 5 시작하기에서 「해 보고, 오류가 나면 멈추지 않고 정해 둔 줄을 실행한다」는 뜻으로 한 번 보았습니다. 새로 배우는 문법은 실습 5-1의 `except Exception as error` 하나입니다. 이번 Unit에서는 판다스를 쓰지 않습니다. 코드는 `# ←` 표시가 있는 번호 주석(① · ②) 바로 아래에 쓰고, 들여쓰기(줄 앞의 빈칸)는 주석 끝에 적힌 칸 수(예: `(4칸)`)대로 맞춥니다. 주석은 지우지 않습니다.
+`try:` · `except` 는 Lab 2 Unit 5 시작하기에서 「해 보고, 오류가 나면 멈추지 않고 정해 둔 줄을 실행한다」는 뜻으로 한 번 보았습니다. 새로 배우는 문법은 실습 5-1의 `except Exception as error` 하나입니다. 이번 Unit에서는 판다스를 쓰지 않습니다. 코드는 `# ←` 표시가 있는 번호 주석(① · ②) 바로 아래에 쓰고, 들여쓰기(줄 앞의 빈칸)는 주석 끝에 적힌 칸 수(예: `(4칸)`)대로 맞춥니다. 주석은 지우지 않습니다.
 
 ## 폴더 열고 이전 파일 확인하기
 
-오늘의 작업 폴더는 저장소 `network-study-notes` 안의 Module 5 폴더 `soar_response` 입니다. VS Code 로 저장소 폴더 `network-study-notes` 를 열고, 터미널에서 `soar_response` 로 들어가 작업합니다. 오늘 코드는 앞 Unit 파일을 `import` 로 불러 씁니다. 먼저 `soar_response` 폴더에 아래 파일이 있는지 봅니다.
+오늘의 작업 폴더는 저장소 `network-study-notes` 안의 Lab 3 폴더 `soar_response` 입니다. VS Code 로 저장소 폴더 `network-study-notes` 를 열고, 터미널에서 `soar_response` 로 들어가 작업합니다. 오늘 코드는 앞 Unit 파일을 `import` 로 불러 씁니다. 먼저 `soar_response` 폴더에 아래 파일이 있는지 봅니다.
 
 | 파일 | 만든 곳 | 가져다 쓰는 것 | 쓰는 실습 |
 |---|---|---|---|
 | `incident.py` | Unit 1 실습 1-2 | `load_json` · `save_json` · `match_playbooks` | 실습 5-1 · 실습 5-2 |
 | `config/playbook_registry.json` | Unit 1 실습 1-1 | 플레이북 3개 | 실습 5-1 |
 | `containment_store.py` · `account_actions.py` | Unit 2 실습 2-1 | `new_state` · `lock_account` | 실습 5-1 |
-| `ip_actions.py` | M5 Unit 2 「IP 조치 함수 준비」 레슨 | `block_ip` · `count_users_on_ip` | 실습 5-1 |
+| `ip_actions.py` | Lab 3 Unit 2 「IP 조치 함수 준비」 레슨 | `block_ip` · `count_users_on_ip` | 실습 5-1 |
 | `ip_users.json` | Unit 2 시작하기 | IP 별 사용 계정 | 실습 5-1 |
 | `ticketing.py` | Unit 3 실습 3-2 | `make_ticket` · `NEXT_STEPS` | 실습 5-1 |
 | `config/escalation_rules.json` | Unit 3 시작하기 | 등급별 응답 기한 | 실습 5-1 |
@@ -57,8 +57,8 @@ Unit 1 ~ 4에서는 플레이북 찾기(Unit 1) · 계정 잠금과 IP 차단(Un
 <h2>순서</h2>
 
 1. **[VS Code]** `network-study-notes` 폴더를 오른쪽 클릭 › **Open in Integrated Terminal** 로 터미널을 엽니다.
-   - 터미널 이름 칸에 **bash** 가 보이는지 확인합니다. **powershell** 이 보이면 터미널 오른쪽 위 `+` 옆의 **∨** 를 눌러 **Git Bash** 를 고릅니다(Module 3 Unit 1 시작하기와 같은 방법). 이 과정의 명령은 모두 Git Bash 기준입니다.
-2. **[터미널]** Module 5 폴더로 들어가 파일을 확인합니다. <mark>`ls` 결과에 위 표의 파일과 `config` 가 보이고, `ls config` 결과에 `playbook_registry.json` · `approval_policy.json` · `escalation_rules.json` 이 보이면</mark> 됩니다.
+   - 터미널 이름 칸에 **bash** 가 보이는지 확인합니다. **powershell** 이 보이면 터미널 오른쪽 위 `+` 옆의 **∨** 를 눌러 **Git Bash** 를 고릅니다(Lab 1 Unit 1 시작하기와 같은 방법). 이 과정의 명령은 모두 Git Bash 기준입니다.
+2. **[터미널]** Lab 3 폴더로 들어가 파일을 확인합니다. <mark>`ls` 결과에 위 표의 파일과 `config` 가 보이고, `ls config` 결과에 `playbook_registry.json` · `approval_policy.json` · `escalation_rules.json` 이 보이면</mark> 됩니다.
    ```bash
    pwd
    cd soar_response
@@ -67,7 +67,7 @@ Unit 1 ~ 4에서는 플레이북 찾기(Unit 1) · 계정 잠금과 IP 차단(Un
    ```
    - 명령 풀이: `pwd` 지금 있는 폴더의 위치 확인 · `cd 폴더이름` 그 폴더로 이동 · `ls` 폴더 안의 파일 이름 보기
    - `pwd` 가 이미 `…/soar_response` 로 끝나면 `cd soar_response` 는 건너뜁니다.
-   - `cd soar_response` 에서 `No such file or directory` 가 나오면 Module 5 폴더가 아직 없는 것입니다. `mkdir -p soar_response/config` 를 친 뒤 `cd soar_response` 를 다시 치고, 다음 페이지 「이전 파일이 없을 때」에서 앞 Unit 파일을 모두 만듭니다.
+   - `cd soar_response` 에서 `No such file or directory` 가 나오면 Lab 3 폴더가 아직 없는 것입니다. `mkdir -p soar_response/config` 를 친 뒤 `cd soar_response` 를 다시 치고, 다음 페이지 「이전 파일이 없을 때」에서 앞 Unit 파일을 모두 만듭니다.
 3. **[터미널]** 앞 Unit 파일을 한 번에 불러 봅니다. <mark>`앞 Unit 파일 정상` 이 나오면</mark> 됩니다.
    ```bash
    python - <<'PY'
@@ -353,7 +353,7 @@ def lock_account(user, state, vip_accounts, incident_id, reason):               
 
 <h2><code>ip_actions.py</code></h2>
 
-M5 Unit 2 「IP 조치 함수 준비」 레슨 파일에서 이번 Unit이 쓰는 부분(`block_ip` · `count_users_on_ip` · `DEFAULT_TTL`)만 담았습니다. IP 를 차단하고, 그 IP 를 쓰는 계정 수를 셉니다.
+Lab 3 Unit 2 「IP 조치 함수 준비」 레슨 파일에서 이번 Unit이 쓰는 부분(`block_ip` · `count_users_on_ip` · `DEFAULT_TTL`)만 담았습니다. IP 를 차단하고, 그 IP 를 쓰는 계정 수를 셉니다.
 
 ```python
 from containment_store import make_record             # 기록 한 건을 만드는 함수를 불러온다

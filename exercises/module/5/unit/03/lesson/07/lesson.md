@@ -211,7 +211,7 @@ print("--- 단계 4: 파일에 저장된 티켓", len(saved), "장")            
 <h2>순서</h2>
 
 1. **[터미널]** 먼저 알림 서버와 알림 보내기에 쓰는 도구를 설치합니다. 이미 설치했다면 바로 다음 번호로 갑니다.
-   - Module 4에서 가상환경(`.venv`)을 만들어 썼다면, 설치 전에 이 터미널에서 `source ../.venv/Scripts/activate` 로 켭니다. `.venv` 는 `soar_response` 의 한 단계 위인 `network-study-notes` 에 있습니다. 켜지면 줄 앞에 `(.venv)` 가 붙습니다. 가상환경을 쓰지 않았다면 건너뜁니다.
+   - Lab 2에서 가상환경(`.venv`)을 만들어 썼다면, 설치 전에 이 터미널에서 `source ../.venv/Scripts/activate` 로 켭니다. `.venv` 는 `soar_response` 의 한 단계 위인 `network-study-notes` 에 있습니다. 켜지면 줄 앞에 `(.venv)` 가 붙습니다. 가상환경을 쓰지 않았다면 건너뜁니다.
    ```bash
    python -m pip install flask requests
    ```

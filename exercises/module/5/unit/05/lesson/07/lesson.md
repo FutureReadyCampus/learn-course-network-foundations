@@ -18,7 +18,7 @@ VS Code에서 저장소 `network-study-notes`를 엽니다. 블로그를 처음 
 layout: post
 title: "저장된 요청으로 승인 결정을 다시 계산하는 이유"
 date: 2026-11-20
-module: 5
+lab: 3
 unit: 5
 published: false
 ---

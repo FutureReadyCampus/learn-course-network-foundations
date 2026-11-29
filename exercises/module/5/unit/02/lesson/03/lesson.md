@@ -277,7 +277,7 @@ def finish_decision(item, decision, state, action_log):                         
 cd ..
 git status
 git add soar_response/ip_actions.py soar_response/audit.py soar_response/approvals.py
-git commit -m "Add M5 Unit 2 reusable response helpers"
+git commit -m "Add Lab 3 Unit 2 reusable response helpers"
 git push
 cd soar_response
 ```

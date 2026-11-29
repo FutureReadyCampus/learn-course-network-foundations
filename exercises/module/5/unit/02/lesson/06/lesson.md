@@ -13,7 +13,7 @@ source:
 
 ## 이번 의뢰: 티켓 서비스 장애
 
-> **선택 응용입니다.** 핵심 실습과 포트폴리오 기록 뒤에 진행합니다. M5 Unit 1의 `routing.py` · `safe_runner.py`, 함수 준비 레슨의 `audit.py` · `approvals.py`, 이 Unit의 `decisions.json` 을 씁니다. 응용 2-1 을 건너뛰었다면 그 레슨에서 `decisions.json` 만 만들어 옵니다. 이 응용을 건너뛰어도 Unit 3의 핵심 흐름을 따라갈 수 있습니다.
+> **선택 응용입니다.** 핵심 실습과 포트폴리오 기록 뒤에 진행합니다. Lab 3 Unit 1의 `routing.py` · `safe_runner.py`, 함수 준비 레슨의 `audit.py` · `approvals.py`, 이 Unit의 `decisions.json` 을 씁니다. 응용 2-1 을 건너뛰었다면 그 레슨에서 `decisions.json` 만 만들어 옵니다. 이 응용을 건너뛰어도 Unit 3의 핵심 흐름을 따라갈 수 있습니다.
 
 > **오늘 들어온 일**
 >
@@ -30,7 +30,7 @@ source:
 |---|---|---|
 | 잠깐 생긴 오류만 다시 시도한다 | 권한이 없다는 오류는 몇 번을 해도 같은 결과다 | 연결 오류(`ConnectionError`)가 날 때만 다시 시도한다 |
 | 최대 횟수를 정한다 | 서비스가 계속 멈춰 있어도 끝없이 반복하지 않는다 | 처음 시도를 포함해 `MAX_TRIES` 3번 |
-| 다시 해도 안전해야 한다 | 같은 계정을 두 번 잠그면 안 된다 | `safe_run_action`(M5 Unit 1 응용 준비 레슨의 `safe_runner.py`, 응용 1-2 에서 다룸)이 이미 잠긴 계정은 건너뛴다 |
+| 다시 해도 안전해야 한다 | 같은 계정을 두 번 잠그면 안 된다 | `safe_run_action`(Lab 3 Unit 1 응용 준비 레슨의 `safe_runner.py`, 응용 1-2 에서 다룸)이 이미 잠긴 계정은 건너뛴다 |
 | 끝내 실패하면 숨기지 않는다 | — | 실패를 기록하고 담당자 확인 목록에 올린다 |
 
 - 오늘 수업은 <mark>서비스가 요청을 받기 전에 실패하는 경우만 흉내 냅니다.</mark> 실제로는 서비스가 티켓을 이미 만들었는데 「만들었다」는 응답만 우리 프로그램에 도착하지 않는 일도 있습니다. 프로그램은 실패로 알고 같은 요청을 다시 보내므로 티켓이 두 개 만들어질 수 있습니다. 이를 막으려면 같은 요청인지 알아보는 장치가 따로 필요합니다.
@@ -105,7 +105,7 @@ failure_report.py   collect_failures        : 기록에서 「실패」로 시�
 |---|---|
 | Unit 1 실습 1-2 | `incident.py` · `playbook_runner.py` |
 | Unit 1 실습 1-3 | `enrichment.py` |
-| M5 Unit 1 응용 함수 준비 레슨 | `routing.py` · `safe_runner.py` |
+| Lab 3 Unit 1 응용 함수 준비 레슨 | `routing.py` · `safe_runner.py` |
 | Unit 1 시작하기 | `incident_samples.json` · `users_info.json` · `source_ips.json` · `trusted_ips.json` |
 | Unit 1 실습 1-1 | `config/playbook_registry.json` |
 | 이번 Unit 「응용과 Unit 3에 필요한 처리 함수 준비」 레슨 또는 응용 2-1 | `audit.py` · `approvals.py` |
@@ -138,13 +138,13 @@ PY
 실패를 흉내 내고 다시 시도합니다. 직접 쓰는 곳은 1 ~ 3번입니다.
 
 ```python exercise
-from safe_runner import safe_run_action                                            # M5 Unit 1 응용 준비 레슨의 안전한 액션 실행 함수를 불러온다
+from safe_runner import safe_run_action                                            # Lab 3 Unit 1 응용 준비 레슨의 안전한 액션 실행 함수를 불러온다
 
 MAX_TRIES = 3                                                                      # 한 액션을 시도하는 최대 횟수
 
 
 def flaky_run_action(action, incident, state, fail_plan):                          # 액션 · 인시던트 · 연습용 시스템 · 실패 계획을 받는 함수
-    """실패 계획에 이 액션이 앞으로 실패할 횟수가 남아 있으면 연결 오류를 일으키고, 없으면 safe_run_action(M5 Unit 1 응용 준비 레슨)으로 실행한다.
+    """실패 계획에 이 액션이 앞으로 실패할 횟수가 남아 있으면 연결 오류를 일으키고, 없으면 safe_run_action(Lab 3 Unit 1 응용 준비 레슨)으로 실행한다.
     외부 서비스가 잠깐 응답하지 않는 상황을 흉내 낼 때 쓴다.
     """
     key = incident["id"] + "|" + action                                            # 실패 계획에서 찾을 이름 (인시던트 번호 | 액션)
@@ -181,7 +181,7 @@ def run_with_retry(action, incident, state, fail_plan, max_tries):              
 ```python exercise
 from incident import change_status, match_playbooks                             # Unit 1 파일의 함수를 불러온다
 from enrichment import enrich_incident                                          # Unit 1 실습 1-3 : 맥락 붙이기
-from routing import decide_route, apply_route                                   # M5 Unit 1 응용 준비 레슨 : 경로 정하기
+from routing import decide_route, apply_route                                   # Lab 3 Unit 1 응용 준비 레슨 : 경로 정하기
 from approvals import hold_for_approval                                         # 승인 대기가 필요한 알림을 실행하지 않고 담당자에게 넘긴다
 from audit import log_line                                                      # 처리 결과를 감사 기록 한 건으로 만든다
 from retry_runner import run_with_retry, MAX_TRIES                              # 응용 2-2 : 재시도하며 실행하기

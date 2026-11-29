@@ -18,7 +18,7 @@ VS Code에서 저장소 `network-study-notes`를 엽니다. 블로그를 처음 
 layout: post
 title: "자동 조치를 되돌릴 때 기존 잠금을 유지하는 이유"
 date: 2026-11-20
-module: 5
+lab: 3
 unit: 3
 published: false
 ---

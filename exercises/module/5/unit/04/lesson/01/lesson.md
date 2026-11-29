@@ -64,7 +64,7 @@ render: markdown
 |---|---|---|
 | Unit 1 실습 1-2 | `incident.py`(`load_json` · `save_json`) | 모든 실습 |
 | Unit 2 실습 2-1 | `containment_store.py` · `account_actions.py` | 실습 4-2 |
-| M5 Unit 2 「응용과 Unit 3에 필요한 처리 함수 준비」 | `ip_actions.py` | 실습 4-2 |
+| Lab 3 Unit 2 「응용과 Unit 3에 필요한 처리 함수 준비」 | `ip_actions.py` | 실습 4-2 |
 | Unit 3 실습 3-1 | `undo_actions.py` · `rollback.py` | 실습 4-2 |
 
 <h2>순서</h2>

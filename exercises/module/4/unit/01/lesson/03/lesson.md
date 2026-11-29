@@ -45,7 +45,7 @@ source:
 | 로그 | 파일 | 누가 남기나 | 언제 남기나 |
 |---|---|---|---|
 | **웹 서버 로그** | `access_sample.log` | 웹 서비스를 돌리는 웹 서버(nginx) | 페이지를 열거나 로그인할 때마다 |
-| **판정 서버 로그** | `server_log.jsonl` | Module 3 응용 4-3의 권한 판정 서버 같은 서버 | 「이 권한을 써도 되나?」라는 물음을 받을 때마다 |
+| **판정 서버 로그** | `server_log.jsonl` | Lab 1 응용 4-3의 권한 판정 서버 같은 서버 | 「이 권한을 써도 되나?」라는 물음을 받을 때마다 |
 | **SaaS 로그** | `saas_events.csv` | 회사가 빌려 쓰는 SaaS(예: 파일 보관 서비스) | 로그인하거나 파일을 올리고 내려받을 때마다 |
 
 SaaS(사스)는 인터넷으로 빌려 쓰는 소프트웨어입니다.
@@ -111,7 +111,7 @@ SaaS(사스)는 인터넷으로 빌려 쓰는 소프트웨어입니다.
 
 **<mark>`.strftime(형식)`</mark> 은 시각 값을 원하는 모양의 문자열로 만듭니다. 형식에 적은 모양대로 시각이 문자열이 됩니다**
 
-로그마다 시각 모양이 달라서, <mark>먼저 시각 값으로 바꾼 뒤 공통 모양의 문자열로 다시 만듭니다.</mark> 문자열을 시각 값으로 바꾸는 `strptime` 은 Module 3에서 쓴 방법 그대로라서 여기서는 설명하지 않습니다.
+로그마다 시각 모양이 달라서, <mark>먼저 시각 값으로 바꾼 뒤 공통 모양의 문자열로 다시 만듭니다.</mark> 문자열을 시각 값으로 바꾸는 `strptime` 은 Lab 1에서 쓴 방법 그대로라서 여기서는 설명하지 않습니다.
 
 ```python
 from datetime import datetime                                  # 날짜와 시각을 다루는 datetime 클래스를 불러온다
@@ -303,7 +303,7 @@ def normalize_web(line):                                                     # �
 
 그대로 붙여 넣습니다. 학생이 쓰는 줄은 없습니다. 샘플 로그를 한 줄씩 공통 이벤트로 바꿔 세 단계로 출력합니다. `len(리스트)` 는 리스트의 개수입니다.
 
-- 단계 3의 `result_counts.get(result, 0) + 1` 은 Module 3에서 두 줄로 쓴 세는 방법(`old_count = counts.get(키, 0)` → `counts[키] = old_count + 1`)을 한 줄로 합친 것입니다.
+- 단계 3의 `result_counts.get(result, 0) + 1` 은 Lab 1에서 두 줄로 쓴 세는 방법(`old_count = counts.get(키, 0)` → `counts[키] = old_count + 1`)을 한 줄로 합친 것입니다.
 
 ```python
 from normalize_web import normalize_web                                                # 방금 만든 웹 서버 로그 정규화 함수를 불러온다

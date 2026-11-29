@@ -18,7 +18,7 @@ VS Code에서 저장소 `network-study-notes`를 엽니다. 블로그를 처음 
 layout: post
 title: "계정을 잠근 뒤에도 열린 세션을 확인하는 이유"
 date: 2026-11-20
-module: 5
+lab: 3
 unit: 2
 published: false
 ---

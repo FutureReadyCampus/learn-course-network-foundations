@@ -13,7 +13,7 @@
 <rect x="225" y="121" width="465" height="54" rx="8" fill="#ffffff" stroke="#dededb" stroke-width="1.5"/>
 <text x="237" y="152.9" font-size="14" fill="#292929">is_repeated_user = users.isin(repeated_names)</text>
 <rect x="30" y="187" width="180" height="54" rx="8" fill="#fbf0dc" stroke="#9a6200" stroke-width="1.5"/>
-<text x="120" y="219.2" font-size="15" fill="#292929" text-anchor="middle" font-weight="700">Module 3 규칙 판정</text>
+<text x="120" y="219.2" font-size="15" fill="#292929" text-anchor="middle" font-weight="700">Lab 1 규칙 판정</text>
 <rect x="225" y="187" width="465" height="54" rx="8" fill="#ffffff" stroke="#dededb" stroke-width="1.5"/>
 <text x="237" y="209.1" font-size="14" fill="#292929">is_allowed, reason = check_permission(</text>
 <text x="237" y="228.7" font-size="14" fill="#292929">    user, resource, permission_action)</text>

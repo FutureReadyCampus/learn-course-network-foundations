@@ -85,7 +85,7 @@ if record["before"] == record["after"]:          # 같으면 (if 줄 끝에는 :
 
 ```python
 from account_actions import unlock_account  # Unit 2 실습 2-1 에서 만든 계정 해제 함수를 불러온다
-from ip_actions import unblock_ip           # M5 Unit 2 Lesson 3의 IP 해제 함수를 불러온다
+from ip_actions import unblock_ip           # Lab 3 Unit 2 Lesson 3의 IP 해제 함수를 불러온다
 
 
 def undo_account(record, state):            # 되돌릴 조치 기록과 연습용 시스템 상태를 받는 함수
@@ -167,7 +167,7 @@ def rollback_incident(incident_id, log, state):                              # �
 ```python
 from incident import load_json                                                     # Unit 1 파일의 함수를 불러온다
 from containment_store import load_state, LOG_PATH                                 # 실습 2-2가 저장한 상태 · 기록 파일을 읽는 함수를 불러온다
-from ip_actions import block_ip, DEFAULT_TTL                                       # M5 Unit 2 Lesson 3의 IP 차단 함수를 불러온다
+from ip_actions import block_ip, DEFAULT_TTL                                       # Lab 3 Unit 2 Lesson 3의 IP 차단 함수를 불러온다
 from rollback import rollback_incident                                             # 방금 만든 되돌리기 함수를 불러온다
 
 state = load_state()                                                               # 실습 2-2가 저장한 연습용 시스템 상태를 읽는다

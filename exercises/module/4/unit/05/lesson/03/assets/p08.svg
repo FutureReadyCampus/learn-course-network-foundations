@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img">
-<title>마무리 정리: 확인 · 올리기 순서와 다음 Module 5 자동 대응</title>
-<desc>pwd · ls 로 파일을 확인하고, git status 로 .env · .venv 를 본 뒤 git add, commit, push 로 올리고 브라우저에서 확인합니다. 다음 Module 5는 high 대상에 사람이 하던 대응을 프로그램이 대신하게 하며, 새 폴더 soar_response 에서 작업합니다.</desc>
+<title>마무리 정리: 확인 · 올리기 순서와 다음 Lab 3 자동 대응</title>
+<desc>pwd · ls 로 파일을 확인하고, git status 로 .env · .venv 를 본 뒤 git add, commit, push 로 올리고 브라우저에서 확인합니다. 다음 Lab 3은 high 대상에 사람이 하던 대응을 프로그램이 대신하게 하며, 새 폴더 soar_response 에서 작업합니다.</desc>
 <defs><marker id="a-p08" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666660"/></marker></defs>
 <g font-family="Pretendard, 'Noto Sans KR', -apple-system, 'Segoe UI', sans-serif">
 <text x="20" y="32" font-size="19" fill="#292929" font-weight="700">마무리 정리</text>
@@ -22,14 +22,14 @@
 </text>
 <text x="20" y="172" font-size="19" fill="#292929" font-weight="700">이어지는 곳</text>
 <rect x="20" y="190" width="250" height="120" rx="8" fill="#e6eefb" stroke="#2f6fd0" stroke-width="1.5"/>
-<text x="145" y="222" font-size="16" fill="#292929" text-anchor="middle" font-weight="700">Module 4 이상탐지</text>
+<text x="145" y="222" font-size="16" fill="#292929" text-anchor="middle" font-weight="700">Lab 2 이상탐지</text>
 <text x="145" y="250" font-size="14" fill="#292929" text-anchor="middle">쌓인 로그에서</text>
 <text x="145" y="270" font-size="14" fill="#292929" text-anchor="middle">평소와 다른 일 찾기</text>
 <text x="145" y="290" font-size="14" fill="#292929" text-anchor="middle">대상마다 점수와 등급</text>
 <polyline points="270,250 306,250" fill="none" stroke="#666660" stroke-width="1.8" marker-end="url(#a-p08)"/>
 <text x="288" y="238" font-size="14" fill="#666660" text-anchor="middle">high</text>
 <rect x="312" y="190" width="388" height="120" rx="8" fill="#e4f3ea" stroke="#1f7a4a" stroke-width="1.5"/>
-<text x="506" y="222" font-size="16" fill="#292929" text-anchor="middle" font-weight="700">Module 5 자동 대응</text>
+<text x="506" y="222" font-size="16" fill="#292929" text-anchor="middle" font-weight="700">Lab 3 자동 대응</text>
 <text x="506" y="248" font-size="14" fill="#292929" text-anchor="middle">사람이 하던 일을 프로그램이 대신</text>
 <g fill="#ffffff" stroke="#1f7a4a" stroke-width="1.2">
 <rect x="326" y="262" width="112" height="34" rx="6"/><rect x="450" y="262" width="112" height="34" rx="6"/><rect x="574" y="262" width="112" height="34" rx="6"/>
@@ -37,6 +37,6 @@
 <text font-size="14" fill="#292929" text-anchor="middle"><tspan x="382" y="284">계정 잠그기</tspan><tspan x="506" y="284">티켓 남기기</tspan><tspan x="630" y="284">담당자 알리기</tspan></text>
 <rect x="20" y="328" width="680" height="56" rx="8" fill="#ffffff" stroke="#dededb" stroke-width="1.5"/>
 <text x="36" y="352" font-size="14" fill="#292929">실습 5-2 마지막 칸(담당자가 가장 먼저 할 일)이 대응 목록의 참고 자료가 됩니다.</text>
-<text x="36" y="374" font-size="14" fill="#292929">Module 5는 새 폴더 <tspan font-weight="700">soar_response</tspan> 에서 작업합니다 (Module 5의 시작하기에서 만듦).</text>
+<text x="36" y="374" font-size="14" fill="#292929">Lab 3은 새 폴더 <tspan font-weight="700">soar_response</tspan> 에서 작업합니다 (Lab 3의 시작하기에서 만듦).</text>
 </g>
 </svg>
