@@ -10,6 +10,7 @@ import re
 import shutil
 
 import yaml
+from markdown_it import MarkdownIt
 from urllib.parse import quote
 from pathlib import Path
 
@@ -86,12 +87,28 @@ def emit(course: dict, output: Path, baseurl: str, revision: str, dispatch: dict
     (output / "404.html").write_text(html, encoding="utf-8")
 
 
+def add_stage_writing_examples(course: dict, examples_file: Path) -> None:
+    examples = yaml.safe_load(examples_file.read_text(encoding="utf-8"))
+    lessons = {lesson["id"]: lesson for lesson in course["lessons"]}
+    md = MarkdownIt("commonmark")
+    for lesson_id, example in examples.items():
+        pages = [page for page in lessons[lesson_id]["pages"] if page["title"] == example["page"]]
+        if len(pages) != 1 or not example["answer"].strip():
+            raise ValueError(f"Invalid writing example for {lesson_id} in {examples_file}")
+        pages[0]["html"] += (
+            '<section class="exercise-answer writing-example" hidden><h2>글쓰기 예시 답안</h2>'
+            + md.render(example["answer"]) + '</section>'
+        )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=SITE / "dist")
     parser.add_argument("--baseurl", default="", help="GitHub Pages project prefix, e.g. /learn-course-network-foundations")
     parser.add_argument("--source-revision", default="local-draft")
     parser.add_argument("--source-label", default="develop local preview")
+    parser.add_argument("--stage-writing-examples", action="store_true",
+                        help="Include portfolio writing examples in the stage reader")
     args = parser.parse_args()
 
     output = args.output.resolve()
@@ -101,6 +118,10 @@ def main() -> None:
     course = build(args.source_revision, args.source_label)
     # Exercise courses (exercises/<id>/course.yaml) get their own reader copy under /exercises/<id>/.
     exercises = {f.parent.relative_to(ROOT / "exercises").as_posix(): build(args.source_revision, args.source_label, f) for f in sorted((ROOT / "exercises").glob("module/*/course.yaml"))}
+    if args.stage_writing_examples:
+        for module in (4, 5):
+            slug = f"module/{module}"
+            add_stage_writing_examples(exercises[slug], ROOT / "exercises" / slug / "stage-writing-examples.yaml")
     emit(course, output, baseurl, args.source_revision, {k: v["title"] for k, v in exercises.items()}, baseurl)
     for slug, exercise in exercises.items():
         emit(exercise, output / "exercises" / slug, f"{baseurl}/exercises/{slug}", args.source_revision, site=baseurl, no_copy=True)

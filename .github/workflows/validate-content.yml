@@ -9,6 +9,8 @@ on:
       - 'sources/**'
       - 'scripts/build_course.py'
       - 'scripts/build_pages.py'
+      - 'scripts/test_stage_writing_examples.py'
+      - 'exercises/module/[45]/**'
       - 'scripts/audit_svg_steps.py'
       - 'scripts/svg_opening.py'
       - 'scripts/apply_svg_opening.py'
@@ -27,6 +29,7 @@ on:
       - 'sources/**'
       - 'scripts/build_course.py'
       - 'scripts/build_pages.py'
+      - 'scripts/test_stage_writing_examples.py'
       - 'scripts/audit_svg_steps.py'
       - 'scripts/svg_opening.py'
       - 'scripts/apply_svg_opening.py'
@@ -57,6 +60,7 @@ jobs:
             --source-revision "$GITHUB_SHA" --source-label "pull request"
           python scripts/audit_svg_steps.py
           python scripts/test_glossary.py
+          python scripts/test_stage_writing_examples.py
       - name: Build static preview
         run: |
           python scripts/build_pages.py --output "$RUNNER_TEMP/network-reader" \

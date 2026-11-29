@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 256" role="img" font-family="Pretendard, 'Noto Sans KR', -apple-system, 'Segoe UI', sans-serif" fill="#292929">
-  <title>계정을 잠근 뒤에도 열린 세션을 확인한 이유</title>
-  <desc>이미 잠긴 계정에 열린 세션이 있었음. 잠금 확인 뒤 세션 종료와 재점검. 다시 확인한 잔존 세션 목록이 비었음.</desc>
-  <text x="20" y="35" font-size="20" font-weight="700">계정을 잠근 뒤에도 열린 세션을 확인한 이유</text>
+  <title>계정을 잠근 뒤에도 열린 세션을 확인하는 이유</title>
+  <desc>이미 잠긴 계정의 첫 점검. 잠금과 세션 종료의 순서. 조치 전후 잔존 세션 목록를 차례로 확인합니다.</desc>
+  <text x="20" y="35" font-size="20" font-weight="700">계정을 잠근 뒤에도 열린 세션을 확인하는 이유</text>
   <rect x="20" y="60" width="680" height="52" rx="8" fill="#f1f1ef" stroke="#dededb"/>
   <text x="36" y="92" font-size="16" font-weight="700">관찰한 문제</text>
-  <text x="204" y="92" font-size="16">이미 잠긴 계정에 열린 세션이 있었음</text>
+  <text x="204" y="92" font-size="16">이미 잠긴 계정의 첫 점검</text>
   <rect x="20" y="122" width="680" height="52" rx="8" fill="#e6eefb" stroke="#2f6fd0"/>
   <text x="36" y="154" font-size="16" font-weight="700">확인한 기준</text>
-  <text x="204" y="154" font-size="16">잠금 확인 뒤 세션 종료와 재점검</text>
+  <text x="204" y="154" font-size="16">잠금과 세션 종료의 순서</text>
   <rect x="20" y="184" width="680" height="52" rx="8" fill="#e4f3ea" stroke="#1f7a4a"/>
   <text x="36" y="216" font-size="16" font-weight="700">다시 확인한 결과</text>
-  <text x="204" y="216" font-size="16">다시 확인한 잔존 세션 목록이 비었음</text>
+  <text x="204" y="216" font-size="16">조치 전후 잔존 세션 목록</text>
 </svg>
