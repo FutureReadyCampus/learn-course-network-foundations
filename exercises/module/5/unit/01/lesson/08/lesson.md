@@ -91,6 +91,11 @@ python -c "import json; s = json.load(open('system_state.json', encoding='utf-8'
 
 <h2>결과</h2>
 
+<h3>이 실습에서 답할 질문</h3>
+
+- **질문:** 2. 오늘 질문은 하나입니다. **알림이 오면 무엇을 어떤 순서로 하고, 어떤 일은 사람의 허락을 받아야 하는가?** 이 답을 적은 문서가 플레이북입니다.
+
+
 - (가) PB-003 의 액션은 <mark style="background:#bde3ff">**IP 차단 · 티켓 생성**</mark>, 승인은 <mark style="background:#bde3ff">**담당자 승인 필요**</mark>입니다. 두 확인 명령의 출력은 다음과 같습니다.
 
 ```
@@ -178,6 +183,11 @@ def run_playbook(incident, playbook, state, action_log):                        
 위 코드는 한 예입니다. <mark>주석이 말한 일을 하면 맞습니다.</mark> ① · ② 말고는 모두 미리 채운 줄입니다.
 
 <h2>결과</h2>
+
+<h3>이 실습에서 답할 질문</h3>
+
+- **질문:** 승인이 뒤늦게 도착하면 어떤 기록을 보고 같은 조치를 두 번 실행하지 않았는지 확인할까요?
+
 
 - (가) 출력은 다음과 같습니다(PB-003 이 `담당자 승인 필요` 인 경우). 실행 후 잠긴 계정은 <mark style="background:#bde3ff">**`dami` 1개**</mark>, 차단한 IP는 <mark style="background:#bde3ff">**0개**</mark>, 티켓은 <mark style="background:#bde3ff">**1건**</mark>, 승인 대기는 <mark style="background:#bde3ff">**2건**</mark>(INC-002 · INC-005)입니다.
 
@@ -334,6 +344,11 @@ python exercise1-3_run.py
 
 <h2>결과</h2>
 
+<h3>이 실습에서 답할 질문</h3>
+
+- **질문:** 조회 자료에서 사용자를 찾지 못했을 때 ‘일반 계정’과 ‘아직 모름’을 어떻게 구별해 남길까요?
+
+
 - (가) 출력은 다음과 같습니다. 재직 여부가 「퇴사」인 알림은 <mark style="background:#bde3ff">**INC-001**</mark>, VIP 가 「예」인 알림은 <mark style="background:#bde3ff">**INC-003**</mark> 이고, 단계 3 의 VIP 계정 알림 수는 <mark style="background:#bde3ff">**1건**</mark>입니다.
 
 ```
@@ -438,6 +453,11 @@ python apply1-1_run.py
 ```
 
 <h2>결과</h2>
+
+<h3>이 실습에서 답할 질문</h3>
+
+- **질문:** 보호 대상인 동시에 위험 신호가 강한 경우에는 어느 조건에 우선권을 줘야 할까요?
+
 
 - (가) 출력은 다음과 같습니다. 경로별 건수는 <mark style="background:#bde3ff">**기본 3건 · 승인 필요 1건 · 오탐 종료 1건**</mark>이고, `종료` 상태가 된 알림은 <mark style="background:#bde3ff">**INC-004**</mark> 입니다.
 
@@ -564,6 +584,11 @@ python apply1-2_run.py
 ```
 
 <h2>결과</h2>
+
+<h3>이 실습에서 답할 질문</h3>
+
+- **질문:** 실제 사고로 네 번째 계정을 잠가야 한다면 멈춘 요청을 누가 어디서 이어받아야 할까요?
+
 
 - (가) 단계 1 · 3 · 4 의 잠긴 계정과 티켓 수는 다음과 같습니다. 출력 전체는 그 아래에 있습니다.
 

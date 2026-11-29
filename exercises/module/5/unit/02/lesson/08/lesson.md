@@ -44,6 +44,11 @@ python exercise2-1_run.py
 
 <h2>결과</h2>
 
+<h3>이 실습에서 답할 질문</h3>
+
+- **질문:** 잠금 요청은 성공했다고 응답했는데 상태가 그대로라면 감사 기록에는 어떤 결과를 남겨야 할까요?
+
+
 - 채우기 전 출력은 다음과 같습니다. 잠그는 줄(③)이 없어 `dami` 가 실제로 잠기지 않았고, 기록하는 줄(①)이 없어 기록이 0건입니다.
 
 ```
@@ -148,6 +153,12 @@ python exercise2-2_run.py
 ```
 
 <h2>결과</h2>
+
+<h3>이 실습에서 답할 질문</h3>
+
+- **질문:** 계정을 잠그면 새 로그인은 막힙니다. 그런데 그 전에 이미 로그인해 둔 사람의 접속은 어떻게 될까요?
+- **질문:** 세션 종료에만 실패했다면 담당자 화면에 무엇이 보여야 조치가 끝났다고 오해하지 않을까요?
+
 
 - 채우기 전 출력은 다음과 같습니다(잠금만 하고 세션 종료 줄이 없음).
 
@@ -274,6 +285,11 @@ IndentationError: expected an indented block after 'if' statement on line 13
 ```
 
 <h2>결과</h2>
+
+<h3>이 실습에서 답할 질문</h3>
+
+- **질문:** 승인 대기 중 담당자가 바뀌었다면 이전 담당자의 결정을 어디까지 인정해야 할까요?
+
 
 - (가) 출력은 다음과 같습니다. 티켓은 <mark style="background:#bde3ff">**1건**</mark>, 담당자 알림은 <mark style="background:#bde3ff">**1건**</mark>이고, `분류됨` 으로 남은 건은 <mark style="background:#bde3ff">**INC-005**</mark> 입니다.
 
@@ -429,6 +445,11 @@ failures = collect_failures(action_log)                        # 실패한 기�
 
 <h2>결과</h2>
 
+<h3>이 실습에서 답할 질문</h3>
+
+- **질문:** 응답만 끊기고 실제 조치는 이미 끝났을 가능성이 있다면 다시 시도하기 전에 어떤 상태를 읽어야 할까요?
+
+
 - (가) 출력은 다음과 같습니다. 단계 3 에서 `일부 실패` 는 <mark style="background:#bde3ff">**INC-001**</mark>, `승인 대기` 는 <mark style="background:#bde3ff">**INC-002 · INC-003 · INC-005**</mark>, `오탐 종료` 는 <mark style="background:#bde3ff">**INC-004**</mark> 입니다.
 
 ```
@@ -553,6 +574,11 @@ NameError: name 'failures' is not defined
 ```
 
 <h2>결과</h2>
+
+<h3>이 실습에서 답할 질문</h3>
+
+- **질문:** 차단 중에 해당 IP가 새로 허용 목록에 들어오면 어떤 시점에 다시 검사해야 할까요?
+
 
 - (가) 출력은 다음과 같습니다. 실제로 차단된 IP 는 <mark style="background:#bde3ff">**`198.51.100.90`**</mark>, 차단하지 않은 IP 는 `192.0.2.10`(허용 목록 IP)과 `192.0.2.41`(공유 IP)입니다.
 

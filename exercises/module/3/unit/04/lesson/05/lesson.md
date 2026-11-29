@@ -321,7 +321,7 @@ for role in names_by_role:                                       # 두 역할을
 - [ ] `python exercise4-2_run.py` 를 다시 실행해 실습 4-2 정답과 같은 출력이 나왔다
 <!-- /checklist -->
 
-선택 응용의 결과와 판단 근거는 원하면 [문제 해결 과정을 블로그에 기록하기](__SITE__/exercises/module/3/unit/4/lesson/10/page/1)에 덧붙일 수 있습니다.
+선택 응용의 결과와 판단 근거는 원하면 [고민하고 공유하기](__SITE__/exercises/module/3/unit/4/lesson/10/page/1)에 덧붙일 수 있습니다.
 
 <!-- answer: 08|응용 4-1 정답 -->
 

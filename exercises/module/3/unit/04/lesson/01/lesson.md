@@ -21,7 +21,7 @@ Lab 1 Unit 3에서는 필요 없어진 권한 후보를 찾았습니다. Unit 4�
 - **실습 4-2**: 승인된 계획을 실행하고, 회수 전후의 접근 판정과 이력을 확인합니다.
 - **응용 4-1~4-3**: 회수 계획을 분석하고 시간·위치 조건과 판정 서버를 만듭니다. 선택 과제입니다.
 
-핵심 실습과 고민을 마친 뒤 「문제 해결 과정을 블로그에 기록하기」에서 결과를 남깁니다. 블로그 설정이 아직 없다면 Lab 1 Unit 1의 Jekyll/GitHub Pages 설정을 먼저 마칩니다.
+핵심 실습과 고민을 마친 뒤 「고민하고 공유하기」에서 결과를 남깁니다. 블로그 설정이 아직 없다면 Lab 1 Unit 1의 Jekyll/GitHub Pages 설정을 먼저 마칩니다.
 
 > **Lab 1 Unit 1 준비**: `rbac.py`, `exception_policy.py`, `policy.py`, `config_loader.py`와 `config` 안의 사용자·역할·예외 설정이 필요합니다. 준비되어 있지 않다면 [Lab 1 Unit 1 시작하기](__SITE__/exercises/module/3/unit/1/lesson/1/page/1)로 돌아가 설정합니다.
 >

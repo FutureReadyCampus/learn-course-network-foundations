@@ -77,6 +77,11 @@ def run_all(alerts, context):                           # 알림 리스트와 �
 
 <h2>결과</h2>
 
+<h3>이 실습에서 답할 질문</h3>
+
+- **질문:** 실패한 한 건을 다시 처리할 때 이미 끝난 일곱 건과 어떻게 구분할까요?
+
+
 - (가) 출력은 다음과 같습니다. 자동 실행 <mark style="background:#bde3ff">**2건**</mark> · 승인 대기 <mark style="background:#bde3ff">**2건**</mark> · 차단 금지 <mark style="background:#bde3ff">**1건**</mark> · 조치 없음 <mark style="background:#bde3ff">**2건**</mark> · 실패 <mark style="background:#bde3ff">**1건**</mark>이고, 승인 대기는 <mark style="background:#bde3ff">`INC-405` · `INC-406`</mark> 입니다.
 
 ```
@@ -207,6 +212,11 @@ def find_gate_bypass(results, policy):                                        # 
 ```
 
 <h2>결과</h2>
+
+<h3>이 실습에서 답할 질문</h3>
+
+- **질문:** 실행 당시와 점검 당시의 정책 버전이 다르면 같은 결과를 어떻게 재현할까요?
+
 
 - (가) 출력은 다음과 같습니다. FAIL 이 나온 로그는 <mark style="background:#bde3ff">`gate_off_log.json`</mark> 하나이고, FAIL 점검은 <mark style="background:#bde3ff">게이트 우회 실행(`INC-404` · `INC-405` · `INC-406`)과 허용 목록 IP 차단(`INC-404`)</mark> 두 개입니다.
 
@@ -399,6 +409,13 @@ results = run_all(alerts, context)  # 알림을 하나씩 엔진으로 처리한
 ```
 
 <h2>결과</h2>
+
+<h3>이 실습에서 답할 질문</h3>
+
+- **(가) 질문:** 실행한 출력을 보고, 단계 5 의 처리 결과별 알림 수와 실제로 실행한 조치 두 개를 적어 주세요.
+- **(나) 질문:** `seoyeon` · `gaeun` · `jiwoo` 는 모두 「조치 없음」인데 티켓은 만들어졌습니다. 단계 4 에서 알림 뒤에 나오는 플레이북 번호를 근거로 세 알림에 조치가 없는 이유를 적고, 티켓이 없다면 이 세 알림이 어떻게 되는지 적어 주세요.
+- **(다) 질문:** 단계 2 의 `minsu` 기록은 등급이 `critical` 입니다. `find_schema_problem` 이 이 기록을 엔진 앞에서 거절하는 이유를 적고, 거절 없이 엔진에 넣으면 어떤 오류가 나고 그 알림이 어떻게 기록되는지 실습 5-1 `INC-402` 와 연결해 적어 주세요.
+
 
 - (가) 출력은 다음과 같습니다. 단계 5 의 처리 결과는 자동 실행 <mark style="background:#bde3ff">**2건**</mark> · 승인 대기 <mark style="background:#bde3ff">**0건**</mark> · 차단 금지 <mark style="background:#bde3ff">**0건**</mark> · 조치 없음 <mark style="background:#bde3ff">**3건**</mark> · 실패 <mark style="background:#bde3ff">**0건**</mark>이고, 실제로 실행한 조치는 <mark style="background:#bde3ff">`INC-501` 의 `dami` 계정 잠금 · `INC-505` 의 `198.51.100.90` 차단</mark>입니다.
 

@@ -358,7 +358,7 @@ print("판정까지 간 응답", answered, "건 / 로그에 남은 줄", len(ent
 - [ ] **터미널 1**에서 요청 줄(200 · 403 · 400)을 확인하고 `Ctrl + C` 로 서버를 껐다
 <!-- /checklist -->
 
-선택 응용의 결과와 판단 근거는 원하면 [문제 해결 과정을 블로그에 기록하기](__SITE__/exercises/module/3/unit/4/lesson/10/page/1)에 덧붙일 수 있습니다.
+선택 응용의 결과와 판단 근거는 원하면 [고민하고 공유하기](__SITE__/exercises/module/3/unit/4/lesson/10/page/1)에 덧붙일 수 있습니다.
 
 <!-- answer: 08|응용 4-3 정답 -->
 
