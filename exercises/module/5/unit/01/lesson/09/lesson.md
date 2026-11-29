@@ -18,7 +18,7 @@ VS Code에서 저장소 `network-study-notes`를 엽니다. 블로그를 처음 
 layout: post
 title: "알림을 한꺼번에 처리할 때 승인 대기를 기록하는 이유"
 date: 2026-11-20
-module: 5
+lab: 3
 unit: 1
 published: false
 ---

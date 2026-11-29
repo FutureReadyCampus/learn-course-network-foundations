@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" role="img">
-<title>Module 3 상황 8개와 각 상황에서 읽을 핵심 파일</title>
+<title>Lab 1 상황 8개와 각 상황에서 읽을 핵심 파일</title>
 <desc>상황 1 새 직원부터 상황 8 매주 어긋남까지, 상황마다 무엇으로 알게 됐는지와 읽을 파일을 한 칸에 모았다. 상황 2·3·7·8은 요청 한 건이 check, evaluate_conditional, evaluate_access 순서로 함수를 거친다.</desc>
 <defs><marker id="a-p03" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666660"/></marker></defs>
 <g font-family="Pretendard, 'Noto Sans KR', -apple-system, 'Segoe UI', sans-serif">

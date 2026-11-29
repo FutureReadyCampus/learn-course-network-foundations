@@ -8,7 +8,7 @@ render: markdown
 
 ## 질문 하나 고르기
 
-`_posts`에서 실습 전에 만든 M3 Unit 4 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/module/3/unit/4/lesson/1/page/3)에서 시작합니다.
+`_posts`에서 실습 전에 만든 Lab 1 Unit 4 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/module/3/unit/4/lesson/1/page/3)에서 시작합니다.
 
 1. 회수 실행 전후에 어떤 권한이 달라졌나요?
 2. 승인이 필요한 회수를 계획 단계에서 구분하는 이유는 무엇인가요?
@@ -47,7 +47,7 @@ python check_publish.py
 git status --short
 git add _posts/ access_control/
 git diff --cached --stat
-git commit -m "Publish M3 Unit 4 practice post"
+git commit -m "Publish Lab 1 Unit 4 practice post"
 git push
 ```
 

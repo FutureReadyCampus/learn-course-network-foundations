@@ -32,7 +32,7 @@ render: markdown
 | **실습 3-2** | `access_detection.py` 의 빈칸 세 곳(① ~ ③) | 3번 이상 거절된 기록에 이유 붙이기 |
 
 1. **실습 3-1**: 웹 서버 요청을 분마다 세고, 지난 7일 평균의 3배 이상으로 늘어난 분을 찾는 `traffic_detection.py` 를 씁니다.
-2. **실습 3-2**: 판정 서버(직원이 누른 기능을 허용할지 정하는 A사 서버)가 거절한 요청 9개에서 한 사용자가 3번 이상 거절당한 기록을 고르고, Module 3 의 권한 판정 함수 `check_permission` 으로 거절 이유를 붙여 순서를 정하는 `access_detection.py` 를 씁니다.
+2. **실습 3-2**: 판정 서버(직원이 누른 기능을 허용할지 정하는 A사 서버)가 거절한 요청 9개에서 한 사용자가 3번 이상 거절당한 기록을 고르고, Lab 1의 권한 판정 함수 `check_permission` 으로 거절 이유를 붙여 순서를 정하는 `access_detection.py` 를 씁니다.
 
 **응용 3-1 ~ 3-3은 선택 실습입니다.** 핵심 실습과 문제 해결 기록을 마친 뒤 여유가 있을 때 합니다.
 
@@ -59,16 +59,16 @@ render: markdown
 | 파일 | 만든 곳 | 오늘 쓰는 곳 | 없거나 안 풀렸을 때 |
 |---|---|---|---|
 | `normalized_events.json` | Unit 2 「시작하기」 | 모든 실습 | 다음 페이지에서 새로 만듭니다 |
-| `rbac.py` | Module 3 Unit 1 실습 1-2 | 실습 3-2 | 다음 페이지에서 새로 만듭니다 |
-| `config/users.json` · `config/roles.json` | Module 3 Unit 1 실습 1-1 | 실습 3-2 (`rbac.py` 가 읽음) | 다음 페이지에서 새로 만듭니다 |
+| `rbac.py` | Lab 1 Unit 1 실습 1-2 | 실습 3-2 | 다음 페이지에서 새로 만듭니다 |
+| `config/users.json` · `config/roles.json` | Lab 1 Unit 1 실습 1-1 | 실습 3-2 (`rbac.py` 가 읽음) | 다음 페이지에서 새로 만듭니다 |
 | `login_detection.py` | Unit 2 실습 2-3 | 응용 3-1 만 | 아래 설명을 따릅니다 |
 
-- Module 3 의 파일은 `network-study-notes/access_control` 폴더에 있고 오늘 작업 폴더는 `network-study-notes/anomaly_detection` 입니다. 따라서 필요한 `rbac.py` 와 두 설정 JSON 은 이 레슨에서 `anomaly_detection` 안에 별도로 만듭니다. `access_control` 폴더의 파일은 그대로 둡니다. 두 JSON 값은 [M3 Unit 1 실습 1-1의 하단 바의 ‘정답 보기’](__SITE__/exercises/module/3/unit/1/lesson/2/page/7), `rbac.py` 의 빈칸은 [M3 Unit 1 실습 1-2의 하단 바의 ‘정답 보기’](__SITE__/exercises/module/3/unit/1/lesson/3/page/4)에서 확인합니다. Module 3 Unit 1을 다 마치지 않았어도 필요한 내용을 이 레슨에서 다시 준비할 수 있습니다.
-- `login_detection.py` 는 선택 실습 3-1에서만 씁니다. 만들 때는 [M4 Unit 2 실습 2-3의 코드와 하단 바의 ‘정답 보기’](__SITE__/exercises/module/4/unit/2/lesson/4/page/4)를 참고합니다.
+- Lab 1의 파일은 `network-study-notes/access_control` 폴더에 있고 오늘 작업 폴더는 `network-study-notes/anomaly_detection` 입니다. 따라서 필요한 `rbac.py` 와 두 설정 JSON 은 이 레슨에서 `anomaly_detection` 안에 별도로 만듭니다. `access_control` 폴더의 파일은 그대로 둡니다. 두 JSON 값은 [Lab 1 Unit 1 실습 1-1의 하단 바의 ‘정답 보기’](__SITE__/exercises/module/3/unit/1/lesson/2/page/7), `rbac.py` 의 빈칸은 [Lab 1 Unit 1 실습 1-2의 하단 바의 ‘정답 보기’](__SITE__/exercises/module/3/unit/1/lesson/3/page/4)에서 확인합니다. Lab 1 Unit 1을 다 마치지 않았어도 필요한 내용을 이 레슨에서 다시 준비할 수 있습니다.
+- `login_detection.py` 는 선택 실습 3-1에서만 씁니다. 만들 때는 [Lab 2 Unit 2 실습 2-3의 코드와 하단 바의 ‘정답 보기’](__SITE__/exercises/module/4/unit/2/lesson/4/page/4)를 참고합니다.
 
 <h2>순서</h2>
 
-1. **[VS Code]** `network-study-notes` 폴더를 오른쪽 클릭 › **Open in Integrated Terminal** 로 터미널을 엽니다. 터미널 오른쪽 위 이름 칸에 **bash** 가 보이는지 확인합니다. `powershell` 이면 `+` 옆의 **∨** 를 눌러 **Git Bash** 를 고릅니다. 새 터미널은 저장소 맨 위 폴더(`…/network-study-notes`)에서 열립니다(Module 3 Unit 1 시작하기에서 한 방법과 같습니다).
+1. **[VS Code]** `network-study-notes` 폴더를 오른쪽 클릭 › **Open in Integrated Terminal** 로 터미널을 엽니다. 터미널 오른쪽 위 이름 칸에 **bash** 가 보이는지 확인합니다. `powershell` 이면 `+` 옆의 **∨** 를 눌러 **Git Bash** 를 고릅니다. 새 터미널은 저장소 맨 위 폴더(`…/network-study-notes`)에서 열립니다(Lab 1 Unit 1 시작하기에서 한 방법과 같습니다).
 2. **[터미널]** `anomaly_detection` 폴더로 들어가 위치를 확인하고, 판다스가 설치돼 있는지 봅니다. <mark>`pwd` 가 `…/anomaly_detection` 으로 끝나고, 마지막에 버전 번호(예: `2.3.3` 또는 `3.1.1`)가 나오면</mark> 됩니다. 판다스 3(`3.` 으로 시작)이면 일부 출력의 `dtype` 이름이 문서와 조금 다르게 나오고, 그 자리마다 따로 적어 두었습니다. `No module named 'pandas'` 가 나오면 이 레슨의 「오류가 나면」 둘째 줄을 따릅니다.
    ```bash
    cd anomaly_detection
@@ -99,7 +99,7 @@ render: markdown
 
 이 페이지의 파일 다섯 개를 모두 만든 뒤 맨 아래 3번으로 확인합니다.
 
-1. **[터미널]** `anomaly_detection` 폴더에서, Module 3 설정 파일을 넣을 `config` 폴더(`anomaly_detection/config`)를 만듭니다. 이미 `config` 폴더가 있으면 건너뜁니다.
+1. **[터미널]** `anomaly_detection` 폴더에서, Lab 1 설정 파일을 넣을 `config` 폴더(`anomaly_detection/config`)를 만듭니다. 이미 `config` 폴더가 있으면 건너뜁니다.
    ```bash
    mkdir config
    ls
@@ -199,7 +199,7 @@ date,requests_per_minute
 
 <h2><code>rbac.py</code></h2>
 
-실습 3-2 에서 씁니다. Module 3 Unit 1 실습 1-2 에서 만든 권한 판정 파일의 완성본입니다. `check_permission(사용자, 자원, 행위)` 가 `(허용 여부, 이유)` 를 리턴합니다.
+실습 3-2 에서 씁니다. Lab 1 Unit 1 실습 1-2 에서 만든 권한 판정 파일의 완성본입니다. `check_permission(사용자, 자원, 행위)` 가 `(허용 여부, 이유)` 를 리턴합니다.
 
 ```python
 import json                                                      # JSON 파일을 읽는 모듈을 불러온다
@@ -254,7 +254,7 @@ def check_permission(user, resource, action):                    # 사용자 · 
 
 <h2><code>config/users.json</code></h2>
 
-Module 3 Unit 1 실습 1-1 의 사용자 파일입니다. 사용자마다 역할과 재직 여부(`employed`)가 있습니다.
+Lab 1 Unit 1 실습 1-1 의 사용자 파일입니다. 사용자마다 역할과 재직 여부(`employed`)가 있습니다.
 
 ```
 {
@@ -269,7 +269,7 @@ Module 3 Unit 1 실습 1-1 의 사용자 파일입니다. 사용자마다 역할
 
 <h2><code>config/roles.json</code></h2>
 
-Module 3 Unit 1 실습 1-1 의 역할 파일입니다. 역할마다 허용된 권한 리스트가 있습니다.
+Lab 1 Unit 1 실습 1-1 의 역할 파일입니다. 역할마다 허용된 권한 리스트가 있습니다.
 
 ```
 {
@@ -326,7 +326,7 @@ Module 3 Unit 1 실습 1-1 의 역할 파일입니다. 역할마다 허용된 �
 - 가상환경을 쓴다면 판다스를 설치하기 전에 `network-study-notes` 폴더에서 가상환경을 켭니다(`source .venv/Scripts/activate`).
 - 오류 전체를 친 명령과 함께 AI 에게 붙여 넣어 묻습니다(`.env` · API 키는 지웁니다). 막히면 각 실습 하단 바의 ‘정답 보기’를 보고, 풀리지 않으면 초안에 오류와 막힌 지점을 남깁니다.
 
-> 실행은 VS Code 의 ▶ 단추가 아니라 <mark>**터미널**에서</mark> 합니다. 파일을 지금 위치 기준으로 찾기 때문입니다. **앞 Unit 과 Module 3 의 파일은 고치지 않습니다.**
+> 실행은 VS Code 의 ▶ 단추가 아니라 <mark>**터미널**에서</mark> 합니다. 파일을 지금 위치 기준으로 찾기 때문입니다. **앞 Unit 과 Lab 1의 파일은 고치지 않습니다.**
 
 **확인** — 위 표대로 고친 뒤 「오늘 쓸 파일 만들기」 페이지의 확인 코드가 `57`, `8`, `(False, '퇴사한 계정')` 을 내면 성공입니다. 그래도 안 되면 오류와 막힌 지점을 초안에 남기고 실습 3-1 로 넘어갑니다.
 

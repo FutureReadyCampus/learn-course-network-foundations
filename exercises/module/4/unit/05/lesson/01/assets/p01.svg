@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img">
-<title>약 2시간 40분 계획과 오늘 만들 것: 실습 5-1 event_summary.py, 실습 5-2 Module 4 총정리</title>
+<title>약 2시간 40분 계획과 오늘 만들 것: 실습 5-1 event_summary.py, 실습 5-2 Lab 2 총정리</title>
 <desc>시작 15분, 핵심 실습 약 110분, 글쓰기 20분, 마무리 15분으로 하루를 나눕니다. 핵심은 실습 5-1(빈칸 세 곳)과 5-2(상황 3개 정리)이고 응용 5-1 ~ 5-3은 여유가 되면 합니다. API 키가 없어도 요약 자리에 대체 문장이 들어가 끝까지 실행되지만, 출력은 키가 있을 때와 다릅니다.</desc>
 <defs><marker id="a-p01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666660"/></marker></defs>
 <g font-family="Pretendard, 'Noto Sans KR', -apple-system, 'Segoe UI', sans-serif">
@@ -22,7 +22,7 @@
 <text x="150" y="212" font-size="14" fill="#666660" text-anchor="middle">빈칸 세 곳 · 파일의 사실만으로</text>
 <text x="150" y="230" font-size="14" fill="#666660" text-anchor="middle">AI 요약 받기</text>
 <rect x="296" y="162" width="240" height="76" rx="8" fill="#e6eefb" stroke="#2f6fd0" stroke-width="1.5"/>
-<text x="416" y="188" font-size="16" fill="#292929" text-anchor="middle" font-weight="700">실습 5-2 · Module 4 총정리</text>
+<text x="416" y="188" font-size="16" fill="#292929" text-anchor="middle" font-weight="700">실습 5-2 · Lab 2 총정리</text>
 <text x="416" y="212" font-size="14" fill="#666660" text-anchor="middle">상황 3개를 골라 원인과</text>
 <text x="416" y="230" font-size="14" fill="#666660" text-anchor="middle">고치는 방법을 내 말로</text>
 <rect x="552" y="162" width="148" height="76" rx="8" fill="#ffffff" stroke="#666660" stroke-width="1.5" stroke-dasharray="6 4"/>

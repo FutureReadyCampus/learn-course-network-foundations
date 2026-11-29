@@ -15,7 +15,7 @@ source:
 
 > **오늘 들어온 일**
 >
-> - **상황**: 엔진을 실행하면 처리 결과 로그가 남습니다. 실습 5-1의 `engine_log.json`(알림 8건)과 「실습 5-2 핵심 입력 · Module 4 탐지 로그」의 `risk_engine_log.json`(Module 4 탐지 결과 5건)입니다. 이번 Unit에서 고객사 보안 담당자가 「승인 게이트와 허용 목록 · VIP 예외가 정책대로 지켜졌는지 로그로 확인해 달라」고 요청합니다. 시험 운영 때 승인 게이트를 끄고 알림 5건(`INC-401` · `INC-403` ~ `INC-406`)을 처리한 로그 `gate_off_log.json` 도 점검 대상입니다.
+> - **상황**: 엔진을 실행하면 처리 결과 로그가 남습니다. 실습 5-1의 `engine_log.json`(알림 8건)과 「실습 5-2 핵심 입력 · Lab 2 탐지 로그」의 `risk_engine_log.json`(Lab 2 탐지 결과 5건)입니다. 이번 Unit에서 고객사 보안 담당자가 「승인 게이트와 허용 목록 · VIP 예외가 정책대로 지켜졌는지 로그로 확인해 달라」고 요청합니다. 시험 운영 때 승인 게이트를 끄고 알림 5건(`INC-401` · `INC-403` ~ `INC-406`)을 처리한 로그 `gate_off_log.json` 도 점검 대상입니다.
 > - **문제**: 로그를 사람이 한 줄씩 읽으면 알림이 늘수록 놓치기 쉽습니다. 게다가 로그의 `decision`(결정) 값은 엔진이 적은 값이라서, 게이트를 끈 로그에는 모든 조치가 「자동」으로 적혀 있습니다. <mark style="background:#ffc4d6">결정 값만 읽으면 게이트를 끈 로그에서 위반을 찾지 못합니다.</mark>
 > - **부탁**: 로그마다 네 가지(게이트 우회 실행 · 허용 목록 IP 차단 · VIP 계정 잠금 · 티켓 없는 조치)를 자동으로 점검해 PASS(통과: 위반 없음) · FAIL(실패: 위반 있음) 표를 만들어 주세요. 게이트 우회 실행은 로그에 저장된 조치 요청으로 <mark style="background:#e0d4ff">Unit 4 실습 4-1 `decide_gate`</mark> 를 다시 호출해 결정을 새로 구한 뒤, 실행 여부와 비교합니다. 점검 결과를 `policy_check.json`으로 저장해 주세요.
 > - **바뀌는 점**: 점검 12개 가운데 <mark style="background:#bde3ff">FAIL 2개</mark>가 나오고, 모두 `gate_off_log.json` 에서 나옵니다. 승인 게이트를 켜고 처리한 로그 두 개(`engine_log.json` · `risk_engine_log.json`)는 점검 8개가 모두 PASS 입니다. 상황과 이름은 설명을 위한 예시입니다.
@@ -206,7 +206,7 @@ print("--- 단계 4:", CHECK_PATH, "에", len(rows), "개 저장")              
 
 <h2>순서</h2>
 
-1. **[터미널]** 먼저 점검할 로그 두 개가 있는지 확인합니다. <mark>`ls` 결과에 `engine_log.json` 과 `risk_engine_log.json` 이 보이면</mark> 됩니다. `engine_log.json` 이 없으면 `python exercise5-1_run.py` 를 먼저 실행하고, `risk_engine_log.json` 이 없으면 「실습 5-2 핵심 입력 · Module 4 탐지 로그」 레슨에서 준비합니다. 그다음 **[VS Code]** 에서 `soar_response` 폴더를 오른쪽 클릭 › **New File** 로 `gate_off_log.json` · `policy_check.py` · `exercise5-2_run.py` 파일을 만들어 이 페이지의 코드 상자를 붙여 넣고 저장합니다.
+1. **[터미널]** 먼저 점검할 로그 두 개가 있는지 확인합니다. <mark>`ls` 결과에 `engine_log.json` 과 `risk_engine_log.json` 이 보이면</mark> 됩니다. `engine_log.json` 이 없으면 `python exercise5-1_run.py` 를 먼저 실행하고, `risk_engine_log.json` 이 없으면 「실습 5-2 핵심 입력 · Lab 2 탐지 로그」 레슨에서 준비합니다. 그다음 **[VS Code]** 에서 `soar_response` 폴더를 오른쪽 클릭 › **New File** 로 `gate_off_log.json` · `policy_check.py` · `exercise5-2_run.py` 파일을 만들어 이 페이지의 코드 상자를 붙여 넣고 저장합니다.
    ```bash
    pwd
    ls

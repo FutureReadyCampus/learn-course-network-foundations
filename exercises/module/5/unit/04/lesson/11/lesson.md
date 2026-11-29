@@ -18,7 +18,7 @@ VS Code에서 저장소 `network-study-notes`를 엽니다. 블로그를 처음 
 layout: post
 title: "대상 계정 수에 따라 승인 결정이 달라지는 이유"
 date: 2026-11-20
-module: 5
+lab: 3
 unit: 4
 published: false
 ---

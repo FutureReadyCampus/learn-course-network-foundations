@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img">
 <title>Unit 5는 기술 기록 준비, 실습 5-1, 주간 보고서 생성, 실습 5-2, 블로그 기록 순서로 하고 응용 5-1은 선택이다</title>
-<desc>오늘 계획은 약 2시간 40분으로 기록 준비 10분, 핵심 실습 약 110분, 글쓰기 20분, 여유 5분이고 남는 시간은 여유입니다. 실습 시간에는 점검 체크리스트(실습 5-1)를 쓰고, 주간 보고서 생성 준비로 주간 보고서를 만든 뒤, Module 3 총정리(실습 5-2)를 합니다. 응용 5-1은 시간이 남을 때 해 봅니다.</desc>
+<desc>오늘 계획은 약 2시간 40분으로 기록 준비 10분, 핵심 실습 약 110분, 글쓰기 20분, 여유 5분이고 남는 시간은 여유입니다. 실습 시간에는 점검 체크리스트(실습 5-1)를 쓰고, 주간 보고서 생성 준비로 주간 보고서를 만든 뒤, Lab 1 총정리(실습 5-2)를 합니다. 응용 5-1은 시간이 남을 때 해 봅니다.</desc>
 <defs><marker id="a-p01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666660"/></marker></defs>
 <g font-family="Pretendard, 'Noto Sans KR', -apple-system, 'Segoe UI', sans-serif" fill="#292929">
 <text x="24" y="34" font-size="19" font-weight="700">Unit 5 오늘의 계획 · 약 2시간 40분</text>
@@ -21,7 +21,7 @@
 <text x="360" y="205" font-size="14" text-anchor="middle">weekly_run.py · 주간 보고서</text>
 <rect x="496" y="152" width="200" height="74" rx="8" fill="#e6eefb" stroke="#2f6fd0" stroke-width="1.5"/>
 <text x="596" y="181" font-size="16" text-anchor="middle" font-weight="700">실습 5-2</text>
-<text x="596" y="205" font-size="14" text-anchor="middle">Module 3 총정리 · 상황 8개</text>
+<text x="596" y="205" font-size="14" text-anchor="middle">Lab 1 총정리 · 상황 8개</text>
 <polyline points="225,189 256,189" fill="none" stroke="#666660" stroke-width="1.8" marker-end="url(#a-p01)"/>
 <polyline points="461,189 492,189" fill="none" stroke="#666660" stroke-width="1.8" marker-end="url(#a-p01)"/>
 <rect x="260" y="256" width="200" height="66" rx="8" fill="#ffffff" stroke="#9a6200" stroke-width="1.5" stroke-dasharray="6 4"/>

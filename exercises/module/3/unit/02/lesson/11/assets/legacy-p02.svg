@@ -17,7 +17,7 @@
 <path d="M224 170 L254 170" stroke="#666660" stroke-width="1.5" fill="none" marker-end="url(#a-p02)"/>
 <text x="260" y="64" font-size="15" fill="#666660" font-weight="700">2. VS Code › _posts › New File</text>
 <rect x="260" y="76" width="440" height="128" rx="8" fill="#ffffff" stroke="#2f6fd0" stroke-width="1.5"/>
-<text x="274" y="100" font-size="14" fill="#2f6fd0" font-weight="700">_posts/2026-11-20-m3-u2-request-approval.md</text>
+<text x="274" y="100" font-size="14" fill="#2f6fd0" font-weight="700">_posts/2026-11-20-request-approval.md</text>
 <rect x="274" y="112" width="200" height="80" rx="4" fill="#f1f1ef"/>
 <text x="286" y="134" font-size="14" fill="#292929">---</text>
 <text x="286" y="154" font-size="14" fill="#292929">title: 내 글 제목</text>

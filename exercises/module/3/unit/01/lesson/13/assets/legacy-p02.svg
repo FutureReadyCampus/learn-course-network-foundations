@@ -7,7 +7,7 @@
 <rect x="24" y="52" width="300" height="140" rx="8" fill="#f1f1ef" stroke="#dededb" stroke-width="1.5"/>
 <text x="40" y="80" font-size="16" font-weight="700">새 글 파일</text>
 <text x="40" y="106" font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace">_posts/2026-11-20-</text>
-<text x="40" y="126" font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace">m3-u1-role-permission.md</text>
+<text x="40" y="126" font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace">role-permission.md</text>
 <rect x="40" y="140" width="268" height="40" rx="6" fill="#f8e8e3" stroke="#e0442e" stroke-width="1.2"/>
 <text x="56" y="166" font-size="15" font-family="ui-monospace, Menlo, Consolas, monospace">title: 내 글 제목</text>
 <text x="186" y="166" font-size="15" font-family="ui-monospace, Menlo, Consolas, monospace">date: 2026-11-20</text>

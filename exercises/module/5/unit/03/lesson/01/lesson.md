@@ -54,8 +54,8 @@ Unit 2 실습 2-1 · 2-2에서는 계정 잠금과 세션 종료(세션, session
 | `incident.py` | Unit 1 실습 1-2 | `load_json` · `save_json` |
 | `containment_store.py` | Unit 2 실습 2-1 | `load_state` · `make_record` · `LOG_PATH` |
 | `account_actions.py` | Unit 2 실습 2-1 | `unlock_account` |
-| `audit.py` | M5 Unit 2 「응용과 Unit 3에 필요한 처리 함수 준비」 | `ip_actions.py` 가 조치 결과를 기록할 때 사용하는 `log_line` |
-| `ip_actions.py` | M5 Unit 2 「응용과 Unit 3에 필요한 처리 함수 준비」 | `block_ip` · `unblock_ip` · `DEFAULT_TTL` |
+| `audit.py` | Lab 3 Unit 2 「응용과 Unit 3에 필요한 처리 함수 준비」 | `ip_actions.py` 가 조치 결과를 기록할 때 사용하는 `log_line` |
+| `ip_actions.py` | Lab 3 Unit 2 「응용과 Unit 3에 필요한 처리 함수 준비」 | `block_ip` · `unblock_ip` · `DEFAULT_TTL` |
 | `containment_state.json` | 실습 2-2 실행 결과 | 잠긴 계정 같은 연습용 시스템 상태 |
 | `containment_log.json` | 실습 2-2 실행 결과 | 조치 기록 5건 |
 
@@ -126,7 +126,7 @@ PY
 | 파일 | 만드는 레슨 |
 |---|---|
 | `containment_store.py` · `account_actions.py` | Unit 2 실습 2-1 레슨 |
-| `audit.py` · `ip_actions.py` | M5 Unit 2 「응용과 Unit 3에 필요한 처리 함수 준비」 |
+| `audit.py` · `ip_actions.py` | Lab 3 Unit 2 「응용과 Unit 3에 필요한 처리 함수 준비」 |
 | `incident.py` | Unit 1 실습 1-2 레슨 |
 
 Unit 1 파일이 아예 없으면 `soar_response` 폴더를 오른쪽 클릭 › **New File** 로 `incident.py` 를 만들고, 오늘 쓰는 두 함수만 담은 아래 상자를 붙여 넣어도 핵심 실습 두 개를 할 수 있습니다. 선택 과제 3-1은 Unit 1 파일 전체가 있어야 합니다.
@@ -305,7 +305,7 @@ PY
 |---|---|---|
 | `No module named 'incident'` | <mark>Unit 1 `incident.py` 가 이 폴더에 없다는 뜻</mark> | 「이전 파일이 없을 때」 페이지를 보고 만든다 |
 | `No module named 'ip_actions'` | Unit 2 파일이 없다(`'containment_store'` · `'account_actions'` 도 같다) | 「이전 파일이 없을 때」 페이지를 보고 만든다 |
-| `cannot import name 'unblock_ip'` | 파일은 있지만 그 함수가 빠졌다 | `ip_actions.py` 를 Unit 2 M5 Unit 2 「응용과 Unit 3에 필요한 처리 함수 준비」 레슨의 코드를 붙여 넣는다 |
+| `cannot import name 'unblock_ip'` | 파일은 있지만 그 함수가 빠졌다 | `ip_actions.py` 를 Unit 2 Lab 3 Unit 2 「응용과 Unit 3에 필요한 처리 함수 준비」 레슨의 코드를 붙여 넣는다 |
 | `FileNotFoundError` | `containment_state.json` 이나 `alerts_thu.json` 같은 데이터 파일이 없다 | 이름과 폴더를 확인하고 이 레슨의 코드 상자로 다시 만든다 |
 | `JSONDecodeError` | 붙여 넣을 때 괄호나 따옴표가 빠졌다 | 파일 내용을 지우고 복사 버튼으로 다시 붙여 넣는다 |
 

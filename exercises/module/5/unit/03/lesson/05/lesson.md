@@ -71,11 +71,11 @@ source:
 |---|---|---|
 | Unit 1 | `incident.py` 전체(`INCIDENTS_PATH` 가 있어야 함) | 실습 1-2 |
 | Unit 1 | `enrichment.py` | 실습 1-3 |
-| M5 Unit 1 선택 과제 준비 | `routing.py` | Unit 1 Lesson 4 |
+| Lab 3 Unit 1 선택 과제 준비 | `routing.py` | Unit 1 Lesson 4 |
 | Unit 1 | `incident_samples.json` · `users_info.json` · `source_ips.json` · `trusted_ips.json` | 시작하기 레슨 |
 | Unit 2 | `containment_store.py` · `account_actions.py` | 실습 2-1 |
 | Unit 2 | `session_actions.py` · `containment.py` | 실습 2-2 |
-| M5 Unit 2 | `ip_actions.py` | Unit 2 Lesson 3 「응용과 Unit 3에 필요한 처리 함수 준비」 |
+| Lab 3 Unit 2 | `ip_actions.py` | Unit 2 Lesson 3 「응용과 Unit 3에 필요한 처리 함수 준비」 |
 | Unit 2 | `config/vip_accounts.json` · `config/allowlist_ips.json` · `ip_users.json` | 시작하기 레슨 |
 
 **[터미널]** 아래 명령으로 확인합니다. `앞 Unit 파일 정상` 이 나오면 됩니다. 시작하기 레슨의 두 함수짜리 `incident.py` 를 쓰고 있다면 `cannot import name 'INCIDENTS_PATH'` 가 나오니, Unit 1 실습 1-2의 `incident.py` 전체로 바꿉니다.
@@ -103,10 +103,10 @@ PY
 
 ```python exercise
 from enrichment import enrich_incident                                                      # Unit 1 실습 1-3 : 맥락 붙이기
-from routing import decide_route                                                            # M5 Unit 1 선택 과제의 경로 정하기
+from routing import decide_route                                                            # Lab 3 Unit 1 선택 과제의 경로 정하기
 from containment_store import make_record                                                   # 기록 한 건을 만드는 함수를 불러온다
 from containment import contain_account                                                     # Unit 2 실습 2-2 : 잠금 → 세션 종료
-from ip_actions import check_ip_policy, block_ip, DEFAULT_TTL                               # M5 Unit 2 Lesson 3의 IP 차단 함수
+from ip_actions import check_ip_policy, block_ip, DEFAULT_TTL                               # Lab 3 Unit 2 Lesson 3의 IP 차단 함수
 
 CONTAINMENT_BY_RULE = {"퇴사한 계정": "계정 조치", "경로 스캔": "IP 차단"}                  # 탐지된 규칙에 따라 할 조치 : 이 표에 없는 규칙은 조치하지 않는다
 FIREWALL_DOWN_FOR = ["INC-005"]                                                             # 방화벽 연결이 끊긴 상황을 흉내 낼 인시던트 번호 : 이 인시던트의 IP 차단은 실패한다

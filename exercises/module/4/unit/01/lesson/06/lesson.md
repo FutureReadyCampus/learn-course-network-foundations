@@ -132,7 +132,7 @@ print(text)                                                         # 파일 내
 | `save_events` | 이벤트 리스트와 파일 이름 | 없음(JSON 파일로 저장) | 5번 |
 
 - **직접 쓰는 곳은 세 함수**(번호 1 ~ 5)입니다.
-  - `count_by_source` 에서 값별 횟수를 세는 `counts.get(…, 0) + 1` 은 Module 3에서 쓴 방식과 같습니다.
+  - `count_by_source` 에서 값별 횟수를 세는 `counts.get(…, 0) + 1` 은 Lab 1에서 쓴 방식과 같습니다.
 
 ## 응용 1-3 · 이벤트를 합쳐 시간순 저장
 

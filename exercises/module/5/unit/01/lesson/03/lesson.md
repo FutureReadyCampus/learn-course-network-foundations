@@ -237,7 +237,7 @@ def make_log_entry(incident, playbook, action, result):                         
 | 코드 | 하는 일 |
 |---|---|
 | `datetime.now()` | 지금 시각을 구한다 |
-| `.strftime("%H:%M:%S")` | 그 시각을 `14:52:07` 같은 시:분:초 글자로 바꾼다(Module 4 Unit 1 에서 본 `strftime`) |
+| `.strftime("%H:%M:%S")` | 그 시각을 `14:52:07` 같은 시:분:초 글자로 바꾼다(Lab 2 Unit 1 에서 본 `strftime`) |
 | `str(숫자)` | 숫자를 글자로 바꾼다 |
 
 - 숫자는 글자와 `+` 로 바로 이어 붙일 수 없어서 `"TCK-" + str(1)` 처럼 바꾼 뒤 이어 붙입니다.

@@ -8,7 +8,7 @@ render: markdown
 
 ## 이번 글에서 답할 질문
 
-`_posts`에서 실습 전에 만든 M4 Unit 4 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/module/4/unit/4/lesson/9/page/1)에서 시작합니다.
+`_posts`에서 실습 전에 만든 Lab 2 Unit 4 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/module/4/unit/4/lesson/9/page/1)에서 시작합니다.
 
 **믿는 IP의 예외를 한 규칙에만 걸었을 때 어떤 알림이 빠지고 어떤 알림이 남았나요?**
 
@@ -46,7 +46,7 @@ python check_publish.py
 git status --short
 git add _posts/ anomaly_detection/
 git diff --cached --stat
-git commit -m "Publish M4 Unit 4 practice post"
+git commit -m "Publish Lab 2 Unit 4 practice post"
 git push
 ```
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img">
-<title>Unit 2 와 Module 3 Unit 1 의 파일을 anomaly_detection 폴더에서 불러 쓴다</title>
-<desc>normalized_events.json 과 login_detection.py 는 Unit 2 에서 만들었다. rbac.py 와 config 의 JSON 두 개는 Module 3 Unit 1 실습 1-1, 1-2 에서 만들었고 access_control 폴더에 있으므로, 다음 페이지에서 anomaly_detection 폴더에 새로 만든다.</desc>
+<title>Unit 2 와 Lab 1 Unit 1 의 파일을 anomaly_detection 폴더에서 불러 쓴다</title>
+<desc>normalized_events.json 과 login_detection.py 는 Unit 2 에서 만들었다. rbac.py 와 config 의 JSON 두 개는 Lab 1 Unit 1 실습 1-1, 1-2 에서 만들었고 access_control 폴더에 있으므로, 다음 페이지에서 anomaly_detection 폴더에 새로 만든다.</desc>
 <defs><marker id="a-p02-u3s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666660"/></marker></defs>
 <g font-family="Pretendard, 'Noto Sans KR', -apple-system, 'Segoe UI', sans-serif">
 <text x="30" y="32" font-size="19" font-weight="700" fill="#292929">이전 파일은 어디서 오나</text>
@@ -10,7 +10,7 @@
 <text x="46" y="130" font-size="15" fill="#292929">login_detection.py</text>
 <text x="46" y="154" font-size="14" fill="#666660">실습 2-3 · 응용 3-1 에서만 씀</text>
 <rect x="30" y="192" width="300" height="122" rx="8" fill="#fbf0dc" stroke="#9a6200" stroke-width="1.5"/>
-<text x="46" y="218" font-size="15" font-weight="700" fill="#292929">Module 3 Unit 1 · access_control/</text>
+<text x="46" y="218" font-size="15" font-weight="700" fill="#292929">Lab 1 Unit 1 · access_control/</text>
 <text x="46" y="246" font-size="15" fill="#292929">rbac.py (실습 1-2)</text>
 <text x="46" y="270" font-size="15" fill="#292929">config/users.json · roles.json</text>
 <text x="46" y="294" font-size="14" fill="#666660">(실습 1-1) 다른 폴더에 있음</text>

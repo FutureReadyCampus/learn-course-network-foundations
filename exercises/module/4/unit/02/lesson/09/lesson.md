@@ -8,7 +8,7 @@ render: markdown
 
 ## 이번 글에서 답할 질문
 
-`_posts`에서 실습 전에 만든 M4 Unit 2 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/module/4/unit/2/lesson/8/page/1)에서 시작합니다.
+`_posts`에서 실습 전에 만든 Lab 2 Unit 2 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/module/4/unit/2/lesson/8/page/1)에서 시작합니다.
 
 **실패 건수와 실패율로 비교했을 때 먼저 살펴볼 로그 소스는 왜 달랐나요?**
 
@@ -46,7 +46,7 @@ python check_publish.py
 git status --short
 git add _posts/ anomaly_detection/
 git diff --cached --stat
-git commit -m "Publish M4 Unit 2 practice post"
+git commit -m "Publish Lab 2 Unit 2 practice post"
 git push
 ```
 

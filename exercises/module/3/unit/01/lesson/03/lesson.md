@@ -72,7 +72,7 @@ source:
 | `if not 값:` | 값이 거짓(`False`)일 때 실행 |
 | `""" … """` | 함수 첫 줄의 **독스트링**(docstring · 닥스트링). 함수가 무엇을 받고 리턴하는지 적은 설명 글이고 실행에는 영향이 없음 |
 
-- 파이썬의 **모듈**은 `import` 로 불러 쓰는 기능 묶음이나 `.py` 파일입니다(`rbac.py` 도 다른 파일이 `from rbac import …` 로 불러 쓰면 모듈입니다). 이 과정의 단위인 「Module 3」과는 이름만 같고 다른 말입니다.
+- 파이썬의 **모듈**은 `import` 로 불러 쓰는 기능 묶음이나 `.py` 파일입니다(`rbac.py` 도 다른 파일이 `from rbac import …` 로 불러 쓰면 모듈입니다).
 - 파일은 `with open(파일, encoding="utf-8") as 파일변수:` 로 엽니다. `with` 아래 들여 쓴 줄이 끝나면 파일이 저절로 닫히고, `encoding="utf-8"` 은 한글 같은 글자가 깨지지 않게 읽으라는 뜻입니다.
 
 `rbac.py` 가 시작할 때 읽어 두는 `ROLES` · `USERS` 는 이런 모양이고, 함수는 `is_allowed, reason` 으로 나눠 리턴합니다.

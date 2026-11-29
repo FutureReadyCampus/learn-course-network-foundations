@@ -32,7 +32,7 @@ source:
 
 | 탐지된 규칙 | 점수 | 찾는 파일 |
 |---|---|---|
-| 퇴사한 계정 | 60 | `access_detection.py`(Module 3 Unit 3 실습 3-2) |
+| 퇴사한 계정 | 60 | `access_detection.py`(Lab 2 Unit 3 실습 3-2) |
 | 권한 없음 | 20 | `access_detection.py` |
 | 규칙은 허용인데 서버가 거절 | 10 | `access_detection.py` |
 | 업무 시간 밖 로그인 | 15 | `risk_inputs.json`(고정 시나리오 입력) |
@@ -129,14 +129,14 @@ Name: points, dtype: int64
 1. `risk_scores.py` · `exercise4-1_run.py` 두 파일을 만들고, `risk_scores.py` 의 `score_findings` 에서 `# ←` 가 있는 <mark>두 곳</mark>(① · ②)을 한 줄씩 채웁니다. 나머지 함수는 모두 미리 채워 두었습니다.
 2. 실행해서 <mark>탐지된 규칙 수</mark>(단계 1), <mark>대상별 점수</mark>(단계 2), <mark>저장한 건수</mark>(단계 3), <mark>저장된 기록</mark>(단계 4)를 읽고, 새로 생긴 `unit05_risk_scores.json` 을 VS Code 에서 열어 봅니다.
 
-`score_findings` 의 두 곳 말고는 모두 읽기만 하는 미리 채운 줄입니다. 가장 긴 `collect_findings` 는 Module 3 Unit 3 핵심 서버 탐지와 `risk_inputs.json` 의 고정 시나리오 입력을 (대상, 규칙) 쌍으로 모읍니다.
+`score_findings` 의 두 곳 말고는 모두 읽기만 하는 미리 채운 줄입니다. 가장 긴 `collect_findings` 는 Lab 2 Unit 3 핵심 서버 탐지와 `risk_inputs.json` 의 고정 시나리오 입력을 (대상, 규칙) 쌍으로 모읍니다.
 
 <h3><code>risk_scores.py</code></h3>
 
 ```python exercise
 import json                                        # 점수를 JSON 파일로 쓰기 위해 json 을 불러온다
 import pandas as pd                                    # 판다스를 pd 라는 짧은 이름으로 불러온다
-from access_detection import pick_server_failures, pick_suspicious, judge_failure  # Module 3 Unit 3 핵심 탐지 함수를 불러온다
+from access_detection import pick_server_failures, pick_suspicious, judge_failure  # Lab 2 Unit 3 핵심 탐지 함수를 불러온다
 
 RISK_INPUTS_PATH = "risk_inputs.json"  # 고정 시나리오 입력 파일
 
@@ -306,7 +306,7 @@ for record in records:                                 # 기록을 하나씩 꺼
 - [ ] `python exercise4-1_run.py` 를 실행해 단계 4가 `high dami 60 ['퇴사한 계정']` 으로 시작하는 다섯 줄로 나왔다
 <!-- /checklist -->
 
-5. **[VS Code]** 새로 생긴 `unit05_risk_scores.json` 을 열어 <mark>대상 5개가 점수 순으로 들어 있는지</mark> 확인합니다. 이 파일은 Module 4 Unit 5와 Module 5에서 다시 쓰니 지우거나 이름을 바꾸지 않습니다.
+5. **[VS Code]** 새로 생긴 `unit05_risk_scores.json` 을 열어 <mark>대상 5개가 점수 순으로 들어 있는지</mark> 확인합니다. 이 파일은 Lab 2 Unit 5와 Lab 3에서 다시 쓰니 지우거나 이름을 바꾸지 않습니다.
 
 <!-- checklist -->
 - [ ] 새로 생긴 `unit05_risk_scores.json` 을 VS Code 에서 열어 대상 5개를 확인했다

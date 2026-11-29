@@ -264,7 +264,7 @@ ls config
 
 <h2>3. 깃허브에 올리기</h2>
 
-Module 5 폴더를 처음 올리는 날이므로 올라가는 파일 목록을 꼭 확인합니다.
+Lab 3 폴더를 처음 올리는 날이므로 올라가는 파일 목록을 꼭 확인합니다.
 
 1. **[터미널]** `network-study-notes` 폴더로 옮기고 위치를 확인합니다. 결과가 `…/network-study-notes` 으로 끝나야 합니다.
    ```bash
@@ -310,7 +310,7 @@ Module 5 폴더를 처음 올리는 날이므로 올라가는 파일 목록을 �
 
 | 다시 쓰는 곳 | 오늘 만든 것 |
 |---|---|
-| Module 5 끝까지 | `config/playbook_registry.json` · `incident.py` · `incident_samples.json` 을 그대로 불러 쓴다 |
+| Lab 3 끝까지 | `config/playbook_registry.json` · `incident.py` · `incident_samples.json` 을 그대로 불러 쓴다 |
 | Unit 2 응용 2-2 · Unit 3 응용 3-1 | `enrichment.py` 의 `enrich_incident` 와 `users_info.json` · `source_ips.json` · `trusted_ips.json` (알림에 맥락을 붙일 때) |
 | Unit 2 응용 2-2 · Unit 3 응용 3-1 | 응용 준비 레슨의 `routing.py` |
 | Unit 2 응용 2-2 | 응용 준비 레슨의 `safe_runner.py` |

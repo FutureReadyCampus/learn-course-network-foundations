@@ -47,16 +47,16 @@ render: markdown
 
 **2. 새 글 파일 만들고 쓰기**
 
-1. **[VS Code]** 왼쪽 목록의 `network-study-notes` 안 `_posts` 폴더를 오른쪽 클릭 › **New File** 로 `2026-11-21-m3-u3-unused-permissions.md` 처럼 만듭니다(경로 `_posts/2026-11-21-m3-u3-unused-permissions.md`). 앞은 오늘 날짜, 뒤는 영문 제목입니다.
+1. **[VS Code]** 왼쪽 목록의 `network-study-notes` 안 `_posts` 폴더를 오른쪽 클릭 › **New File** 로 `2026-11-21-unused-permissions.md` 처럼 만듭니다(경로 `_posts/2026-11-21-unused-permissions.md`). 앞은 오늘 날짜, 뒤는 영문 제목입니다.
 2. 고른 글 틀을 붙여 넣고 맨 위 머리말을 고칩니다.
    ```
-   module: 3
+   lab: 1
    unit: 3
    ```
    `title` 과 `date` 를 내 글에 맞게 고칩니다. 날짜가 미래면 글이 목록에 나오지 않습니다.
 
 <!-- checklist -->
-- [ ] `_posts` 폴더에 오늘 날짜 이름(예: `_posts/2026-11-21-m3-u3-unused-permissions.md`)으로 글 파일을 만들고 글 틀을 붙여 넣었다
+- [ ] `_posts` 폴더에 오늘 날짜 이름(예: `_posts/2026-11-21-unused-permissions.md`)으로 글 파일을 만들고 글 틀을 붙여 넣었다
 <!-- /checklist -->
 
 3. 빈칸을 채우고 저장합니다. 코드는 따로 옮기지 않습니다. 오늘 만든 `access_control/review_unused.py` 가 같은 저장소 안에 있으니, 글에는 `전체 코드: access_control/review_unused.py` 처럼 위치만 적습니다.

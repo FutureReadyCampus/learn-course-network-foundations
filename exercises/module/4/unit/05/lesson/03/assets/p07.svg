@@ -3,7 +3,7 @@
 <desc>network-study-notes 으로 옮긴 뒤 git status 에 .env 나 .venv 가 보이면 .gitignore 를 고칩니다. 공개 파일을 확인하고 git add, git commit, git push 로 올린 뒤 브라우저에서 확인합니다.</desc>
 <defs><marker id="a-p07" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666660"/></marker></defs>
 <g font-family="Pretendard, 'Noto Sans KR', -apple-system, 'Segoe UI', sans-serif">
-<text x="20" y="32" font-size="19" fill="#292929" font-weight="700">Module 4 작업을 깃허브에 올리는 순서</text>
+<text x="20" y="32" font-size="19" fill="#292929" font-weight="700">Lab 2 작업을 깃허브에 올리는 순서</text>
 <g fill="#e6eefb" stroke="#2f6fd0" stroke-width="1.5">
 <rect x="20" y="50" width="260" height="58" rx="8"/><rect x="20" y="122" width="260" height="58" rx="8"/>
 <rect x="20" y="194" width="260" height="58" rx="8"/><rect x="20" y="266" width="260" height="70" rx="8"/>

@@ -8,7 +8,7 @@ render: markdown
 
 ## 이번 Unit의 주제로 글 쓰기
 
-`_posts`에서 실습 전에 만든 M5 Unit 3 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/module/5/unit/3/lesson/9/page/1)에서 시작합니다.
+`_posts`에서 실습 전에 만든 Lab 3 Unit 3 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/module/5/unit/3/lesson/9/page/1)에서 시작합니다.
 
 **자동 조치를 되돌릴 때 기존 잠금을 유지하는 이유**
 
@@ -46,7 +46,7 @@ python check_publish.py
 git status --short
 git add _posts/ soar_response/
 git diff --cached --stat
-git commit -m "Publish M5 Unit 3 practice post"
+git commit -m "Publish Lab 3 Unit 3 practice post"
 git push
 ```
 

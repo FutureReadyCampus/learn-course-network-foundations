@@ -13,7 +13,7 @@
 <line x1="226" y1="154" x2="262" y2="154" stroke="#666660" stroke-width="1.5" marker-end="url(#a-p02-u3w)"/>
 <rect x="270" y="52" width="430" height="128" rx="8" fill="#e6eefb" stroke="#2f6fd0" stroke-width="1.5"/>
 <text x="286" y="78" font-size="15" fill="#2f6fd0" font-weight="700">글 · VS Code › _posts › New File</text>
-<text x="286" y="104" font-size="15" fill="#292929">_posts/2026-11-21-m3-u3-unused-permissions.md</text>
+<text x="286" y="104" font-size="15" fill="#292929">_posts/2026-11-21-unused-permissions.md</text>
 <rect x="286" y="118" width="190" height="48" rx="6" fill="#ffffff" stroke="#2f6fd0" stroke-width="1"/>
 <text x="300" y="138" font-size="15" fill="#292929">title: 내 글 제목</text>
 <text x="300" y="158" font-size="15" fill="#e0442e" font-weight="700">date: 2026-11-21</text>

@@ -21,7 +21,7 @@ source:
 
 | 순서 | 시간 | 하는 일 |
 |---|---|---|
-| 1. 시작 | 15분 | 이 레슨을 읽고, M3 Unit 1 파일 확인 및 핵심 준비 함수 만들기 |
+| 1. 시작 | 15분 | 이 레슨을 읽고, Lab 1 Unit 1 파일 확인 및 핵심 준비 함수 만들기 |
 | 2. 핵심 실습 | 약 110분 | 핵심 준비 → 실습 3-1 → 실습 3-2 |
 | 3. 문제 해결 기록 | 20분 | 두 핵심 실습의 고민과 근거를 블로그 글 한 편으로 기록 |
 | 4. 응용 | 남는 시간 | 핵심 실습과 블로그 기록을 마친 뒤 선택 문제에 도전 |
@@ -49,15 +49,15 @@ source:
 
 응용을 하지 않아도 핵심 실습은 진행할 수 있습니다. 다음 Unit 4에서 필요한 나머지 함수와 데이터는 그 Unit의 안내에 따라 준비합니다.
 
-**이번 Unit에서 불러 쓰는 이전 파일** — 이번 Unit 코드는 M3 Unit 1(권한 정하기)에서 만든 파일만 불러 씁니다. M3 Unit 2(권한 주기)의 파일(요청서 · 승인 파일)은 쓰지 않으므로 따로 준비할 것이 없습니다.
+**이번 Unit에서 불러 쓰는 이전 파일** — 이번 Unit 코드는 Lab 1 Unit 1(권한 정하기)에서 만든 파일만 불러 씁니다. Lab 1 Unit 2(권한 주기)의 파일(요청서 · 승인 파일)은 쓰지 않으므로 따로 준비할 것이 없습니다.
 
 | 불러 쓰는 것 | 들어 있는 파일 | 쓰는 곳 | 없으면 만드는 곳 |
 |---|---|---|---|
-| 사용자 · 역할 딕셔너리 `USERS` · `ROLES` | `config/users.json` · `config/roles.json` · `rbac.py` | 실습 3-1 | M3 Unit 1 실습 1-1 · 1-2 |
-| 예외 리스트 `EXCEPTIONS` · 시각 형식 `TIME_FORMAT` | `config/exceptions.json` · `exception_policy.py` | 실습 3-1 · 3-2 | M3 Unit 1 시작하기 |
-| 설정 파일을 안전하게 읽는 `load_json` | `config_loader.py` | 실습 3-2 | M3 Unit 1 시작하기 |
+| 사용자 · 역할 딕셔너리 `USERS` · `ROLES` | `config/users.json` · `config/roles.json` · `rbac.py` | 실습 3-1 | Lab 1 Unit 1 실습 1-1 · 1-2 |
+| 예외 리스트 `EXCEPTIONS` · 시각 형식 `TIME_FORMAT` | `config/exceptions.json` · `exception_policy.py` | 실습 3-1 · 3-2 | Lab 1 Unit 1 시작하기 |
+| 설정 파일을 안전하게 읽는 `load_json` | `config_loader.py` | 실습 3-2 | Lab 1 Unit 1 시작하기 |
 
-M3 Unit 1에서 두 JSON 파일은 「실습 1-1」의 코드 상자와 「실습 1-1 정답」으로 만듭니다. `rbac.py`는 M3 Unit 1 「실습 1-2」 레슨의 코드 상자에 「실습 1-2 정답」의 채운 코드(①·②)를 붙여서 만듭니다. M3 Unit 1 시작하기에 있는 설정 파일과 함수를 그대로 사용합니다.
+Lab 1 Unit 1에서 두 JSON 파일은 「실습 1-1」의 코드 상자와 「실습 1-1 정답」으로 만듭니다. `rbac.py`는 Lab 1 Unit 1 「실습 1-2」 레슨의 코드 상자에 「실습 1-2 정답」의 채운 코드(①·②)를 붙여서 만듭니다. Lab 1 Unit 1 시작하기에 있는 설정 파일과 함수를 그대로 사용합니다.
 
 이번 Unit에서 만드는 파일도 뒤에서 이어 씁니다. 실습 3-1의 `review_list.py`는 실습 3-2와 응용에서, 실습 3-2의 `review_unused.py`는 응용 3-2 · 3-3과 다음 Unit 4에서 씁니다.
 
@@ -108,14 +108,14 @@ M3 Unit 1에서 두 JSON 파일은 「실습 1-1」의 코드 상자와 「실�
 VS Code에서 저장소 `network-study-notes`를 엽니다. 블로그를 처음 설정한다면 [GitHub Pages 설정 안내](__SITE__/exercises/module/3/unit/1/lesson/1/page/4)를 먼저 따라 하세요.
 
 1. 저장소 바로 아래에 `_posts` 폴더를 만듭니다. 이미 있으면 그 폴더를 엽니다.
-2. **New File**을 누르고 `2026-11-20-m3-u3-unused-permissions.md`처럼 이름을 짓습니다. 앞의 날짜는 오늘 날짜로 바꿉니다. 이번 유닛 글이 이미 있으면 그 파일을 이어 씁니다.
+2. **New File**을 누르고 `2026-11-20-unused-permissions.md`처럼 이름을 짓습니다. 앞의 날짜는 오늘 날짜로 바꿉니다. 이번 유닛 글이 이미 있으면 그 파일을 이어 씁니다.
 3. 새 파일에만 아래 틀을 복사하고 `date`를 파일명의 날짜와 맞춥니다. `published: false`는 초안을 블로그 목록에서 숨깁니다. GitHub에 올린 원본은 저장소에서 읽을 수 있으니 실습 데이터만 씁니다.
 
 <pre class="copyable"><code>---
 layout: post
 title: "권한 현황에서 어떤 계정이 미사용 점검 결과에도 나왔나요?"
 date: 2026-11-20
-module: 3
+lab: 1
 unit: 3
 published: false
 ---
