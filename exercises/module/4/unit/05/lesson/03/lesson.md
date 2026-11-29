@@ -312,6 +312,23 @@ def pick_suspicious(server_failures):      # 서버 실패 표를 받는 함수
 
 ## 실습 5-2 정리
 
+<section class="practice-debrief">
+
+예상과 다른 알림이나 빈 요약을 발견했을 때, 원인을 모르고 탐지 기준부터 바꾸면 문제를 더 찾기 어려워집니다.
+
+한 상황을 골라 원본 데이터, 판정 규칙, 실행 환경 가운데 어디에서 기대와 실제가 처음 갈라졌는지 따라갔습니다. 그 지점만 고치고 같은 입력을 다시 넣어야 바뀐 결과를 무엇이 설명하는지 알 수 있습니다.
+
+**더 생각해 보기**
+
+한 사례의 오탐을 고쳤다면 원래 잡아야 했던 문제 하나로도 다시 확인할 필요가 있을까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 상황이 생기면 | 확인 → 원인 → 고치기(추가 · 수정 · 삭제) → 다시 확인 |
@@ -320,6 +337,8 @@ def pick_suspicious(server_failures):      # 서버 실패 표를 받는 함수
 | 데이터를 고치는 곳 | 로그 줄 · `normalized_events.json` · 알림 파일(`review_alerts.json` · `login_alerts.json`) |
 | 규칙을 고치는 곳 | `SUSPICIOUS_STATUS` · `REPEAT_LIMIT` · `WINDOW_MINUTES` · `WEIGHTS` · `TRUSTED_IPS` |
 | 운영 환경 설정을 고치는 곳 | API 키와 모델 설정을 읽는 환경 변수·설정 파일 |
+
+</details>
 
 ---
 

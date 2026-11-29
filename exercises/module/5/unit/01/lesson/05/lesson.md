@@ -216,6 +216,23 @@ print("VIP 계정 알림", vip_count, "건")                        # VIP 계정
 
 ## 실습 1-3 정리
 
+<section class="practice-debrief">
+
+알림에 계정 이름과 IP만 있으면 지금도 근무하는 사람인지, 특별히 보호해야 하는 계정인지 판단하기 어렵습니다.
+
+사용자 정보와 신뢰 IP 목록을 조회해 기존 알림에 맥락을 붙였습니다. 보강된 출력에서 INC-001에는 퇴사 상태가, INC-003에는 VIP 표시가 붙습니다. 같은 위험 등급이어도 조치 전에 달리 살펴볼 이유가 생긴 셈입니다.
+
+**더 생각해 보기**
+
+조회 자료에서 사용자를 찾지 못했을 때 ‘일반 계정’과 ‘아직 모름’을 어떻게 구별해 남길까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 딕셔너리에 그 이름(키)이 있는지 (①) | `if entity in users_info:` |
@@ -224,6 +241,8 @@ print("VIP 계정 알림", vip_count, "건")                        # VIP 계정
 | 리스트에 포함되는지 검사한 결과 저장 (②) | `ip_info["ip_trusted"] = source_ips[entity] in trusted_ips` |
 | 함수 호출하기 (③) | `enrich_incident(incident, users_info, source_ips, trusted_ips)` |
 | 1 늘려 다시 저장하기 | `vip_count = vip_count + 1` |
+
+</details>
 
 ---
 

@@ -274,6 +274,23 @@ print("--- 단계 5: gate_results.json 에", len(results), "건 저장")  # 단�
 
 ## 실습 4-1 정리
 
+<section class="practice-debrief">
+
+위험 점수가 높다고 모든 대상을 자동으로 막으면 보호해야 할 업무까지 중단될 수 있습니다.
+
+정책으로 조치 요청을 자동 실행, 승인 필요, 차단 금지로 나누고 이유를 남겼습니다. 예시 여덟 건은 각각 세 건, 세 건, 두 건입니다. 승인 대기 요청 하나의 이유를 읽으면 왜 사람에게 넘겼는지 알 수 있습니다.
+
+**더 생각해 보기**
+
+위험 점수와 보호 대상 조건이 서로 다른 결정을 가리키면 무엇이 우선해야 할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 리스트 안에 있는지의 결과 리턴 | `return request["target"] in policy["allowlist_ips"]` |
@@ -284,5 +301,7 @@ print("--- 단계 5: gate_results.json 에", len(results), "건 저장")  # 단�
 | 두 결과를 함께 받기 | `score, reasons = risk_score(request, policy)` |
 | 기준 이상이면 | `if score >= policy["approval_score"]:` |
 | 1 늘려 다시 저장하기 | `counts[decision] = counts[decision] + 1` |
+
+</details>
 
 ---

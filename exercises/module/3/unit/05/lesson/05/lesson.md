@@ -377,6 +377,23 @@ print("거부", user_limit, "번 이상 사용자:", heavy)                  # �
 
 ## 응용 5-1 정리
 
+<section class="practice-debrief">
+
+거부가 많이 발생한 한 주를 설명하려면 거부 건수와 전체 요청 수를 함께 봐야 합니다.
+
+로그를 읽어 전체 건수와 거부 건수로 거부율을 구하고 기준과 비교했습니다. 요청이 0건이면 계산값도 0이므로 주간 기록을 읽을 때는 분모가 얼마였는지 함께 확인합니다.
+
+**더 생각해 보기**
+
+거부율이 같은 두 주의 요청 수가 각각 2건과 2천 건이라면 같은 경고를 보내는 것이 좋을까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 로그 한 줄을 딕셔너리로 | `entry = json.loads(line)` → `entries.append(entry)` (`read_log` 안) |
@@ -391,6 +408,8 @@ print("거부", user_limit, "번 이상 사용자:", heavy)                  # �
 | 보고서 줄 모으기 | `lines.append("…")` → `"\n".join(lines)` |
 | 파일 열기 | `open(file_name, "w", encoding="utf-8")` |
 | 파일에 쓰기 | `report_file.write(text)` |
+
+</details>
 
 보고서 줄 모으기와 파일 열기 · 쓰기는 준비한 `weekly_report.py` 의 코드입니다.
 

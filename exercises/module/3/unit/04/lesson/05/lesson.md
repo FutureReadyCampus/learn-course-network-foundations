@@ -328,6 +328,23 @@ for role in names_by_role:                                       # 두 역할을
 
 ## 응용 4-1 정리
 
+<section class="practice-debrief">
+
+한 사람의 권한을 거두려다가 공유 역할을 수정하면 그 역할을 쓰는 동료도 영향을 받습니다.
+
+권한을 얻은 출처와 재직 상태에 따라 예외 삭제, 역할 해제, 역할에서 권한 빼기로 계획을 나눴습니다. 공유 역할을 바꾸는 계획의 영향 수를 그 역할을 가진 사용자 수와 비교해 보세요.
+
+**더 생각해 보기**
+
+한 사람만 잠시 업무에서 빠지면 공유 역할에서 권한을 빼는 대신 어떤 선택을 검토할 수 있을까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 예외로 받은 권한인지 | `if "예외" in finding["source"]:` |
@@ -343,6 +360,8 @@ for role in names_by_role:                                       # 두 역할을
 | 역할 해제: 역할의 권한 리스트 | `role_permissions = roles[info["role"]]` |
 | 역할 해제의 영향 | `impact = len(role_permissions)` |
 | 역할에서 권한 빼기의 영향 | `impact = role_counts[info["role"]]` |
+
+</details>
 
 - `build_plan` 은 지울 대상과 영향을 정합니다. 역할 두 경우의 영향은 직접 씁니다.
 

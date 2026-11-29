@@ -431,12 +431,31 @@ for item in not_chained:                               # 연결되지 않은 사
 
 ## 응용 4-1 정리
 
+<section class="practice-debrief">
+
+한 시스템의 기록만 보면 평범해 보이는 행동이 여러 시스템에서 가까운 시간에 이어질 수 있습니다.
+
+웹 기록에 IP로 확인한 사용자 이름을 붙인 뒤 판정 서버·SaaS 기록과 합쳐 사용자와 시각순으로 살펴봤습니다. 한 사용자의 시간 구간에서 서로 다른 출처가 몇 종류인지 세면 연관 신호를 확인할 수 있습니다.
+
+**더 생각해 보기**
+
+사무실 공용 IP라면 같은 사람의 행동으로 묶기 전에 무엇을 더 확인해야 할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | IP 로 사용자 채우기 | `users = web_part["ip"].map(ip_user)` |
 | 표 위아래로 잇기 | `timeline = pd.concat([server_part, saas_part, web_part])` |
 | 열 두 개로 정렬 | `timeline = timeline.sort_values(["user", "time"])` |
 | 이유 문장 만들기 | `reason = "서로 다른 로그 " + str(source_count) + "종류 · " + str(span) + "분 안"` |
+
+</details>
 
 ---
 <!-- answer: 08|응용 4-1 정답 -->

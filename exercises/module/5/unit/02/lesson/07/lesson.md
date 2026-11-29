@@ -231,6 +231,23 @@ PY
 
 ## 응용 2-3 정리
 
+<section class="practice-debrief">
+
+임시 차단이 업무에 필요한 IP까지 막거나 해제 기한을 넘겨 계속 남으면 대응 자체가 장애가 됩니다.
+
+차단 전에 허용 목록을 확인하고 임시 차단에는 만료 시각을 기록했습니다. 허용된 IP가 차단 상태에 없는지, 시간이 지난 뒤에는 기한이 끝난 항목만 풀렸는지를 따로 확인합니다.
+
+**더 생각해 보기**
+
+차단 중에 해당 IP가 새로 허용 목록에 들어오면 어떤 시점에 다시 검사해야 할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 리스트 안에 있는지 확인한 결과 리턴 | `return ip in allowlist_ips` |
@@ -239,6 +256,8 @@ PY
 | 딕셔너리에 값 저장하기 | `state["block_expiry"][ip] = state["clock"] + ttl` |
 | 이하이면 | `if end_time <= state["clock"]:` |
 | 빈 문자열과 같으면 | `if refusal == "":` |
+
+</details>
 
 ---
 

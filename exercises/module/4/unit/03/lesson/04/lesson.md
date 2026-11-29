@@ -319,11 +319,30 @@ for alert in saved_alerts:                                                      
 
 ## 응용 3-1 정리
 
+<section class="practice-debrief">
+
+로그인 실패와 요청 급증을 따로 출력하면 담당자가 한쪽을 놓치거나 같은 숫자를 서로 다른 뜻으로 읽을 수 있습니다.
+
+유형, 대상, 횟수, 설명, 확인 상태를 같은 형식으로 묶어 알림 파일에 저장했습니다. 같은 대상 칸이라도 로그인 실패 알림에는 IP가, 급증 알림에는 해당 분이 들어간다는 점을 한 건씩 열어 확인합니다.
+
+**더 생각해 보기**
+
+담당자가 해당 알림에서 원본 로그로 바로 돌아가려면 어떤 식별자를 추가하면 좋을까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 알림 한 건 | `alert = {"type": alert_type, "target": target, "count": count, "note": note, "status": "확인 필요"}` |
 | 센 결과를 한 쌍씩 | `for ip_address, count in alert_ips.items():` (미리 채움) |
 | 시각 값을 문자열로 | `target = str(minute)` |
 | 파일에 저장 | `with open(path, "w", encoding="utf-8") as file:` → `json.dump(alerts, file, ensure_ascii=False, indent=2)` |
+
+</details>
 
 ---

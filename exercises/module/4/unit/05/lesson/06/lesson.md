@@ -317,6 +317,23 @@ run_pipeline()                     # 읽기부터 보고서 저장까지 한 번
 
 ## 응용 5-3 정리
 
+<section class="practice-debrief">
+
+탐지, 점수 계산, 요약이 따로 성공해도 앞 단계의 결과가 다음 단계로 전달되지 않으면 완성된 보고서는 다른 사건을 설명할 수 있습니다.
+
+같은 이벤트에서 탐지 결과를 만들고 그 결과로 점수와 보고서를 차례로 채웠습니다. 보고서에서 대상 하나를 골라 점수와 이유를 원래 탐지 결과까지 거슬러 올라가 보세요.
+
+**더 생각해 보기**
+
+요약 호출만 실패한 날에도 남겨야 할 보고서 내용은 무엇일까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 앞 결과를 다음 함수에 전달 | `findings = collect_findings(events)` |
@@ -324,6 +341,8 @@ run_pipeline()                     # 읽기부터 보고서 저장까지 한 번
 | 로그 종류마다 개수 | `source_event_counts = events["source"].value_counts()` |
 | 시리즈를 딕셔너리로 | `source_count_dict = source_event_counts.to_dict()` |
 | 보고서 딕셔너리 | `report = {"date": REPORT_DATE, … "summaries": summaries}` |
+
+</details>
 
 ---
 <!-- answer: 07|응용 5-3 정답 -->

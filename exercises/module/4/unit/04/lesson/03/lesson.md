@@ -322,12 +322,31 @@ for record in records:                                 # 기록을 하나씩 꺼
 
 ## 실습 4-1 정리
 
+<section class="practice-debrief">
+
+탐지 규칙 여러 개가 울렸을 때 담당자가 어느 대상부터 볼지 결정하려면 위험 순서와 그 근거가 함께 필요합니다.
+
+규칙마다 정한 점수를 대상별로 합산하고 등급 옆에 이유를 저장했습니다. 예시의 첫 줄에서 dami의 60점이 ‘퇴사한 계정’과 함께 나옵니다. 점수만 봤을 때보다 어떤 원본을 먼저 열지 판단하기 쉽습니다.
+
+**더 생각해 보기**
+
+한 사건을 설명하는 규칙 두 개가 동시에 울리면 점수를 단순히 더해도 될까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | ① 규칙마다 점수 채우기 | `points = findings_table["rule"].map(WEIGHTS)` |
 | ② 대상마다 점수 더하기 | `totals = grouped["points"].sum()` |
 | 등급 정하기(미리 채움) | `if score >= HIGH_LIMIT:` → `return "high"` |
 | 기록 만들기(미리 채움) | `record = {"entity": entity, "score": int(score), …}` |
+
+</details>
 
 ---
 <!-- answer: 08|실습 4-1 정답 -->

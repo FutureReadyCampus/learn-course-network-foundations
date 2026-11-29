@@ -334,6 +334,23 @@ for entry in entries:                                                  # 읽은 
 
 ## 실습 1-1 정리
 
+<section class="practice-debrief">
+
+접속 로그 한 줄에는 주소, 요청, 상태 코드가 붙어 있습니다. 요청 안에도 공백이 있어서 줄 전체를 공백으로만 자르면 경로를 잘못 읽기 쉽습니다.
+
+큰따옴표로 요청의 경계를 먼저 찾고 안쪽에서 메서드와 경로를, 바깥에서 IP와 상태 코드를 읽었습니다. 30줄 가운데 28줄을 읽고 2줄은 읽기 실패로 남깁니다. 출력에서 `/board?page=2`가 온전히 남는지도 확인해 보세요.
+
+**더 생각해 보기**
+
+읽을 수 없는 줄을 조용히 버리면 다음 날 수집 상태를 점검할 때 어떤 단서를 잃을까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 한 줄을 세 조각으로 | `prefix, request_text, suffix = line.split('"', 2)` (`split_request`) |
@@ -342,5 +359,7 @@ for entry in entries:                                                  # 읽은 
 | 접속자 주소 | `parts = prefix.split()` → `client_ip = parts[0]` (`read_client`) |
 | 깨진 줄은 읽기 실패 | `if line.count('"') < 2:` → `return None` (`parse_line`) |
 | 상태 코드 큰 구분 | 2 성공 · 3 이동 · 4 요청한 쪽 문제 · 5 서버 문제 |
+
+</details>
 
 ---

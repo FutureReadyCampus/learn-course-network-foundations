@@ -365,6 +365,23 @@ print("판정까지 간 응답", answered, "건 / 로그에 남은 줄", len(ent
 
 ## 응용 4-3 정리
 
+<section class="practice-debrief">
+
+판정 함수를 서버에서 호출하면 요청한 쪽은 결과가 필요하고, 운영자는 나중에 그 결과를 설명할 기록이 필요합니다.
+
+서버에서 요청 값을 확인해 판정 결과와 이유를 돌려주고 요청 로그에는 새 줄을 덧붙였습니다. 같은 요청의 응답과 로그를 맞춰 보고 다음 요청 뒤에도 앞선 기록이 남는지 확인합니다.
+
+**더 생각해 보기**
+
+필수 값이 빠진 요청과 정상 입력을 정책상 거부한 요청을 기록에서 어떻게 구별하면 좋을까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 주소에서 값 꺼내기 | `user = request.args.get("user")` (미리 채움) |
@@ -376,6 +393,8 @@ print("판정까지 간 응답", answered, "건 / 로그에 남은 줄", len(ent
 | 모양이 틀리면 없다고 알리기 | `except ValueError:` → `return None` |
 | 서버 켜기 · 끄기 | `python access_server.py` · `Ctrl + C` |
 | 요청 보내기 | `python send_checks.py` (다른 터미널) |
+
+</details>
 
 ---
 

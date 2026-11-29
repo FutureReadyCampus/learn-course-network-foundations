@@ -351,6 +351,23 @@ for item in pending:                                                            
 
 ## 응용 2-2 정리
 
+<section class="practice-debrief">
+
+잠깐의 연결 오류로 조치가 실패할 때마다 사람이 처음부터 다시 처리해야 한다면 다른 알림까지 밀릴 수 있습니다.
+
+다시 시도할 수 있는 오류에는 횟수를 제한해 재시도하고 끝내 성공하지 못한 건은 실패 목록에 남겼습니다. 시도 기록과 최종 목록을 대조하면 한때 실패했지만 복구된 건을 따로 구별할 수 있습니다.
+
+**더 생각해 보기**
+
+응답만 끊기고 실제 조치는 이미 끝났을 가능성이 있다면 다시 시도하기 전에 어떤 상태를 읽어야 할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 함수 결과를 변수에 담기 | `result = flaky_run_action(action, incident, state, fail_plan)` |
@@ -358,6 +375,8 @@ for item in pending:                                                            
 | 오류 내용을 문자열로 바꿔 저장하기 | `last_error = str(error)` |
 | 글자가 어떤 말로 시작하면 | `if result.startswith("실패"):` |
 | 리스트에 추가 | `failures.append(entry)` |
+
+</details>
 
 ---
 

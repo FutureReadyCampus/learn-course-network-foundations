@@ -374,6 +374,23 @@ print("--- 단계 4: 알림 기준(임계값)", limit, "번 이상")            
 
 ## 응용 2-1 정리
 
+<section class="practice-debrief">
+
+몇 건부터 알림을 보낼지는 평소 로그인 실패가 어느 정도인지 살펴봐야 정할 수 있습니다.
+
+일별 실패 기록의 평균과 최댓값을 구하고 실습에서는 관찰한 최댓값보다 한 건 많은 수를 기준으로 삼았습니다. 과거 최댓값과 새 기준을 나란히 두면 어느 날부터 알림이 생길지 설명할 수 있습니다.
+
+**더 생각해 보기**
+
+기준을 만드는 기간에 장애가 있었던 하루가 섞였다면 이후 알림은 얼마나 민감해질까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | CSV 파일을 표로 읽기 | `daily = pd.read_csv(path)` (`load_daily_failures`) |
@@ -381,5 +398,7 @@ print("--- 단계 4: 알림 기준(임계값)", limit, "번 이상")            
 | 평균 | `average = daily_failed_logins.mean()` |
 | 최댓값 | `maximum = daily_failed_logins.max()` |
 | 알림 기준 | `limit = maximum + 1` (`make_limit`) |
+
+</details>
 
 ---

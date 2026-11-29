@@ -290,6 +290,23 @@ for entry in action_log:                                                        
 
 ## 응용 1-2 정리
 
+<section class="practice-debrief">
+
+같은 알림이 되풀이되거나 잘못된 알림이 몰리면 정상 계정까지 연달아 잠길 수 있습니다.
+
+이미 잠긴 계정은 건너뛰고 잠긴 계정 수가 한도에 도달하면 추가 잠금을 멈춥니다. 중복으로 건너뛴 경우와 세 계정 한도에 걸린 경우의 기록을 비교하면 다음에 담당자가 할 일도 구별할 수 있습니다.
+
+**더 생각해 보기**
+
+실제 사고로 네 번째 계정을 잠가야 한다면 멈춘 요청을 누가 어디서 이어받아야 할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 두 조건이 모두 참이면 | `if action == "계정 잠금" and entity in state["locked_users"]:` |
@@ -298,6 +315,8 @@ for entry in action_log:                                                        
 | 같지 않으면 | `if skip_reason != "":` |
 | 다른 함수의 결과를 그대로 리턴 | `return run_action(action, incident, state)` |
 | 글자가 어떤 말로 시작하면 | `if result_text.startswith("건너뜀"):` |
+
+</details>
 
 ---
 

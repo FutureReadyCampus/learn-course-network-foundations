@@ -250,6 +250,23 @@ for user, resource, action in REQUESTS:                          # 요청을 하
 
 ## 실습 1-2 정리
 
+<section class="practice-debrief">
+
+같은 seoyeon의 요청인데 영업 조회는 허용하고 정산 조회는 막아야 합니다. 사용자 이름과 재직 여부만 확인하면 두 요청이 모두 통과할 수 있습니다.
+
+요청한 자원과 작업을 하나의 권한 이름으로 묶어 역할의 목록에서 찾았습니다. 실행 결과에서 seoyeon의 두 줄을 나란히 읽어 보세요. 영업 조회에는 허용이, 정산 조회에는 ‘권한 없음’이 남아야 검사가 두 요청을 구별한 것입니다.
+
+**더 생각해 보기**
+
+등록되지 않은 사용자와 권한이 부족한 사용자에게 같은 거부 사유를 남기면 나중에 무엇을 구별하기 어려울까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 |
 |---|---|
 | JSON 파일 읽기 | `with open("config/roles.json", encoding="utf-8") as roles_file:` → `json.load(roles_file)` |
@@ -258,5 +275,7 @@ for user, resource, action in REQUESTS:                          # 요청을 하
 | 리스트에 없으면 거부 | `if permission not in ROLES[role]: return False, "권한 없음"` |
 | 끝까지 지나면 허용 | `return True, "허용"` |
 | 다른 파일에서 쓰기 | `from rbac import check_permission` |
+
+</details>
 
 ---

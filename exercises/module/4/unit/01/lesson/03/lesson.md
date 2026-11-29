@@ -381,12 +381,31 @@ print(result_counts)                                                            
 
 ## 실습 1-2 정리
 
+<section class="practice-debrief">
+
+날짜가 적힌 방식이 다르면 글자 순서로 정렬한 결과와 실제 발생 순서가 달라질 수 있습니다.
+
+웹 서버의 시각을 날짜 값으로 읽은 뒤 같은 형식으로 기록하고, 상태 코드 400부터 실패로 분류했습니다. 예시의 성공 15건과 실패 13건을 더하면 정규화한 28건과 맞습니다. 읽지 못한 2줄은 이 합계 밖에 있습니다.
+
+**더 생각해 보기**
+
+다른 시간대를 쓰는 서버를 추가한다면, 시간대 정보를 떼기 전에 어떤 변환을 해야 두 서버의 사건 순서를 믿을 수 있을까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 문자열 시각을 시각 값으로 | `parsed = datetime.strptime(time_text, NGINX_TIME_FORMAT)` |
 | 시간대 정보 떼기 | `local_time = parsed.replace(tzinfo=None)` |
 | 공통 모양 문자열로 | `time_out = local_time.strftime(COMMON_TIME_FORMAT)` |
 | 상태 코드 → 결과 | `if status >= 400:` → `return "실패"` → `return "성공"` |
+
+</details>
 
 ---
 

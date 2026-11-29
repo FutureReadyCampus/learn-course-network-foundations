@@ -388,6 +388,23 @@ print(first_saas)                                                           # Sa
 
 ## 응용 1-2 정리
 
+<section class="practice-debrief">
+
+판정 서버는 허용 여부를 기록하고 SaaS는 별도 열에 처리 결과를 기록합니다. 두 값을 그대로 두면 같은 실패도 함께 세기 어렵습니다.
+
+JSON과 CSV를 각 형식에 맞게 읽고 사용자·시각·결과를 공통 이벤트에 옮겼습니다. 원본에서 한 행씩 골라 변환 후 사용자와 성공·실패 값이 여전히 같은 뜻인지 대조합니다.
+
+**더 생각해 보기**
+
+서로 다른 도메인의 이메일에 같은 사용자 이름이 있다면 주소에서 이름만 떼어 써도 될까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 판정 서버 시각 바꾸기 | `parsed = datetime.strptime(time_text, SERVER_TIME_FORMAT)` → `time_out = parsed.strftime(COMMON_TIME_FORMAT)` |
@@ -395,5 +412,7 @@ print(first_saas)                                                           # Sa
 | 메일 주소에서 이름 꺼내기 | `account_parts = row["account"].split("@")` → `user = account_parts[0]` |
 | `outcome` → 성공 · 실패 | `result = RESULT_MAP[outcome]` |
 | CSV 를 딕셔너리로 읽기 | `reader = csv.DictReader(saas_file)` → `for row in reader:` |
+
+</details>
 
 ---

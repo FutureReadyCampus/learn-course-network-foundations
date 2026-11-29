@@ -270,6 +270,23 @@ for result in results:                                           # 점검 결과
 
 ## 실습 5-1 정리
 
+<section class="practice-debrief">
+
+계정이 남아 있는지 한 번 훑는 것만으로는 만료된 예외나 다른 부서의 역할까지 발견하기 어렵습니다.
+
+재직 여부, 예외 만료 시각, 역할과 부서의 일치를 따로 점검했습니다. 실패한 항목 하나를 골라 원본 사용자나 예외 번호까지 따라가면 무엇을 고쳐야 하는지 좁힐 수 있습니다.
+
+**더 생각해 보기**
+
+부서 이동 직후처럼 예외가 정당할 수 있는 경우에는 누구에게 무엇을 확인해야 할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 점검할 데이터 읽기 | `state = load_state("config/week_state.json")` (미리 채움) |
@@ -280,5 +297,7 @@ for result in results:                                           # 점검 결과
 | 역할의 부서 찾기 (③) | `expected_dept = role_dept[info["role"]]` |
 | 부서가 다른 사용자 찾기 | `if expected_dept != info["dept"]:` (미리 채움) |
 | 통과 · 실패 | 문제 리스트가 비었으면 통과, 아니면 실패 |
+
+</details>
 
 ---

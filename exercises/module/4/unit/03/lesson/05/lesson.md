@@ -445,11 +445,30 @@ print("--- 단계 3: 파일을 5번 이상 내려받은 사용자", bulk_users) 
 
 ## 응용 3-2 정리
 
+<section class="practice-debrief">
+
+업무 시간 밖 로그인, 낯선 IP, 반복 다운로드는 각기 다른 이유로 확인이 필요한 신호입니다.
+
+로그인 시각은 업무 시간과, 접속 IP는 해당 사용자의 평소 IP와 비교하고 다운로드는 사용자별로 셌습니다. 평소 IP 기록 자체가 없는 경우와 기존 기록과 다른 경우를 구분하는 조건을 찾아보세요.
+
+**더 생각해 보기**
+
+출장 중인 직원에게서 세 신호가 함께 나왔다면 어떤 사실을 먼저 확인하고 판단할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 범위 안인지 | `is_business_hour = hours.between(BUSINESS_START, BUSINESS_END)` |
 | 조건 뒤집기 | `is_off_hours = ~is_business_hour` |
 | 평소 기록이 있는지 | `has_usual_ip = usual_ip is not None` |
 | 평소 IP 와 다른지 | `is_new_ip = ip != usual_ip` |
+
+</details>
 
 ---

@@ -350,6 +350,23 @@ print(summary)                                        # 요약 문장을 출력�
 
 ## 응용 4-3 정리
 
+<section class="practice-debrief">
+
+새 로그인 규칙을 추가한 뒤 알림이 많아졌다고 해서 놓친 문제까지 줄었다고 단정할 수 없습니다.
+
+기존 알림과 새 알림을 합친 뒤 실제 문제 번호로 다시 대조했습니다. 추가 알림이 이미 잡은 문제를 한 번 더 가리킨 것인지, 미탐 목록의 문제를 처음 찾아낸 것인지 확인합니다.
+
+**더 생각해 보기**
+
+새로 찾은 문제 하나에 오탐이 여러 건 따라온다면 담당자는 어떤 자료로 규칙의 가치를 판단할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 표 두 개를 위아래로 이어 붙이기 | `all_alerts = pd.concat([alerts, login_alerts])` |
@@ -357,6 +374,8 @@ print(summary)                                        # 요약 문장을 출력�
 | 리스트 안에 있는지 | `is_caught = problems["id"].isin(caught_ids)` |
 | 조건 뒤집기 | `is_missed = ~is_caught` |
 | 숫자를 문자열로 바꿔 이어 붙이기 | `"알림 " + str(alert_count) + "개 중 …"` |
+
+</details>
 
 ---
 <!-- answer: 08|응용 4-3 정답 -->

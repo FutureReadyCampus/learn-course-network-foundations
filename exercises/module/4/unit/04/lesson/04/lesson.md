@@ -274,6 +274,23 @@ print("진짜 문제였던 알림 수:", real_removed_count)   # 0 이면 진짜
 
 ## 실습 4-2 정리
 
+<section class="practice-debrief">
+
+정상 작업에서 오탐이 반복됐지만, 그 IP에서 오는 알림을 모두 무시하면 다른 문제까지 가려질 수 있습니다.
+
+예외를 IP와 해당 규칙이 모두 맞는 경우로 좁혔습니다. 샘플에서 알림은 7건에서 5건으로, 오탐은 4건에서 2건으로 줄었습니다. 빠진 두 건에 실제 문제가 없었는지까지 대조해야 이 변경을 평가할 수 있습니다.
+
+**더 생각해 보기**
+
+이 IP의 용도가 바뀐다면 예외를 언제 다시 검토해야 할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 값이 같은지 비교(미리 채움) | `is_ip_rule = alerts["rule"] == IP_RULE` |
@@ -281,6 +298,8 @@ print("진짜 문제였던 알림 수:", real_removed_count)   # 0 이면 진짜
 | ② 두 조건이 모두 맞는 행 | `is_removed = is_ip_rule & is_trusted` |
 | 조건에 맞는 행만(미리 채움) | `kept_alerts = alerts[is_kept]` |
 | ③ 같은 값을 한 번씩만 | `removed_users = removed_alerts["user"].unique()` |
+
+</details>
 
 ---
 

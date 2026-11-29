@@ -270,6 +270,23 @@ for item in labeled:                                                            
 
 ## 응용 1-1 정리
 
+<section class="practice-debrief">
+
+관리 경로에서 난 403 오류는 일반 오류로도, 먼저 살펴볼 의심 요청으로도 볼 수 있습니다. 어느 조건을 먼저 검사하는지가 중요합니다.
+
+401·403 또는 관리 경로에 해당하는 요청을 먼저 의심으로 분류하고 남은 요청에서 일반 오류를 골랐습니다. 두 조건을 모두 만족하는 한 줄을 따라가면 그 순서가 최종 분류에 미치는 영향을 볼 수 있습니다.
+
+**더 생각해 보기**
+
+정상적인 관리자의 접속도 의심으로 묶였다면 어떤 정보가 더 있어야 조사 순서를 정할 수 있을까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 상태 코드가 401 이나 403 인지 | `bad_status = entry["status"] in SUSPICIOUS_STATUS` (`is_suspicious`) |
@@ -278,5 +295,7 @@ for item in labeled:                                                            
 | 오류인지 | `return entry["status"] >= 400` (`is_error`) |
 | 가르는 순서 | `if is_suspicious(entry):` → `return "의심"` → `if is_error(entry):` → `return "오류"` → 나머지는 `"정상"` |
 | SIEM(심)이 하는 일 | 수집 → 정규화 → 탐지 → 알림 · 조사 |
+
+</details>
 
 ---

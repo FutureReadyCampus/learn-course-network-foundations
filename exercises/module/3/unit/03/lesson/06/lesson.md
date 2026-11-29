@@ -292,6 +292,23 @@ print(names)                                                     # 후보가 아
 
 ## 응용 3-2 정리
 
+<section class="practice-debrief">
+
+여러 점검에서 같은 권한이 발견되면 항목 수만 더해서는 실제로 몇 건을 검토해야 하는지 알기 어렵습니다.
+
+사용자·권한·부여 출처로 같은 항목을 찾아 한 행에 여러 사유를 모았습니다. 미사용이면서 다른 규칙에도 걸린 행에서 두 사유가 남는지, 출처가 다른 권한은 구분되는지 살펴봅니다.
+
+**더 생각해 보기**
+
+출처를 빼고 합치면 담당자가 잘못 회수할 수 있는 사례는 무엇일까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 | 쓰는 곳 |
 |---|---|---|
 | 권한의 식별 키 만들기 | `key = key + ":" + entry["source"]` | `entry_key` |
@@ -301,5 +318,7 @@ print(names)                                                     # 후보가 아
 | 90일 넘게 안 썼는지 (리스트에서 찾기) | `if key in unused_keys:` → `reasons.append(…)` | `collect_reasons` |
 | 이유가 하나라도 있는지 | `if len(reasons) > 0:` | `generate_report` |
 | 후보 만들기 | `finding = entry.copy()` → `finding["reasons"] = reasons` | `generate_report` |
+
+</details>
 
 ---

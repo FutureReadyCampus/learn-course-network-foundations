@@ -267,6 +267,23 @@ print("--- 단계 4: 파일에 저장된 티켓", len(saved), "장")            
 
 ## 응용 3-3 정리
 
+<section class="practice-debrief">
+
+중요한 티켓은 제때 알려야 하지만 확인이 늦다는 이유로 같은 알림을 계속 보내면 다른 티켓까지 묻힙니다.
+
+등급에 맞는 전파 대상과 간격을 정하고, 전송 실패에는 제한된 횟수만 재시도했습니다. 최초 전파, 간격 안의 재요청, 전송 실패의 기록을 비교하면 기다린 경우와 보내지 못한 경우를 구별할 수 있습니다.
+
+**더 생각해 보기**
+
+마지막 재시도까지 실패하면 누구에게 어떤 다른 경로로 알려야 할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 딕셔너리에서 값을 읽어 리턴 | `return table[grade]` |
@@ -276,6 +293,8 @@ print("--- 단계 4: 파일에 저장된 티켓", len(saved), "장")            
 | 번호를 1 부터 하나씩 읽기 | `for attempt in range(1, max_tries + 1):` |
 | 함수 결과를 변수에 저장 | `result = send_ticket_notice(ticket, alert["minute"], rules)` |
 | 1 늘려 다시 저장 | `sent_count = sent_count + 1` |
+
+</details>
 
 ---
 

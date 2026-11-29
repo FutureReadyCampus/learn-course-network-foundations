@@ -330,6 +330,23 @@ for entry in unused:                                             # 후보를 한
 
 ## 실습 3-2 정리
 
+<section class="practice-debrief">
+
+오래 쓰지 않은 권한을 찾으려면 마지막 사용이 오래된 경우와 사용 기록 자체를 찾을 수 없는 경우를 함께 다뤄야 합니다.
+
+사용자와 권한을 한 쌍으로 마지막 사용 기록을 찾았습니다. 기록이 없거나 지난 날수가 90일을 넘은 항목을 후보에 넣었습니다. 정확히 90일인 기록과 91일인 기록을 비교하면 기준의 경계를 확인할 수 있습니다.
+
+**더 생각해 보기**
+
+사용 기록을 30일만 보관한 시스템에서도 같은 목록을 회수의 근거로 써도 될까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 사용자와 권한 꺼내기 | `user = entry["user"]` · `permission = entry["permission"]` |
@@ -339,6 +356,8 @@ for entry in unused:                                             # 후보를 한
 | 이력이 있고 기준을 넘었는지 (②) | `elif days_since(used_text, now) > limit_days:` |
 | 후보 만들기 | `unused_entry = make_unused(entry, used_text)` (`make_unused` 는 미리 채움) |
 | 후보에 추가하기 | `unused.append(unused_entry)` |
+
+</details>
 
 ---
 

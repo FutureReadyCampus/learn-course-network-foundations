@@ -354,6 +354,23 @@ for problem in missed_list:                           # 놓친 문제를 하나�
 
 ## 응용 4-2 정리
 
+<section class="practice-debrief">
+
+알림 목록만 읽어서는 엉뚱하게 울린 알림은 찾을 수 있어도 아예 울리지 않은 문제는 볼 수 없습니다.
+
+알림을 검토 결과와 대조해 오탐을 세고, 실제 문제 목록에서 탐지된 문제 번호를 제외해 미탐을 찾았습니다. 두 목록에서 각각 한 건을 추적하면 무엇이 분모인지 이해할 수 있습니다.
+
+**더 생각해 보기**
+
+실제 문제 목록에 아직 조사 중인 사건이 있다면 현재 오탐·미탐 집계를 어떻게 설명할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 조건 뒤집기 | `is_false = ~is_real` |
@@ -362,6 +379,8 @@ for problem in missed_list:                           # 놓친 문제를 하나�
 | 열 하나 꺼내기 | `caught_ids = real_alerts["problem"]` |
 | 리스트에 없는 것 | `is_missed = ~is_caught` |
 | `True` 개수 세기 | `real_alert_count = is_real.sum()` |
+
+</details>
 
 ---
 <!-- answer: 08|응용 4-2 정답 -->

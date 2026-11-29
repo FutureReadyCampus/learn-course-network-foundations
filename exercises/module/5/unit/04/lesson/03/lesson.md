@@ -276,6 +276,23 @@ print("--- 단계 4: fp_results.json 에", len(results), "건 · fp_state_after.
 
 ## 실습 4-2 정리
 
+<section class="practice-debrief">
+
+오탐 신고가 들어왔을 때 누가 불편을 겪었는지만 보고 해제하면 원래부터 있던 잠금까지 풀 수 있습니다.
+
+신고를 사건 번호와 조치 이력에 연결하고 실제 변경이 있었는지 본 뒤 되돌렸습니다. 두 신고의 처리 결과와 처리 뒤 상태를 비교하면 복구한 조치와 다음에 검토할 예외 제안을 구별할 수 있습니다.
+
+**더 생각해 보기**
+
+이번 오탐 한 건만으로 영구 예외를 추가하기 전에 어떤 기록을 더 살펴볼까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 두 값이 다르면 | `if record["before"] != record["after"]:` |
@@ -284,6 +301,8 @@ print("--- 단계 4: fp_results.json 에", len(results), "건 · fp_state_after.
 | 같으면 | `if record["action"] == "IP 차단":` |
 | 문자열을 이어 붙여 리턴 | `return "허용 목록에 추가 검토: " + record["target"]` |
 | 함수 결과를 변수에 저장하기 | `undo_records = rollback_incident(incident_id, log, state)` |
+
+</details>
 
 ---
 

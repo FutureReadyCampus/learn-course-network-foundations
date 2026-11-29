@@ -262,6 +262,23 @@ for request in REQUESTS:                                         # 요청서를 
 
 ## 실습 2-2 정리
 
+<section class="practice-debrief">
+
+신청자가 자기 요청을 승인하거나 이미 끝난 요청을 다시 반려할 수 있다면 최종 상태를 믿기 어렵습니다.
+
+검토 중인 요청인지와 처리자가 신청자와 다른지를 먼저 확인하고 나서 결정과 처리자를 기록했습니다. 끝난 요청을 다시 처리했을 때 원래 상태가 유지되고 ‘검토 중이 아님’이라는 이유가 돌아오는지 봅니다.
+
+**더 생각해 보기**
+
+승인을 번복해야 할 때 기존 결정을 덮어쓰면 어떤 이력을 잃게 될까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 승인 · 반려는 검토 중일 때만 | `if request["status"] != "reviewing":` |
@@ -271,6 +288,8 @@ for request in REQUESTS:                                         # 요청서를 
 | 상태 바꾸기 | `request["status"] = "approved"` (또는 `"rejected"`) |
 | 처리한 사람 남기기 | `request["approver"] = approver` |
 | 키가 없을 수 있을 때 꺼내기 | `request.get("approver")` |
+
+</details>
 
 ---
 

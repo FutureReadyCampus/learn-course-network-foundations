@@ -299,6 +299,23 @@ print("조치 기록:", len(saved_log), "건")                                  
 
 ## 실습 2-1 정리
 
+<section class="practice-debrief">
+
+마지막에 잠긴 계정 목록만 보면 애초에 잠겨 있던 계정과 자동 대응이 잠갔다가 해제한 계정을 구별하기 어렵습니다.
+
+잠금 전에 상태를 읽고 조치 뒤에 다시 확인해 둘을 기록했습니다. 예시가 끝나면 잠긴 계정은 처음처럼 junho 하나지만 기록은 네 건입니다. 그 기록을 읽으면 dami를 잠갔다가 오탐 확인 뒤 해제한 경위를 복원할 수 있습니다.
+
+**더 생각해 보기**
+
+잠금 요청은 성공했다고 응답했는데 상태가 그대로라면 감사 기록에는 어떤 결과를 남겨야 할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 딕셔너리를 만들어 변수에 저장하기 | `record = {"action": action, ..., "reason": reason}` |
@@ -307,6 +324,8 @@ print("조치 기록:", len(saved_log), "건")                                  
 | 있는지 확인한 결과 리턴 (②) | `return user in state["locked_users"]` |
 | 리스트에서 제거 | `state["locked_users"].remove(user)` |
 | 함수 결과를 변수에 저장하기 | `record = lock_account(user, state, vip_accounts, incident_id, reason)` |
+
+</details>
 
 ---
 

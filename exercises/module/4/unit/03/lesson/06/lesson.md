@@ -313,11 +313,30 @@ print("웹 서버: 스캔으로 본 IP", scan_ips)                   # 웹 탐�
 
 ## 응용 3-3 정리
 
+<section class="practice-debrief">
+
+웹 요청 실패에는 오타도 섞입니다. 실패 건수만 세면 여러 점검 대상 경로를 반복 요청한 주소를 가려내기 어렵습니다.
+
+실패한 웹 요청 가운데 실습의 경로 패턴에 맞는 행만 골라 IP별로 셌습니다. 출력에서 한 주소를 골라 원본 경로와 횟수를 대조하면 왜 그 주소를 조사 후보에 올렸는지 설명할 수 있습니다.
+
+**더 생각해 보기**
+
+승인된 점검 작업도 같은 기록을 남긴다면 어떤 일정이나 담당자 기록과 대조할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 문자열이 들어 있는지 | `is_scanner = actions.str.contains(SCANNER_PATTERN)` |
 | 조건에 맞는 행만 | `scanner_rows = web_failures[is_scanner]` |
 | 이름별 개수 | `scan_counts = scanner_rows["ip"].value_counts()` |
 | 문자열 연결 | `reason = "스캐너 경로를 " + str(request_count) + "번 요청"` |
+
+</details>
 
 ---

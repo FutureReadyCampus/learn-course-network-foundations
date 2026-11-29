@@ -229,11 +229,30 @@ run_checks("인사 변경 후")                                        # 변경 
 
 ## 응용 1-2 정리
 
+<section class="practice-debrief">
+
+부서를 옮기거나 퇴사한 뒤에도 어제의 권한으로 일할 수 있다면 인사 명단과 시스템의 상태가 어긋난 것입니다.
+
+이동할 때는 새 역할이 있는지 확인하고 사용자 정보를 갱신했습니다. 퇴사할 때는 계정 기록을 남겨 두고 재직 상태를 바꿨습니다. 변경 전후에 같은 요청을 넣어 보면 어느 변경이 허용을 거부로 바꿨는지 알 수 있습니다.
+
+**더 생각해 보기**
+
+이동할 팀의 역할 이름을 잘못 입력했다면 기존 역할과 변경 이력에는 무엇이 남아야 할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 입사 · 이동 | `assign_role(users, name, role)` — 없는 역할이면 `(False, "없는 역할")` |
 | 퇴사 | `users[name]["employed"] = False` — 사용자 항목은 삭제하지 않음 |
 | 있는지 묻기 | `name in users` · `role not in ROLES` |
 | 바뀐 사용자로 판정 | 함수에 넘긴 `USERS` 가 `check_permission` 이 읽는 `USERS` 와 같은 딕셔너리 |
+
+</details>
 
 ---

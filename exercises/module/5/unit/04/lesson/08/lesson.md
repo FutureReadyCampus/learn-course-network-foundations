@@ -254,6 +254,23 @@ print("--- 단계 3: 바로 보완할 조치", gap_count, "개 ·", DOC_PATH, le
 
 ## 응용 4-4 정리
 
+<section class="practice-debrief">
+
+자동 조치가 잘 동작한다는 것과 잘못 동작했을 때 피해를 감당할 수 있다는 것은 별개의 판단입니다.
+
+조치별 영향과 발생 가능성을 곱해 우선순위를 정하고, 그 위험 등급에 필요한 통제가 갖춰졌는지 비교했습니다. 높은 점수의 행에서 빠진 통제 하나를 골라 어떤 실패를 막는 장치인지 설명해 보세요.
+
+**더 생각해 보기**
+
+점수가 같은 두 조치 중 하나만 되돌릴 수 있다면 어느 쪽의 통제를 먼저 보완할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 두 열을 곱해 위험 점수 열 만들기 | `table["score"] = table["impact"] * table["likelihood"]` |
@@ -262,5 +279,7 @@ print("--- 단계 3: 바로 보완할 조치", gap_count, "개 ·", DOC_PATH, le
 | 위험 점수가 큰 순서로 정렬 | `sorted_table = table.sort_values("score", ascending=False)` |
 | 함수 결과를 변수에 저장하기 | `missing = find_missing_controls(level, row["controls"])` |
 | 빠진 통제가 있는 조치 수를 1 늘리기 | `gap_count = gap_count + 1` |
+
+</details>
 
 ---
