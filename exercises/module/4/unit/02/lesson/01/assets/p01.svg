@@ -32,7 +32,7 @@
 <text x="50" y="324" font-size="14" text-anchor="middle" fill="#666660">시작</text>
 <rect x="80" y="280" width="406" height="56" rx="8" fill="#e6eefb" stroke="#2f6fd0" stroke-width="1.5"/>
 <text x="283" y="304" font-size="14" text-anchor="middle" fill="#292929" font-weight="700">110분</text>
-<text x="283" y="324" font-size="14" text-anchor="middle" fill="#292929">핵심 실습 세 개 (35 · 40 · 35분) · 보고서 포함</text>
+<text x="283" y="324" font-size="14" text-anchor="middle" fill="#292929">핵심 실습 세 개 (35 · 40 · 35분) · 출력 확인 포함</text>
 <rect x="490" y="280" width="72" height="56" rx="8" fill="#fbf0dc" stroke="#9a6200" stroke-width="1.5"/>
 <text x="526" y="304" font-size="14" text-anchor="middle" fill="#292929" font-weight="700">20분</text>
 <text x="526" y="324" font-size="14" text-anchor="middle" fill="#292929">글쓰기</text>

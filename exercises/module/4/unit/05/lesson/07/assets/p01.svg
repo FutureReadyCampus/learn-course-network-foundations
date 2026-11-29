@@ -6,7 +6,7 @@
 <text x="20" y="32" font-size="19" fill="#292929" font-weight="700">정답 보는 법</text>
 <rect x="20" y="60" width="180" height="90" rx="8" fill="#ffffff" stroke="#dededb" stroke-width="1.5"/>
 <text x="110" y="99.1" font-size="15" fill="#292929" text-anchor="middle" font-weight="700">내 답</text>
-<text x="110" y="120.1" font-size="15" fill="#666660" text-anchor="middle">보고서에 쓴 글</text>
+<text x="110" y="120.1" font-size="15" fill="#666660" text-anchor="middle">직접 확인한 결과</text>
 <rect x="20" y="170" width="180" height="90" rx="8" fill="#f1f1ef" stroke="#dededb" stroke-width="1.5"/>
 <text x="110" y="209.1" font-size="15" fill="#292929" text-anchor="middle" font-weight="700">정답 예시</text>
 <text x="110" y="230.1" font-size="15" fill="#666660" text-anchor="middle">한 예일 뿐</text>
