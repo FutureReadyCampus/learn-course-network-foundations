@@ -260,6 +260,23 @@ print(counts)                                                    # 승인 상태
 
 ## 실습 4-1 정리
 
+<section class="practice-debrief">
+
+권한 하나를 거두려는 계획도 공유 역할을 바꾸면 여러 사람의 일을 멈출 수 있습니다.
+
+민감 권한이거나 영향이 두 건 이상이면 승인 결정을 찾고, 결정이 없으면 대기로 남겼습니다. 예시 계획 여덟 건은 승인 불필요 다섯 건, 승인됨 두 건, 대기 한 건으로 나뉩니다. 대기 한 건의 권한과 영향 범위를 다시 보세요.
+
+**더 생각해 보기**
+
+영향을 받는 사람이 한 명이어도 별도 승인이 필요한 업무에는 무엇이 있을까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 결정을 찾는 키 | `return f"{user}:{permission}"` (`plan_key` 안) |
@@ -270,5 +287,7 @@ print(counts)                                                    # 승인 상태
 | 승인이 필요 없을 때 | `if not needs:` → `item["approval"] = "승인 불필요"` |
 | 결정이 「승인」인지 | `elif decision == "승인":` → `item["approval"] = "승인됨"` |
 | 그 밖(결정 없음) | `else:` → `item["approval"] = "승인 대기"` |
+
+</details>
 
 ---

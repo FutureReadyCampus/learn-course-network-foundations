@@ -275,6 +275,23 @@ for comment in first["comments"]:                                               
 
 ## 응용 3-2 정리
 
+<section class="practice-debrief">
+
+같은 대상에서 같은 규칙이 짧은 시간 안에 여러 번 울리면 티켓만 늘고 담당자는 하나의 흐름을 보기 어려워집니다.
+
+대상과 규칙이 같고 시간 간격도 범위 안에 있을 때 기존 티켓에 횟수와 사건 번호를 더했습니다. 병합된 티켓에서 연결된 번호들을 따라가면 여러 알림이 사라지지 않고 한곳에 모였는지 확인할 수 있습니다.
+
+**더 생각해 보기**
+
+같은 대상이라도 이미 종결된 사건 뒤에 새 알림이 왔다면 기존 티켓을 다시 열지 어떻게 정할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 두 조건이 모두 맞으면 | `if ticket["entity"] == alert["entity"] and ticket["rule"] == alert["rule"]:` |
@@ -284,5 +301,7 @@ for comment in first["comments"]:                                               
 | 함수 결과를 변수에 저장 | `existing = find_open_ticket(tickets, alert, window)` |
 | 없는 값인지 | `if existing is None:` |
 | 함수 호출만 하기 | `merge_alert(existing, alert)` |
+
+</details>
 
 ---

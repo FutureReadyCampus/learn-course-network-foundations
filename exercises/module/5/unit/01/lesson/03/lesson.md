@@ -395,6 +395,23 @@ for entry in action_log:                                                        
 
 ## 실습 1-2 정리
 
+<section class="practice-debrief">
+
+알림 다섯 건을 한꺼번에 처리할 때, 승인을 기다려야 하는 한 건 때문에 나머지가 멈추거나 그 한 건이 그대로 실행돼서는 곤란합니다.
+
+각 알림에 맞는 플레이북을 찾고 실행 전에 승인 조건을 확인했습니다. INC-002는 처리 목록에 들어왔지만 승인 대기에서 멈춥니다. 감사 기록에서 같은 알림 번호와 PB-002를 찾으면 어느 절차에서 멈췄는지 확인할 수 있습니다.
+
+**더 생각해 보기**
+
+승인이 뒤늦게 도착하면 어떤 기록을 보고 같은 조치를 두 번 실행하지 않았는지 확인할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 값이 다르면 (①) | `if playbook["approval"] != "자동":` |
@@ -402,5 +419,7 @@ for entry in action_log:                                                        
 | 여기서 끝내기 (②) | `return False` |
 | 액션 실행하고 결과 받기 | `result = run_action(action, incident, state)` |
 | 상태 옮기기 | `change_status(incident, "조치됨")` |
+
+</details>
 
 <!-- answer: 08|실습 1-2 정답 -->

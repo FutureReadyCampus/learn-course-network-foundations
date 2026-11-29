@@ -338,11 +338,30 @@ print(spike_minutes)                                                            
 
 ## 실습 3-1 정리
 
+<section class="practice-debrief">
+
+하루 전체 요청 수가 평범해도 어느 1분에는 요청이 몰릴 수 있습니다.
+
+웹 요청의 초를 분 단위로 묶어 평균 2건의 세 배인 6건부터 골랐습니다. 샘플에서는 09:12의 9건만 남습니다. 그 분의 원본 요청을 열어 보면 알림이 어느 기록에서 왔는지 확인할 수 있습니다.
+
+**더 생각해 보기**
+
+같은 아홉 요청이 두 분의 경계에 나뉘어 들어왔다면 같은 규칙이 잡아낼까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 초를 버려 분으로 | `minutes = times.dt.floor("min")` → `events["minute"] = minutes` |
 | 웹 서버 이벤트만 (미리 채움) | `is_web = events["source"] == "web"` → `web_events = events[is_web]` |
 | 급증 기준 (미리 채움) | `limit = average * multiple` (평균 2.0 × 3 = 6.0) |
 | 기준 이상인 분 | `is_spike = minute_request_counts >= limit` → `spike_minutes = minute_request_counts[is_spike]` |
+
+</details>
 
 ---

@@ -368,6 +368,23 @@ print("--- 단계 4:", LOG_PATH, "에", len(results), "건 ·", TICKET_PATH, "�
 
 ## 실습 5-1 정리
 
+<section class="practice-debrief">
+
+알림 여러 건을 한 번에 처리할 때 한 건의 입력 오류가 뒤의 정상 알림까지 멈추게 해서는 곤란합니다.
+
+각 알림마다 정책으로 실행 여부를 정하고 실패도 그 건의 결과로 남겼습니다. 등급이 빠진 INC-402 다음에 INC-403이 계속 처리되는지 보세요. 예시 여덟 건 가운데 실패는 한 건이고 저장된 티켓은 일곱 장입니다.
+
+**더 생각해 보기**
+
+실패한 한 건을 다시 처리할 때 이미 끝난 일곱 건과 어떻게 구분할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 승인 게이트에 묻기 | `decision, reasons = decide_gate(request, context["policy"])` |
@@ -376,6 +393,8 @@ print("--- 단계 4:", LOG_PATH, "에", len(results), "건 ·", TICKET_PATH, "�
 | 알림 한 건 처리 | `result = run_soar_pipeline(alert, context)` |
 | 어떤 오류든 받기 (②) | `except Exception as error:` |
 | 처리 결과별로 세기 | `counts[outcome] = counts[outcome] + 1` |
+
+</details>
 ---
 
 <!-- answer: 06|실습 5-1 정답 -->

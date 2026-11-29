@@ -319,12 +319,31 @@ print("저장된 이벤트", saved_count, "개")                                
 
 ## 응용 1-3 정리
 
+<section class="practice-debrief">
+
+세 시스템에서 각각 무슨 일이 있었는지는 알아도, 어느 일이 먼저였는지는 파일을 따로 봐서는 알기 어렵습니다.
+
+공통 형식의 이벤트 세 묶음을 이어 붙여 발생 시각으로 정렬하고 출처와 함께 저장했습니다. 저장한 목록의 앞뒤 시각과 출처별 건수의 합을 확인하면 순서가 맞고 빠진 묶음이 없는지 점검할 수 있습니다.
+
+**더 생각해 보기**
+
+두 시스템이 같은 초에 사건을 기록했다면 정렬된 순서만으로 어느 쪽이 원인이라고 말할 수 있을까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 리스트 세 개를 하나로 | `events = web + server + saas` |
 | 시간순으로 정렬(이른 시각이 앞, 오름차순) | `events.sort(key=get_time)` (`sort` 는 리턴값이 없음) |
 | 소스별 개수 | `source = event["source"]` → `source_event_counts[source] = source_event_counts.get(source, 0) + 1` |
 | JSON 파일로 저장 | `json.dump(events, f, ensure_ascii=False, indent=2)` |
+
+</details>
 
 ---
 

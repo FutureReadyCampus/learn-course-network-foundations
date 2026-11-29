@@ -266,6 +266,23 @@ for ticket in tickets:                                                          
 
 ## 실습 3-2 정리
 
+<section class="practice-debrief">
+
+알림이 처리됐다는 한 줄만 있으면 누가 언제까지 후속 확인을 해야 하는지 놓치기 쉽습니다.
+
+알림 등급에서 응답 시간을 읽어 발생 시각에 더하고 티켓에 기한과 다음 할 일을 남겼습니다. 예시에서 열한 장 가운데 TCK-7이 직접 확인 목록에 남는 이유를 티켓 내용과 대조해 보세요.
+
+**더 생각해 보기**
+
+교대 직전에 들어온 티켓의 기한이 다음 근무 시간에 걸쳐 있다면 무엇을 인계해야 할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 등급의 기한을 읽어 저장 (①) | `sla_minutes = sla_table[alert["grade"]]` |
@@ -275,6 +292,8 @@ for ticket in tickets:                                                          
 | 문자열 안에 있으면 | `if "확인 실패" in text:` |
 | 함수 결과를 변수에 저장 | `ticket = make_ticket(alert, ticket_no, rules, NEXT_STEPS)` |
 | 1 늘려 다시 저장 | `manual_count = manual_count + 1` |
+
+</details>
 
 ---
 

@@ -385,6 +385,23 @@ print(source_event_counts)                                                      
 
 ## 실습 2-1 정리
 
+<section class="practice-debrief">
+
+‘실패가 많다’는 말을 확인하려면 어느 시스템에서 나온 실패인지부터 구분해야 합니다.
+
+57개 이벤트 중 결과가 실패인 행만 골라 출처별로 셌습니다. 웹 13건, 판정 서버 9건, SaaS 1건을 더하면 실패 23건과 일치합니다. 이 숫자는 각 시스템에서 실패가 얼마나 자주 일어나는지까지 알려 주지는 않습니다.
+
+**더 생각해 보기**
+
+세 시스템의 실패율을 비교하려면 각각의 분모로 무엇을 세어야 할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 판다스 불러오기 | `import pandas as pd` |
@@ -397,5 +414,7 @@ print(source_event_counts)                                                      
 | 실패한 행만 걸러 내기 | `failed = events[is_fail]` |
 | 이름으로 받은 열 꺼내기 | `values = table[column]` (`count_values`) |
 | 값별 개수 | `value_event_counts = values.value_counts()` |
+
+</details>
 
 ---

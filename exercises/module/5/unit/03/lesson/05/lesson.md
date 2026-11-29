@@ -280,6 +280,23 @@ for record in log:                                                              
 
 ## 응용 3-1 정리
 
+<section class="practice-debrief">
+
+여덟 알림의 처리 결과를 한꺼번에 보면 자동 조치가 끝난 것과 사람이 다시 확인해야 하는 것이 섞여 보입니다.
+
+각 알림의 규칙과 처리 경로를 따라가고 조치 뒤 상태와 기록을 확인했습니다. 확인 목록에서 한 건을 골라 승인 대기였는지, 실제 상태 확인에 실패했는지 원래 알림 번호로 찾아보세요.
+
+**더 생각해 보기**
+
+승인을 기다리는 건과 조치 자체가 실패한 건을 같은 대기열에 두면 어느 쪽이 먼저 밀릴까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 하나씩 읽기 | `for rule in incident["reasons"]:` |
@@ -289,5 +306,7 @@ for record in log:                                                              
 | 같은지의 결과 리턴 | `return record["before"] == record["after"]` |
 | 1 늘려 다시 저장 | `counts[kind] = counts[kind] + 1` |
 | 리턴된 값 두 개를 한 번에 받기(언패킹, unpacking: 값 두 개를 변수 두 개에 하나씩 저장) | `status, records = handle_incident(incident, state, refs)` |
+
+</details>
 
 ---

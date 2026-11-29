@@ -341,6 +341,23 @@ for record in picked:                                                           
 
 ## 실습 5-1 정리
 
+<section class="practice-debrief">
+
+탐지 결과를 사람이 읽을 문장으로 바꾸더라도 요약 도구가 위험의 근거나 점수를 새로 만들어서는 곤란합니다.
+
+원본에서 대상·등급·점수·이유를 골라 요약에 전달했습니다. dami를 다룬 문장의 근거가 원본의 60점과 맞는지 대조합니다. 호출 결과가 비어 있으면 대체 문장이 표시되어 요약을 받지 못했다는 사실도 확인할 수 있습니다.
+
+**더 생각해 보기**
+
+문장은 자연스럽지만 원본에 없는 행동을 제안한다면 어디까지를 검증된 사실로 남길까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 문장들을 한 문자열로 (①) | `meaning_text = "; ".join(meanings)` |
@@ -348,6 +365,8 @@ for record in picked:                                                           
 | 조건 두 개가 모두 참 (미리 채움) | `if record["grade"] != "low" and len(picked) < SUMMARY_LIMIT:` |
 | 변수 값을 문장에 넣기 (미리 채움) | `facts = f"… {entity} … {score}점 …"` |
 | AI 호출 (미리 채움) | `summary = call_llm(prompt)` |
+
+</details>
 
 ---
 <!-- answer: 07|실습 5-1 정답 -->

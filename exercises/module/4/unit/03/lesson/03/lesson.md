@@ -394,12 +394,31 @@ for priority in [1, 2, 3]:                                   # 우선순위대�
 
 ## 실습 3-2 정리
 
+<section class="practice-debrief">
+
+서버가 여러 번 거절했다는 사실만으로는 어느 요청부터 조사할지 정하기 어렵습니다.
+
+사용자별로 반복 거절을 찾고 Lab 1의 권한 규칙으로 이유를 다시 확인했습니다. 남은 일곱 줄에서 dami의 네 건은 퇴사한 계정이고, gaeun의 세 건은 규칙상 허용인데 서버가 거절한 사례입니다.
+
+**더 생각해 보기**
+
+gaeun의 경우 실제 서버가 쓰던 정책과 비교할 수 있도록 로그에 어떤 정보를 더 남기면 좋을까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 센 결과의 왼쪽 이름(인덱스) | `repeated_names = repeated_users.index` |
 | 리스트 안에 있는지 | `is_repeated_user = users.isin(repeated_names)` |
 | Lab 1 규칙으로 판정 | `is_allowed, reason = check_permission(user, resource, permission_action)` |
 | 순서 (미리 채움) | `priority = PRIORITY.get(reason, 4)` |
+
+</details>
 
 ---
 

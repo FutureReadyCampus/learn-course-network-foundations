@@ -463,6 +463,23 @@ print("--- 단계 5: 리포트 파일", REPORT_PATH, "·", len(lines), "줄 저�
 
 ## 응용 4-3 정리
 
+<section class="practice-debrief">
+
+교대자가 읽을 초동 대응 기록에는 ‘무엇을 처리했다’는 목록과 함께 시간이 오래 걸렸거나 근거가 빠진 부분도 필요합니다.
+
+티켓에서 응답 시간과 등급별 평균을 계산하고 조치 기록의 사건 번호를 티켓과 맞춰 봤습니다. 보고서 숫자 하나를 골라 어떤 티켓의 어떤 시각에서 나온 값인지 되짚어 보면 인계할 근거가 됩니다.
+
+**더 생각해 보기**
+
+평균에서 빠진 미확인 티켓을 다음 근무자가 알아볼 수 있게 어떻게 표시할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 두 열을 빼서 새 열 만들기 | `table["ack_minutes"] = table["acked_at"] - table["created_at"]` |
@@ -474,5 +491,7 @@ print("--- 단계 5: 리포트 파일", REPORT_PATH, "·", len(lines), "줄 저�
 | 리스트에 추가 | `missing.append(action)` |
 | 문자열을 이어 붙여 추가 | `lines.append("- " + rule + ": " + str(count) + "장")` |
 | 함수 결과를 변수에 저장하기 | `table = make_ticket_table(tickets)` |
+
+</details>
 
 ---

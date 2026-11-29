@@ -300,6 +300,23 @@ print("--- 단계 6: risk_engine_log.json · engine_summary.json · risk_tickets
 
 ## 응용 5-1 정리
 
+<section class="practice-debrief">
+
+탐지 단계의 위험 기록을 대응 엔진에 넘길 때 필수 값이나 등급의 뜻이 어긋나면 잘못된 조치로 이어질 수 있습니다.
+
+필수 키와 등급을 확인한 기록만 알림으로 바꿔 엔진에 넣었습니다. 예시 다섯 건은 모두 입력 검사를 통과하지만 자동 실행은 두 건이고 세 건은 조치 없음입니다. 입력이 유효하다는 사실과 실제 조치 결정은 이렇게 따로 확인할 수 있습니다.
+
+**더 생각해 보기**
+
+형식이 맞지 않아 거절된 기록을 나중에 다시 처리하려면 무엇을 보관해야 할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 리스트 안에 없으면 | `if key not in record:` · `if record["grade"] not in GRADES:` |
@@ -309,6 +326,8 @@ print("--- 단계 6: risk_engine_log.json · engine_summary.json · risk_tickets
 | 같으면 | `if problem == "":` |
 | 1 늘려 다시 저장하기 | `outcome_counts[outcome] = outcome_counts[outcome] + 1` |
 | 참이면 | `if step["executed"]:` |
+
+</details>
 ---
 
 <!-- answer: 06|응용 5-1 정답 -->

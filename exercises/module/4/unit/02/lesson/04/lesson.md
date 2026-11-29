@@ -361,6 +361,23 @@ print(alert_ips)                                               # 알림을 보�
 
 ## 실습 2-3 정리
 
+<section class="practice-debrief">
+
+웹 요청이 다섯 번 실패했다는 사실과 같은 주소에서 로그인이 다섯 번 실패했다는 사실은 조사할 내용이 다릅니다.
+
+먼저 로그인 요청이면서 실패한 행만 골랐고, 그 뒤 IP별로 세어 다섯 번 이상인 주소를 남겼습니다. 예시에서 `203.0.113.50`의 다섯 건은 경계값이 포함됐음을 보여 줍니다.
+
+**더 생각해 보기**
+
+여러 사람이 한 IP를 공유한다면 이 주소만 보고 어느 한 계정의 문제라고 결론 내릴 수 있을까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | `action` 열 꺼내기 | `actions = events["action"]` |
@@ -371,6 +388,8 @@ print(alert_ips)                                               # 알림을 보�
 | 둘 다인 행만 남기기 | `login_failures = events[both_true]` |
 | 기준 이상인지 비교 | `is_many = ip_login_fail_counts >= limit` |
 | 기준 이상인 주소만 남기기 | `alert_ips = ip_login_fail_counts[is_many]` |
+
+</details>
 
 ---
 

@@ -371,6 +371,23 @@ print("저장된 행", saved_count, "개")          # 저장된 행 수를 출�
 
 ## 실습 2-2 정리
 
+<section class="practice-debrief">
+
+실패 목록을 그대로 읽으면 같은 사용자의 실패가 반복됐는지, 특정 시간에 몰렸는지 알아보기 어렵습니다.
+
+실패 행을 사용자와 시간대별로 묶어 세고 원래 행은 CSV로 저장했습니다. 예시에서 9시의 실패는 13건입니다. 저장한 23행에서 같은 시간대를 다시 골라 합계의 근거를 찾아볼 수 있습니다.
+
+**더 생각해 보기**
+
+사용자 이름이 비어 있는 행도 있다면 사용자별 집계의 합과 전체 실패 수가 달라질 수 있을까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 같은 값끼리 묶기 | `grouped = failed.groupby("user")` |
@@ -381,5 +398,7 @@ print("저장된 행", saved_count, "개")          # 저장된 행 수를 출�
 | 새 열로 붙이기 | `events["hour"] = hours` |
 | CSV 로 저장 | `failed.to_csv(path, index=False)` |
 | 비어 있는 값 | `groupby` 는 비어 있는 값(`null`)의 행을 빼고 센다 |
+
+</details>
 
 ---

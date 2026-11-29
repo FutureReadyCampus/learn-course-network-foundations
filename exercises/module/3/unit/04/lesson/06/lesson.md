@@ -294,6 +294,23 @@ for rule in RULES:                                               # 조건을 하
 
 ## 응용 4-2 정리
 
+<section class="practice-debrief">
+
+역할상 가능한 작업도 근무 시간이 지났거나 허용되지 않은 위치에서 요청하면 다르게 판단할 필요가 있습니다.
+
+기본 권한을 먼저 검사하고 통과한 요청에만 시간과 접속 위치 조건을 적용했습니다. 같은 사용자의 요청에서 다른 값은 두고 종료 시각이나 위치만 바꾸면 어느 조건 때문에 거부됐는지 볼 수 있습니다.
+
+**더 생각해 보기**
+
+야간 당직을 허용해야 한다면 어느 조건을 누구에게만 바꿔야 할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 기본 판정 먼저 | `is_allowed, reason = evaluate_access(user, resource, action, now)` (미리 채움) |
@@ -304,5 +321,7 @@ for rule in RULES:                                               # 조건을 하
 | 접속 위치가 리스트에 있는지 | `return network in allowed_networks` |
 | 업무 시간 밖이면 거부 | `if not is_work_time(rule, now):` → `return False, …` |
 | 허용되지 않은 위치면 거부 | `if not is_allowed_network(rule, network):` → `return False, …` |
+
+</details>
 
 ---

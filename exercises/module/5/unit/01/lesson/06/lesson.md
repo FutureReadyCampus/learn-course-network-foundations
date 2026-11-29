@@ -197,6 +197,23 @@ for route in route_counts:                                          # 경로를 
 
 ## 응용 1-1 정리
 
+<section class="practice-debrief">
+
+위험 신호가 같아도 보호 대상 계정이나 신뢰하는 IP가 관련되면 바로 조치할지 사람이 볼지 판단이 달라질 수 있습니다.
+
+알림에 보강한 맥락을 분기 조건에 넣고 처리 경로와 선택 이유를 함께 돌려주었습니다. 출력에서 한 알림을 골라 그 경로가 정해지기 직전 어떤 조건이 참이었는지 거꾸로 따라가 보세요.
+
+**더 생각해 보기**
+
+보호 대상인 동시에 위험 신호가 강한 경우에는 어느 조건에 우선권을 줘야 할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 리스트의 요소를 하나씩 반복 | `for rule in incident["reasons"]:` |
@@ -206,6 +223,8 @@ for route in route_counts:                                          # 경로를 
 | 값 두 개를 함께 리턴 | `return "승인 필요", "VIP 계정이라 담당자 승인이 필요함"` |
 | 리턴된 값 두 개를 한 번에 받기(언패킹) | `route, reason = decide_route(incident)` |
 | 1 늘려 다시 저장하기 | `route_counts[route] = route_counts[route] + 1` |
+
+</details>
 
 ---
 

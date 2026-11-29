@@ -180,6 +180,23 @@ print(counts)                                                    # 이유별 건
 
 ## 응용 3-1 정리
 
+<section class="practice-debrief">
+
+최근 사용한 권한이라도 사용자가 이미 퇴사했거나 임시 예외가 끝났다면 다시 점검해야 합니다.
+
+재직 여부를 먼저 보고, 예외로 부여한 권한은 만료 시각을 현재 시각과 비교했습니다. 후보 옆에 적힌 이유를 사용자 정보나 예외의 만료 시각과 대조하면 왜 목록에 올랐는지 설명할 수 있습니다.
+
+**더 생각해 보기**
+
+퇴사와 만료가 동시에 해당될 때 담당자에게 어느 사유를 먼저 보여 주는 편이 좋을까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 없을 수도 있는 키 꺼내기 | `expires = entry.get("expires")` |
@@ -188,5 +205,7 @@ print(counts)                                                    # 이유별 건
 | 만료 시각을 시각으로 바꾸기 | `expires_at = datetime.strptime(expires, TIME_FORMAT)` |
 | 예외 만료 규칙 | `if expires_at <= now:` |
 | 걸린 권한에 이유 적기 | `stale_entry = entry.copy()` → `stale_entry["reason"] = reason` |
+
+</details>
 
 ---

@@ -213,6 +213,23 @@ print("조치 기록:", len(load_json("containment_log.json")), "건")          
 
 ## 실습 2-2 정리
 
+<section class="practice-debrief">
+
+계정을 잠그면 새 로그인은 막힙니다. 그런데 그 전에 이미 로그인해 둔 사람의 접속은 어떻게 될까요?
+
+실습에서는 잠금과 별도로 활성 세션을 종료하고, 잠긴 계정 가운데 열린 세션이 남은 계정을 다시 찾았습니다. 마지막에 잠긴 계정은 junho와 dami이고 ‘빈틈이 남은 계정’은 빈 목록입니다. 두 출력을 함께 봐야 차단 범위를 설명할 수 있습니다.
+
+**더 생각해 보기**
+
+세션 종료에만 실패했다면 담당자 화면에 무엇이 보여야 조치가 끝났다고 오해하지 않을까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 딕셔너리에 값 저장하기 (①) | `state["sessions"][user] = []` |
@@ -221,6 +238,8 @@ print("조치 기록:", len(load_json("containment_log.json")), "건")          
 | 함수 결과를 변수에 저장하기 | `lock_record = lock_account(...)` |
 | 같으면 (②) | `if lock_record["after"] == "잠김":` |
 | 함수 호출만 하기 | `save_state(state)` |
+
+</details>
 
 ---
 

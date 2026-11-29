@@ -681,8 +681,9 @@
       explanation.className = "exercise-answer";
       explanation.hidden = true;
       const title = document.createElement("h2");
-      title.textContent = "정답과 해설";
-      disclosure.querySelector("summary").replaceWith(title);
+      const summary = disclosure.querySelector("summary");
+      title.textContent = summary.textContent.replace(/ 보기$/, "");
+      summary.replaceWith(title);
       explanation.append(...disclosure.childNodes);
       disclosure.replaceWith(explanation);
     }
@@ -709,7 +710,8 @@
         answerToggle.setAttribute("aria-expanded", String(open));
         answerToggle.textContent = `${answerLabel} ${open ? "닫기" : "보기"}`;
         if (open) {
-          const first = lines[0] || panels[0];
+          const debrief = explanation && prose.querySelector(".practice-debrief");
+          const first = debrief || lines[0] || panels[0];
           first.tabIndex = -1;
           first.focus({ preventScroll: true });
           first.scrollIntoView({ block: "start" });

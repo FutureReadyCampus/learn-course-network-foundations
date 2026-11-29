@@ -301,6 +301,23 @@ print("저장", count, "건, 다시 읽은 건수", len(saved), "건, 첫 이력
 
 ## 실습 4-2 정리
 
+<section class="practice-debrief">
+
+회수 명령을 실행했다는 사실만으로는 실제 접근이 막혔는지 알 수 없습니다.
+
+승인 대기 계획은 건너뛰고 실행할 계획만 적용한 뒤 같은 요청을 다시 판정했습니다. junho의 영업 조회가 역할로 허용되다가 ‘권한 없음’으로 바뀐 줄을 보면 어떤 변경이 효력을 냈는지 확인할 수 있습니다.
+
+**더 생각해 보기**
+
+회수 후에도 허용되는 요청이 있다면 같은 권한을 주는 다른 경로는 어디에서 찾을까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | ① 아직 승인을 기다리는 계획인지 | `if plan["approval"] == "승인 대기":` |
@@ -313,6 +330,8 @@ print("저장", count, "건, 다시 읽은 건수", len(saved), "건, 첫 이력
 | 역할에서 권한 빼기: 권한 리스트 꺼내기 | `role_permissions = roles[plan["target"]]` |
 | 역할에서 권한 빼기: 그 권한 지우기 | `role_permissions.remove(plan["permission"])` |
 | 이력 한 건 | `{"time": now, "user": …, "result": result}` 딕셔너리를 `log.append(…)` |
+
+</details>
 
 - 방법별로 지우는 일(예외 삭제 · 역할 해제 · 역할에서 권한 빼기)은 미리 채운 `apply_plan` 안에 있습니다.
 

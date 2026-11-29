@@ -259,6 +259,23 @@ print("--- 단계 2: 전체 이벤트", total, "개")                           
 
 ## 응용 2-2 정리
 
+<section class="practice-debrief">
+
+실패라는 결과만으로는 로그인을 못 한 것인지, 관리 기능에 접근했다가 거절된 것인지 구분할 수 없습니다.
+
+결과와 요청한 작업을 함께 읽어 실패한 로그인과 관리 경로 접근에 서로 다른 이름을 붙이고 유형별로 셌습니다. 한 행을 골라 작업과 결과를 가린 채로도 같은 분류가 가능한지 비교해 보세요.
+
+**더 생각해 보기**
+
+새로운 관리 경로가 생겼는데 규칙은 예전 경로만 본다면 어떤 유형의 집계가 먼저 달라질까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 비정상 로그인 조건 | `if result == "실패" and action == "POST /login":` |
@@ -267,5 +284,7 @@ print("--- 단계 2: 전체 이벤트", total, "개")                           
 | 그 안쪽에서 리턴 | `return "비인가 접근"` |
 | 표를 리스트로 | `event_list = events.to_dict("records")` |
 | 유형별 세기 | `type_event_counts[type_name] = type_event_counts.get(type_name, 0) + 1` (미리 채움) |
+
+</details>
 
 ---

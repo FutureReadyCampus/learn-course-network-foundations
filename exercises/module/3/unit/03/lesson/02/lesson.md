@@ -234,6 +234,23 @@ print(counts)                                                    # 사용자별 
 
 ## 실습 3-1 정리
 
+<section class="practice-debrief">
+
+역할표만 보면 임시 예외로 받은 권한을 놓치고, 예외 목록만 보면 평소에 할 수 있는 일을 놓칩니다.
+
+사용자별로 역할과 예외에서 얻은 권한을 한 목록에 모으고 각 행에 출처를 남겼습니다. 예외 행에만 만료 시각이 붙는지 보면 나중에 어떤 설정을 확인해야 할지도 알 수 있습니다.
+
+**더 생각해 보기**
+
+같은 권한을 역할과 예외 양쪽에서 받은 사람이 있다면 출처 하나를 지워도 접근이 막힐까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 현황의 권한 한 건 | 딕셔너리. 키는 `user` · `permission` · `source` · `employed` |
@@ -242,5 +259,7 @@ print(counts)                                                    # 사용자별 
 | 리스트 이어 붙이기 (①) | `access_list = access_list + role_list` |
 | 예외로 받은 권한에만 추가하는 키 | `entry["expires"] = exception["expires"]` |
 | 한 건을 리스트에 추가 (②) | `access_list.append(entry)` |
+
+</details>
 
 ---

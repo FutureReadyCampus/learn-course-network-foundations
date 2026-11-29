@@ -268,6 +268,23 @@ for item in to_revoke:                                           # 회수 대상
 
 ## 응용 3-3 정리
 
+<section class="practice-debrief">
+
+비상시에만 쓰는 권한은 미사용 후보에 들어가도 남겨 둘 이유가 있습니다. 하지만 예전에 작성한 제외 목록이 퇴사자의 권한까지 보호하면 곤란합니다.
+
+사용자와 권한이 제외 목록에 있는지 확인하고 퇴사 사유가 있으면 회수 대상에 남겼습니다. 같은 후보가 어느 목록으로 갔는지와 제외 사유를 함께 읽어야 결정의 근거가 드러납니다.
+
+**더 생각해 보기**
+
+제외를 승인한 날짜나 재검토 기한이 없다면 그 이유가 여전히 유효한지 어떻게 확인할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 | 쓰는 곳 |
 |---|---|---|
 | 「사용자:권한」 문자열 만들기 | `return f"{user}:{permission}"` | `exclude_key` |
@@ -279,6 +296,8 @@ for item in to_revoke:                                           # 회수 대상
 | 제외된 후보 만들기 | `excluded_entry = make_excluded(finding, reason)` | `split_by_exclude` |
 | 제외된 후보 담기 | `excluded.append(excluded_entry)` | `split_by_exclude` |
 | 둘로 나눠 리턴 | `return to_revoke, excluded` | `split_by_exclude` |
+
+</details>
 
 - 응용 파일을 GitHub에 추가하려면 [문제 해결 과정을 블로그에 기록하기](__SITE__/exercises/module/3/unit/3/lesson/9/page/4)의 코드 업로드 순서를 다시 진행합니다.
 

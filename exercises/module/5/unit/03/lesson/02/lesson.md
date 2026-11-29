@@ -242,6 +242,23 @@ print("차단한 IP:", state["blocked_ips"])                                    
 
 ## 실습 3-1 정리
 
+<section class="practice-debrief">
+
+오탐을 되돌리더라도 대응 전부터 잠겨 있던 계정까지 풀면 원래의 보호 조치를 없애게 됩니다.
+
+해당 사건의 변경 기록을 역순으로 읽고 자동 대응이 실제로 바꾼 상태만 되돌렸습니다. 예시의 마지막에 junho는 여전히 잠겨 있고 종료한 세션에는 ‘되돌리기 불가’가 남습니다. 복원할 수 있는 일의 범위가 드러나는 두 가지 근거입니다.
+
+**더 생각해 보기**
+
+되돌릴 수 없는 조치가 한 건이라도 있다면 사건을 닫기 전에 누구에게 무엇을 알려야 할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 조치 전과 후가 같으면 (①) | `if record["before"] == record["after"]:` |
@@ -251,5 +268,7 @@ print("차단한 IP:", state["blocked_ips"])                                    
 | 나중 것부터 거꾸로 읽기 | `list(reversed(found))` |
 | 함수 결과가 참이면 되돌리기 | `if should_undo(record):` |
 | 파일에서 읽어 변수에 저장 | `log = load_json(LOG_PATH)` |
+
+</details>
 
 ---

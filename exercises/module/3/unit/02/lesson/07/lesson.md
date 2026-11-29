@@ -302,6 +302,23 @@ for request in check_sla_breach(REQUESTS, NOW):                  # 기한을 초
 
 ## 응용 2-2 정리
 
+<section class="practice-debrief">
+
+대기 목록의 맨 위에 있다고 해서 반드시 처리 기한을 넘긴 요청은 아닙니다. 시각과 상태를 함께 봐야 합니다.
+
+검토 중인 요청만 골라 접수부터 지금까지 지난 시간을 기한과 비교했습니다. 정확히 기한에 도달한 요청과 조금 지난 요청을 비교하면 어느 쪽이 초과 목록에 들어가는지 확인할 수 있습니다.
+
+**더 생각해 보기**
+
+야간에도 같은 속도로 시간이 흐른다고 계산하면 근무 시간에 접수한 요청과 어떻게 달라질까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 처리 기한 읽기 | `load_json("config/sla.json", {"hours": 4})["hours"]` |
@@ -311,5 +328,7 @@ for request in check_sla_breach(REQUESTS, NOW):                  # 기한을 초
 | 기한을 초과했는지 | `hours > SLA_HOURS` (정확히 같으면 아직 아님) |
 | 요청서 복사하기 | `overdue = request.copy()` |
 | 복사본에 지난 시간 적기 | `overdue["wait_hours"] = round(hours, 1)` |
+
+</details>
 
 ---

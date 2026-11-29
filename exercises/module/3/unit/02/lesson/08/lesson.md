@@ -272,6 +272,23 @@ print("저장한 요청서", len(saved), "건, 첫 요청서의 상태:", saved[
 
 ## 응용 2-3 정리
 
+<section class="practice-debrief">
+
+프로그램을 닫은 뒤에도 누가 무엇을 요청했고 몇 건이 검토 중인지 다시 볼 수 있어야 합니다.
+
+먼저 검토 중·승인·반려 등 상태별 건수를 센 뒤 요청 목록을 JSON으로 저장하고 다시 읽었습니다. 상태별 건수의 합을 저장 함수가 돌려준 건수와 대조하고, 다시 읽은 요청에서 처리 상태도 보존됐는지 확인합니다.
+
+**더 생각해 보기**
+
+두 담당자가 같은 요청 파일을 동시에 저장하면 건수만 비교해서도 사라진 변경을 알아낼 수 있을까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 파일에 쓰기 | `with open(path, "w", encoding="utf-8") as output_file:` |
@@ -281,6 +298,8 @@ print("저장한 요청서", len(saved), "건, 첫 요청서의 상태:", saved[
 | 상태별 건수 ② 1 더해 적기 | `counts[status] = old_count + 1` |
 | 저장한 건수 알리기 | `return len(requests)` |
 | 저장했는지 확인 | `load_json("requests.json", [])` 로 다시 읽는다 |
+
+</details>
 
 ---
 

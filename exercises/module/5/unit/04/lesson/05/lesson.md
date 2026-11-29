@@ -289,6 +289,23 @@ for ticket in tickets:                                                          
 
 ## 응용 4-1 정리
 
+<section class="practice-debrief">
+
+응답 기한이 지난 티켓이 목록에 남아 있어도 다음 담당자에게 전달되지 않으면 계속 기다리게 됩니다.
+
+열린 티켓의 기한과 현재 시각을 비교하고 지난 시간에 따라 전달 단계를 골랐습니다. 같은 시각에 열린 티켓과 이미 처리된 티켓을 비교해 실제로 어느 것만 상위 담당자에게 넘어가는지 확인합니다.
+
+**더 생각해 보기**
+
+담당자에게 전달한 직후 같은 점검이 또 실행되면 중복 통보를 어떻게 구별할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 빼서 리턴 | `return now - ticket["sla_due"]` |
@@ -299,5 +316,7 @@ for ticket in tickets:                                                          
 | 함수 결과가 참이면 | `if needs_escalation(ticket, now):` |
 | 함수 결과를 변수에 저장 | `result = escalate_ticket(ticket, now, rules)` |
 | 1 늘려 다시 저장 | `escalated_count = escalated_count + 1` |
+
+</details>
 
 ---

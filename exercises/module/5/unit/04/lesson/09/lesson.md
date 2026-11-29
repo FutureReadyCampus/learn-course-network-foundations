@@ -318,6 +318,23 @@ PY
 
 ## 응용 4-5 정리
 
+<section class="practice-debrief">
+
+보고서에 통과라고 써도 승인 규칙이나 복구 상태가 실제 정책과 어긋날 수 있습니다.
+
+보고서의 숫자, 정책 판단, 기한 준수와 상태를 각각 기대 결과와 비교하고 다른 항목에 구체적인 이유를 남겼습니다. 문제 목록의 한 줄을 원본 티켓이나 상태 값까지 따라가면 무엇을 다시 검사해야 하는지 알 수 있습니다.
+
+**더 생각해 보기**
+
+산출물끼리는 일치하지만 기대 값 자체가 오래됐다면 어떤 자료와 대조해야 할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 문자열 안에 없으면 | `if number not in report_text:` |
@@ -327,5 +344,7 @@ PY
 | 리스트 안에 없으면 | `if user not in state["locked_users"]:` |
 | 문자열을 이어 붙여 추가 | `problems.append(user + " 잠금이 풀림")` |
 | 함수 결과를 변수에 저장하기 | `report_problems = check_report(report_text, tickets, actions)` |
+
+</details>
 
 ---

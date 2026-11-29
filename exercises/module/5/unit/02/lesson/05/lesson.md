@@ -263,6 +263,23 @@ PY
 
 ## 응용 2-1 정리
 
+<section class="practice-debrief">
+
+누군가 승인 버튼을 눌렀다는 사실만으로 그 사람에게 해당 조치를 승인할 권한이 있음을 보장하지는 않습니다.
+
+요청에 대한 결정과 결정한 사람을 확인하고 허용된 담당자인지 검사했습니다. 승인과 거절, 권한이 없는 사람의 시도를 나란히 보면 어떤 경우에만 다음 조치로 넘어가는지 확인할 수 있습니다.
+
+**더 생각해 보기**
+
+승인 대기 중 담당자가 바뀌었다면 이전 담당자의 결정을 어디까지 인정해야 할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 딕셔너리를 만들어 변수에 저장하기 | `entry = {"incident": item["id"], ..., "result": text}` |
@@ -273,6 +290,8 @@ PY
 | 다른 함수의 결과를 그대로 리턴 (7번) | `return execute_actions(item, state, action_log, approver)` |
 | 값이 같으면 | `if decision["result"] == "승인":` |
 | 키가 있으면 | `if item["id"] in decisions:` |
+
+</details>
 
 ---
 

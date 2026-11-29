@@ -245,6 +245,23 @@ print("--- 단계 4:", CHECK_PATH, "에", len(rows), "개 저장")              
 
 ## 실습 5-2 정리
 
+<section class="practice-debrief">
+
+엔진 로그에 ‘실행’이라고 적혀 있어도 그 실행이 정책에서 허용한 것인지는 따로 확인해야 합니다.
+
+기록된 요청을 정책으로 다시 판정해 실제 실행 여부와 비교하고 허용 목록과 티켓도 점검했습니다. 세 로그에서 열두 항목을 확인하면 실패 두 개가 모두 `gate_off_log.json`에서 나옵니다. 실패 줄에 적힌 사건 번호가 원인을 좁히는 출발점입니다.
+
+**더 생각해 보기**
+
+실행 당시와 점검 당시의 정책 버전이 다르면 같은 결과를 어떻게 재현할까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 결정 다시 구하기 (①) | `new_decision, new_reasons = decide_gate(step["request"], policy)` |
@@ -252,6 +269,8 @@ print("--- 단계 4:", CHECK_PATH, "에", len(rows), "개 저장")              
 | 허용 목록 IP 가 차단됐으면 | `if step["target"] in allowlist_ips and step["after"] == "차단됨":` |
 | 실행했는데 티켓이 없으면 | `if executed_count > 0 and result["ticket"] == "":` |
 | 위반이 없으면 PASS | `if violations == []:` |
+
+</details>
 
 ---
 
