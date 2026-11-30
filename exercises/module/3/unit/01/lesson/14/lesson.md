@@ -89,7 +89,7 @@ ls config
 
 | 파일 · 함수 | 다음에 쓰는 곳 |
 |---|---|
-| `users.json` · `roles.json` · `rbac.py` | Module 3 끝까지 그대로 불러 씀 |
+| `users.json` · `roles.json` · `rbac.py` | Lab 1 끝까지 그대로 불러 씀 |
 | `policy.py` 의 `evaluate_access` | 다음 Unit 2(권한 주기)에서 요청으로 권한을 주기 전과 준 뒤의 판정을 비교할 때 |
 | `config_loader.py` 의 `load_json` | Unit 2부터 설정 파일을 읽을 때 |
 

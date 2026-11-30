@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img"><title>미사용 권한 점검 글을 올리고 전체 글 목록에서 열기</title><desc>_posts 폴더에 글을 만들고 제목과 날짜를 적습니다. 미사용 권한 점검에서 확인한 내용을 저장해 올린 뒤, 전체 글 목록에서 제목을 눌러 본문을 확인합니다.</desc><defs><marker id="a-p02-u3w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666660"/></marker></defs>
+<g font-family="Pretendard, 'Noto Sans KR', -apple-system, 'Segoe UI', sans-serif">
+<text x="20" y="30" font-size="19" fill="#292929" font-weight="700">글 틀 고르기 → 글 쓰고 push → 첫 화면 확인</text>
+<rect x="20" y="52" width="200" height="60" rx="8" fill="#ffffff" stroke="#dededb" stroke-width="1.5"/>
+<text x="34" y="77" font-size="15" fill="#292929" font-weight="700">post-practice.md</text>
+<text x="34" y="99" font-size="14" fill="#666660">실습 한 개를 끝까지 했다</text>
+<rect x="20" y="124" width="200" height="60" rx="8" fill="#ffffff" stroke="#dededb" stroke-width="1.5"/>
+<text x="34" y="149" font-size="15" fill="#292929" font-weight="700">post-short.md</text>
+<text x="34" y="171" font-size="14" fill="#666660">5분밖에 없다</text>
+<rect x="20" y="196" width="200" height="60" rx="8" fill="#ffffff" stroke="#dededb" stroke-width="1.5"/>
+<text x="34" y="221" font-size="15" fill="#292929" font-weight="700">post-stuck.md</text>
+<text x="34" y="243" font-size="14" fill="#666660">오류가 안 풀렸다</text>
+<line x1="226" y1="154" x2="262" y2="154" stroke="#666660" stroke-width="1.5" marker-end="url(#a-p02-u3w)"/>
+<rect x="270" y="52" width="430" height="128" rx="8" fill="#e6eefb" stroke="#2f6fd0" stroke-width="1.5"/>
+<text x="286" y="78" font-size="15" fill="#2f6fd0" font-weight="700">글 · VS Code › _posts › New File</text>
+<text x="286" y="104" font-size="15" fill="#292929">_posts/2026-11-21-unused-permissions.md</text>
+<rect x="286" y="118" width="190" height="48" rx="6" fill="#ffffff" stroke="#2f6fd0" stroke-width="1"/>
+<text x="300" y="138" font-size="15" fill="#292929">title: 내 글 제목</text>
+<text x="300" y="158" font-size="15" fill="#e0442e" font-weight="700">date: 2026-11-21</text>
+<text x="490" y="138" font-size="14" fill="#666660">날짜는 오늘 날짜,</text>
+<text x="490" y="158" font-size="14" fill="#666660">파일명과 맞추기</text>
+<rect x="270" y="192" width="430" height="64" rx="8" fill="#e4f3ea" stroke="#1f7a4a" stroke-width="1.5"/>
+<text x="286" y="218" font-size="15" fill="#1f7a4a" font-weight="700">코드 · 경로만 적기</text>
+<text x="286" y="242" font-size="15" fill="#292929">access_control/review_unused.py</text>
+<line x1="485" y1="262" x2="485" y2="290" stroke="#666660" stroke-width="1.5" marker-end="url(#a-p02-u3w)"/>
+<text x="497" y="282" font-size="14" fill="#666660">마무리에서 push, 1~2분 뒤</text>
+<rect x="20" y="298" width="680" height="104" rx="8" fill="#ffffff" stroke="#dededb" stroke-width="1.5"/>
+<text x="36" y="324" font-size="14" fill="#2f6fd0">전체 글</text>
+<text x="36" y="370" font-size="14" fill="#2f6fd0">미사용 권한 점검 · 제목을 눌러 본문 확인</text>
+</g>
+</svg>

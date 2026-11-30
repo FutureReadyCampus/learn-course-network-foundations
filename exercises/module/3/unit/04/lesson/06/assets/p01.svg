@@ -29,6 +29,6 @@
 <text x="615" y="257.4" font-size="15" fill="#292929" text-anchor="middle">접속 위치</text>
 <polyline points="481,150 529,104" fill="none" stroke="#666660" stroke-width="1.8" marker-end="url(#a-p01)"/>
 <polyline points="481,180 529,210" fill="none" stroke="#666660" stroke-width="1.8" marker-end="url(#a-p01)"/>
-<text x="20" y="322" font-size="15" fill="#666660">실행 파일 challenge4-2_run.py: 단계 1 요청 8건 판정 · 단계 2 조건 파일의 조건 출력</text>
+<text x="20" y="322" font-size="15" fill="#666660">실행 파일 apply4-2_run.py: 단계 1 요청 8건 판정 · 단계 2 조건 파일의 조건 출력</text>
 </g>
 </svg>

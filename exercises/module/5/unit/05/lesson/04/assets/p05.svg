@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" role="img" font-family="Pretendard, 'Noto Sans KR', -apple-system, 'Segoe UI', sans-serif" fill="#292929">
+  <title>통합 엔진과 정책 점검 코드를 깃허브에 올리고 확인한다</title>
+  <desc>git status로 올릴 파일과 비밀 값이 없는지 확인합니다. 저장소에서 add, commit, push로 올립니다. GitHub의 soar_response 폴더에서 soar_engine.py와 policy_check.py를 확인합니다.</desc>
+  <text x="20" y="35" font-size="20" font-weight="700">핵심 코드 저장소에 반영하기</text>
+  <rect x="20" y="60" width="210" height="108" rx="8" fill="#f1f1ef" stroke="#dededb"/>
+  <rect x="255" y="60" width="210" height="108" rx="8" fill="#e6eefb" stroke="#2f6fd0"/>
+  <rect x="490" y="60" width="210" height="108" rx="8" fill="#e4f3ea" stroke="#1f7a4a"/>
+  <g text-anchor="middle" font-size="15">
+    <text x="125" y="91" font-weight="700">올릴 파일 확인</text>
+    <text x="125" y="119">git status</text>
+    <text x="125" y="143">.env · .venv 확인</text>
+    <text x="360" y="91" font-weight="700">저장소에 올리기</text>
+    <text x="360" y="119">network-study-notes</text>
+    <text x="360" y="143">add · commit · push</text>
+    <text x="595" y="91" font-weight="700">GitHub에서 확인</text>
+    <text x="595" y="119">soar_engine.py</text>
+    <text x="595" y="143">policy_check.py</text>
+  </g>
+  <path d="M236 114h13m-5-5 5 5-5 5m227-5h13m-5-5 5 5-5 5" fill="none" stroke="#666660" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

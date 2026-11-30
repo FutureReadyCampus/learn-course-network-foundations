@@ -1,583 +1,498 @@
 ---
 id: m4-u03-l03
-title: 실습 3-2 · 실패를 묶어 세고 CSV로 저장
+title: 실습 3-2 · 반복 거절 찾고 이유별 순서 정하기
 render: markdown
 source:
   repository: FutureReadyCampus/learn-missions
-  path: network/100_day02_pm_pandas_basics.md
-  mission_id: GichanSource.m4-1103-pm-pandas-basics
+  path: network/106_day04_am_suspicious_logs.md
+  mission_id: GichanSource.m4-1105-am-suspicious-logs
   commit: 61cf07917bdf13aa2571a551160363c425443504
 ---
 
-# 실습 3-2 · 실패를 묶어 세고 CSV로 저장
+# 실습 3-2 · 반복 거절 찾고 이유별 순서 정하기
 
-## 목표: 실패 집계표와 CSV
+## 이번 의뢰: 반복 거절과 거절 이유
 
-> **오늘 들어온 일**
+> **이번 실습에 들어온 일**
 >
 > A사 보안 팀장이 보낸 메시지입니다:
-> 「실패한 이벤트가 23개라는 것은 알았습니다. 이제 두 가지를 알려 주세요.
+> 「11/2 에 판정 서버가 요청을 거절한 기록이 9건 있습니다. 판정 서버는 사용자가 누른 기능을 허용할지 정하는 서버입니다. 로그에는 `실패` 라고만 적혀 있어서 왜 거절했는지 알 수 없고, 9건을 하나씩 열어 볼 시간도 없습니다.
 >
-> - 누가 얼마나 실패했는지: 사용자별로, 많은 순서대로
-> - 하루 중 언제 많이 났는지: 몇 시에 몇 개인지
->
-> 그리고 실패한 이벤트만 따로 파일로 저장해 주세요. 담당자가 엑셀로 열어 근거를 확인합니다.」
-> - **왜 중요한가**: <mark>실패 23개를 전체 합계로만 보면 평범한 숫자입니다.</mark> 사용자별 · 시간대별로 묶으면 한 사용자나 한 시간대에 많이 난 실패가 드러납니다. 근거 이벤트를 파일로 저장해야 담당자가 알림이 왜 났는지 확인할 수 있습니다. Unit 4에서 평소 기준을 세우는 기초 계산이기도 합니다.
+> 같은 사람이 여러 번 거절당한 기록부터 확인하고 싶습니다. Lab 1에서 만든 권한 규칙으로 거절 이유도 붙여 주세요. 퇴사한 사람의 계정이면 가장 먼저 알려 주세요. 거절이 전부 문제는 아니니 공격이라고 단정하지는 말아 주세요.」
+> - **왜 중요한가**: <mark>거절 이유를 알아야 퇴사한 계정을 정리할지, 서버 설정을 확인할지 정할 수 있습니다.</mark>
+> - **이 실습에서 하는 일**: 대부분은 미리 채워 두었고, 직접 쓰는 곳은 세 줄(① ~ ③)입니다.
 
-## 왜 실패를 묶어서 세는가
+## 왜 거절 이유로 순서를 정하는가
 
-1. 실습 3-1에서는 열 하나의 값별 개수를 셌습니다(`value_counts`). 이번에는 **조건에 맞는 행들을 다른 열 기준으로 묶어** 셉니다. 예를 들어 「실패한 이벤트를 사용자별로」 묶어 세는 것입니다.
-2. `time` 열의 `"2026-11-02 09:01:05"` 는 문자열이라서 「시」만 꺼낼 수 없습니다. <mark>그래서 먼저 날짜·시간 값으로 바꾼 뒤 「시」(예: 9)를 꺼냅니다.</mark>
-3. 분석한 결과(실패한 이벤트)는 **CSV(씨에스브이, 값을 쉼표(,)로 구분해 적은 텍스트 파일)** 로 저장하면 엑셀 같은 도구로 열어 볼 수 있습니다.
+1. 판정 서버는 요청을 거절할 때마다 `실패` 로 기록합니다. 실습 2-3 에서는 웹 서버의 로그인 실패를 확인했습니다. 이번 실습에서는 **판정 서버 로그**의 거절 기록을 확인합니다.
+2. 이번 실습에서 먼저 확인할 거절은 <mark>**한 사용자가 3번 이상 거절당한 기록**</mark>입니다. 질문은 이것 하나입니다.
+3. Lab 1의 권한 규칙(`check_permission`)으로 같은 요청을 다시 판정하면 **거절 이유**가 나옵니다. <mark>이유에 따라 할 일이 다릅니다.</mark>
 
-## 2.1 묶고 세기 · 시간 다루기 · 저장하기
+| 거절 이유 | 뜻 | 할 일 | 순서 |
+|---|---|---|---|
+| 퇴사한 계정 | 퇴사했는데 계정이 남아 있음 | 계정 정리 | **1** |
+| 권한 없음 | 그 역할에 허용되지 않은 행동을 요청함 | 요청한 이유 확인 | 2 |
+| 허용 | 규칙으로는 허용인데 서버가 거절함 | 서버 설정 확인(공격이라고 확정할 수 없음) | 3 |
 
-<h2>판다스 문법 상자 — 같은 값끼리 묶기</h2>
+- `check_permission` 은 「등록되지 않은 사용자」 · 「역할이 없음」도 돌려줄 수 있습니다. 표에 없는 이유는 4순위(가장 나중)로 두고, 이번 샘플에는 나오지 않습니다. 실행 파일 `exercise3-2_run.py` 는 1 ~ 3순위만 출력하므로, 4순위는 이번에는 출력에 나오지 않습니다.
 
-**<mark>`groupby("열")`</mark> 는 그 열의 값이 같은 줄끼리 묶습니다**
+## 1.1 먼저 확인할 거절
 
-「소스별로 실패가 몇 개인가」를 알려면 먼저 `source` 값이 같은 행끼리 그룹(group)으로 묶어야 합니다. <mark>`groupby` 는 이 묶기만 하고, 개수는 세지 않습니다.</mark>
+판정 서버 로그의 실패 9개입니다(샘플에서 `source` 가 `server` 이고 `result` 가 `실패` 인 이벤트).
+
+**먼저 확인할 질문은 하나입니다.**
+
+| 질문 | 「예」가 되는 때 |
+|---|---|
+| 그 사용자의 실패가 3번 이상인가? | 그날 그 사용자의 판정 서버 실패가 3번 이상(`REPEAT_LIMIT` = 3) |
+
+- 행동의 종류와 상관없이 실패 횟수만 셉니다.
+- <mark>**「예」이면 먼저 확인합니다.**</mark> 「아니오」이면 이번에는 뺍니다.
+
+| 시각 | 사용자 | 행동 | 그 사용자의 실패 횟수 | 먼저 확인 |
+|---|---|---|---|---|
+| 10:05 | gaeun | `ACCOUNT:CHANGE` | 3번 | **예** |
+| 10:09 | gaeun | `ACCOUNT:CHANGE` | 3번 | **예** |
+| 10:14 | gaeun | `ACCOUNT:CHANGE` | 3번 | **예** |
+| 11:02 | dami | `SALES:QUERY` | 4번 | **예** |
+| 11:03 | dami | `SALES:QUERY` | 4번 | **예** |
+| 11:05 | dami | `SALES:CHANGE` | 4번 | **예** |
+| 11:08 | dami | `SALES:QUERY` | 4번 | **예** |
+| 11:40 | seoyeon | `SETTLE:QUERY` | 2번 | 아니오 |
+| 18:20 | seoyeon | `SALES:CHANGE` | 2번 | 아니오 |
+
+- 먼저 확인할 기록은 **7개**(gaeun 3 + dami 4)이고, seoyeon 의 2건만 빠집니다.
+- 7개를 Lab 1 규칙으로 판정하면 dami 는 「퇴사한 계정」으로 1순위, gaeun 은 「허용」으로 3순위입니다. dami 는 `users.json` 에서 `employed` 가 `false` 이고, gaeun 의 역할 `account_admin` 은 `roles.json` 에 `ACCOUNT:CHANGE` 권한이 있기 때문입니다.
+- 이 판정은 거절이 규칙대로였는지 확인하는 것이고, **공격이라고 확정하는 것이 아닙니다.**
+
+<h2>판다스 문법 상자 — 목록에 있는 사용자인지 <code>isin</code></h2>
+
+**<mark>`열.isin(리스트)`</mark> 는 열의 값이 리스트 안에 있으면 `True`, 없으면 `False` 를 줍니다**
+
+아래는 로그인 기록입니다. 퇴사한 사용자를 차단 목록(`blocked_users`)에 적어 두었습니다. 이 목록에 있는 사용자의 기록만 찾아봅니다.
 
 ```python
 import pandas as pd  # 판다스를 pd 라는 짧은 이름으로 불러온다
 
-data = {  # 실패한 이벤트만 적은 연습용 작은 데이터
-    "source": ["web", "server", "web", "saas", "web", "server"],  # source 열에 들어갈 값들
-    "action": ["GET /board", "POST /login", "GET /report", "login", "GET /admin", "ACCOUNT:CHANGE"],  # action 열에 들어갈 값들
+data = {                                                    # 표에 넣을 내용(열 이름: 값들)
+    "user": ["gaeun", "dami", "seoyeon", "junho", "dami"],  # user 열
+    "result": ["성공", "실패", "성공", "실패", "실패"],     # result 열
 }
-failed = pd.DataFrame(data)  # 데이터로 표를 만든다 — 실제 파일은 read_json 이 표로 읽어 준다
-print(failed)  # 표를 출력한다
-grouped = failed.groupby("source")  # source 값이 같은 줄끼리 묶는다 — 아직 개수가 아니라 그룹만 만든 상태
-print(grouped)  # 묶은 결과를 출력한다 — 개수가 아니라 `DataFrameGroupBy` 라는 이름이 나온다
+df = pd.DataFrame(data)                                     # 내용으로 표(DataFrame)를 만든다
+print(df)                                                   # 표를 출력한다
 ```
 
 실행 결과:
 
 ```
-   source          action
-0     web      GET /board
-1  server     POST /login
-2     web     GET /report
-3    saas           login
-4     web      GET /admin
-5  server  ACCOUNT:CHANGE
-<pandas.core.groupby.generic.DataFrameGroupBy object at 0x10a3a7430>
+      user result
+0    gaeun     성공
+1     dami     실패
+2  seoyeon     성공
+3    junho     실패
+4     dami     실패
 ```
 
 위 코드에 이어서 실행하는 다음 코드입니다.
 
 ```python
-group_count = len(grouped)  # 그룹이 몇 개인지 센다
-print(group_count)  # 3 이 나온다 — saas · server · web 세 그룹
+blocked_users = ["dami", "junho"]            # 차단한 사용자 두 명을 리스트에 담는다
+is_blocked = df["user"].isin(blocked_users)  # user 열의 각 값이 차단 목록에 있는지 확인한다
+print(is_blocked)                            # True · False 를 출력한다
 ```
 
 실행 결과:
 
 ```
-3
-```
-
-- 읽는 법: <mark>첫 번째 출력에는 그룹의 개수나 내용이 없습니다.</mark> 묶기만 했고 아직 세지 않았기 때문입니다. `0x` 로 시작하는 부분은 실행할 때마다 달라도 괜찮습니다. <mark>두 번째 출력 `3` 은 그룹이 3개라는 뜻</mark>입니다. `source` 값이 `saas` · `server` · `web` 세 가지이기 때문입니다.
-- <mark>묶기만 해서는 그룹마다 몇 개인지 알 수 없습니다.</mark> 개수는 다음 상자의 `.size()` 로 셉니다.
-
-<h2>판다스 문법 상자 — 그룹마다 행 수 세기</h2>
-
-**<mark>`.size()`</mark> 는 그룹마다 행이 몇 개인지 셉니다**
-
-```python
-import pandas as pd  # 판다스를 pd 라는 짧은 이름으로 불러온다
-
-data = {  # 실패한 이벤트만 적은 연습용 작은 데이터
-    "source": ["web", "server", "web", "saas", "web", "server"],  # source 열에 들어갈 값들
-    "action": ["GET /board", "POST /login", "GET /report", "login", "GET /admin", "ACCOUNT:CHANGE"],  # action 열에 들어갈 값들
-}
-failed = pd.DataFrame(data)  # 데이터로 표를 만든다 — 실제 파일은 read_json 이 표로 읽어 준다
-grouped = failed.groupby("source")  # source 값이 같은 줄끼리 묶는다
-
-source_fail_counts = grouped.size()  # 그룹마다 행이 몇 개인지 센다 — 그룹 이름이 왼쪽에 나온다
-print(source_fail_counts)  # saas 1 · server 2 · web 3 (그룹 이름 순서)
-```
-
-실행 결과:
-
-```
-source
-saas      1
-server    2
-web       3
-dtype: int64
-```
-
-- 읽는 법: 왼쪽이 그룹 이름(`source` 값), 오른쪽이 그 그룹의 행 수입니다. 그룹 이름은 가나다 · 알파벳 순서로 나옵니다. 1 + 2 + 3 = 6 이라 표의 행 수와 같습니다.
-- 개수만 세려면 실습 3-1의 `value_counts()` 로도 같은 결과가 나옵니다. <mark>그래도 `groupby` 를 배우는 것은 Unit 4에서 그룹마다 평균 같은 다른 계산도 하기 때문입니다.</mark> 이번 Unit에서는 개수(`size`)만 씁니다.
-
-<h2>알아 둘 것 — 묶고 세기를 한 줄로 쓰기</h2>
-
-`failed.groupby("source").size()` 처럼 묶기와 세기를 한 줄로 이어 쓰기도 합니다. <mark>실습 3-2 에서는 줄마다 하나씩 나눠 쓰고</mark>, 이 모양은 읽기만 합니다.
-
-```python
-import pandas as pd  # 판다스를 pd 라는 짧은 이름으로 불러온다
-events = pd.read_json("normalized_events.json")  # 이벤트 파일을 표로 읽는다
-
-results = events["result"]  # result 열만 꺼낸다
-is_fail = results == "실패"  # 행마다 실패면 True, 아니면 False 를 만든다
-failed = events[is_fail]  # True 인 행만 남겨 새 표(failed)를 만든다 — 실패한 이벤트만 담긴다
-
-source_fail_counts = failed.groupby("source").size()  # 묶고(groupby) 바로 이어서 그룹마다 행 수를 센다(size) — 앞의 두 줄과 같은 일이다
-print(source_fail_counts)  # saas 1 · server 9 · web 13 (그룹 이름 순서)
-```
-
-실행 결과:
-
-```
-source
-saas       1
-server     9
-web       13
-dtype: int64
-```
-
-- 읽는 법: 두 줄로 나눠 쓴 앞의 결과와 같습니다. `failed.groupby("source")` 가 만든 그룹에 바로 `.size()` 를 붙여서, 중간 이름(`grouped`)을 따로 만들지 않을 뿐입니다.
-
-<h2>판다스 문법 상자 — 큰 값부터 정렬하기</h2>
-
-**<mark>`.sort_values(ascending=False)`</mark> 는 값이 큰 것부터 다시 정렬합니다**
-
-```python
-import pandas as pd  # 판다스를 pd 라는 짧은 이름으로 불러온다
-
-data = {  # 실패한 이벤트만 적은 연습용 작은 데이터
-    "source": ["web", "server", "web", "saas", "web", "server"],  # source 열에 들어갈 값들
-    "action": ["GET /board", "POST /login", "GET /report", "login", "GET /admin", "ACCOUNT:CHANGE"],  # action 열에 들어갈 값들
-}
-failed = pd.DataFrame(data)  # 데이터로 표를 만든다 — 실제 파일은 read_json 이 표로 읽어 준다
-grouped = failed.groupby("source")  # source 값이 같은 줄끼리 묶는다
-source_fail_counts = grouped.size()  # 그룹마다 행이 몇 개인지 센다 — saas 1 · server 2 · web 3
-print(source_fail_counts)  # 정렬하기 전의 개수를 출력한다
-```
-
-실행 결과:
-
-```
-source
-saas      1
-server    2
-web       3
-dtype: int64
+0    False
+1     True
+2    False
+3     True
+4     True
+Name: user, dtype: bool
 ```
 
 위 코드에 이어서 실행하는 다음 코드입니다.
 
 ```python
-sorted_source_fail_counts = source_fail_counts.sort_values(ascending=False)
-# ascending=False 는 개수가 큰 그룹부터 정렬한다
-print(sorted_source_fail_counts)  # web 3 · server 2 · saas 1
+blocked_df = df[is_blocked]  # True 인 행만 남긴다
+print(blocked_df)            # 차단된 사용자의 기록을 출력한다
 ```
 
 실행 결과:
 
 ```
-source
-web       3
-server    2
-saas      1
-dtype: int64
+    user result
+1   dami     실패
+3  junho     실패
+4   dami     실패
 ```
 
-- 읽는 법: 값은 앞의 묶어 세기와 같고 <mark>행 순서만 바뀐 것</mark>입니다. 그룹 이름 순서(saas → server → web)에서 개수가 큰 순서(web → server → saas)가 되었습니다.
-- `ascending=False` 는 큰 값부터 정렬하라는 뜻이고, <mark>이 부분을 빼면 작은 값부터 나옵니다</mark>.
+- 읽는 법: 첫 번째 출력은 입력 표입니다. <mark>두 번째 출력에서 1번 행(dami) · 3번 행(junho) · 4번 행(dami)이 `True`</mark> 입니다. 세 번째 출력은 그 세 기록만 남은 표입니다. `Name: user, dtype: bool` 줄은 몰라도 됩니다.
 
-<h2>알아 둘 것 — 정렬까지 이어 쓴 모양도 읽을 수 있어야 합니다</h2>
+<h2>판다스 문법 상자 — 센 결과에서 이름만 꺼내기 <code>.index</code></h2>
 
-묶기, 세기, 정렬은 실무에서 아래처럼 점으로 이어 한 줄에 쓰기도 합니다. 왼쪽부터 차례로 하나씩 일어난다고 읽으면 됩니다. 직접 쓰지 않고 읽기만 합니다. 자세한 쓰임은 다음에 차차 배웁니다.
+**<mark>`센 결과.index`</mark> 는 `value_counts()` 로 센 결과에서 왼쪽에 나오는 이름들(인덱스)을 꺼냅니다. 사용자별로 센 결과라면 사용자 이름이 나옵니다**
+
+아래는 로그인에 실패한 기록입니다. 사용자별 실패 횟수를 센 뒤, 2번 이상 실패한 사용자의 이름만 꺼냅니다.
 
 ```python
 import pandas as pd  # 판다스를 pd 라는 짧은 이름으로 불러온다
-events = pd.read_json("normalized_events.json")  # 이벤트 파일을 표로 읽는다
 
-results = events["result"]  # result 열만 꺼낸다
-is_fail = results == "실패"  # 행마다 실패면 True, 아니면 False 를 만든다
-failed = events[is_fail]  # True 인 행만 남겨 새 표(failed)를 만든다
-
-# 묶기 → 세기 → 큰 값부터 정렬을 한 줄로 이은 모양
-sorted_source_fail_counts = failed.groupby("source").size().sort_values(ascending=False)
-print(sorted_source_fail_counts)  # web 13 · server 9 · saas 1
+data = {                                                            # 표에 넣을 내용(열 이름: 값들)
+    "user": ["dami", "gaeun", "dami", "seoyeon", "dami", "gaeun"],  # user 열
+    "result": ["실패", "실패", "실패", "실패", "실패", "실패"],     # result 열
+}
+df = pd.DataFrame(data)                                             # 내용으로 표(DataFrame)를 만든다
+print(df)                                                           # 표를 출력한다
 ```
 
 실행 결과:
 
 ```
-source
-web       13
-server     9
-saas       1
-dtype: int64
+      user result
+0     dami     실패
+1    gaeun     실패
+2     dami     실패
+3  seoyeon     실패
+4     dami     실패
+5    gaeun     실패
 ```
 
-<h2>알아 둘 것 — 문자열 시각을 시각 값으로 바꾸기</h2>
-
-`pd.to_datetime` 은 `"2026-11-02 09:01:05"` 같은 문자열을 날짜·시간 값으로 바꿉니다. <mark>날짜·시간 값이어야 「시」나 「분」 같은 부분만 꺼낼 수 있습니다.</mark> 실습 3-2 의 `add_hour` 에 미리 채워져 있어서 직접 쓰지 않고 읽기만 합니다. 자세한 쓰임은 다음에 차차 배웁니다.
+위 코드에 이어서 실행하는 다음 코드입니다.
 
 ```python
-import pandas as pd  # 판다스를 pd 라는 짧은 이름으로 불러온다
-events = pd.read_json("normalized_events.json")  # 이벤트 파일을 표로 읽는다
-
-time_texts = events["time"]  # time 열만 꺼낸다 — 문자열 시각 57개
-times = pd.to_datetime(time_texts)  # 문자열 시각 57개를 시각 값으로 바꾼다
-first_times = times.head(3)  # 처음 3개만 남긴다
-print(first_times)  # 시각 3개와 열 이름, 종류(datetime64)가 나온다
+counts = df["user"].value_counts()  # 같은 사용자가 몇 번 나왔는지 센다
+print(counts)                       # 사용자(인덱스)와 실패 횟수를 출력한다
 ```
 
 실행 결과:
 
 ```
-0   2026-11-02 02:14:08
-1   2026-11-02 09:01:05
-2   2026-11-02 09:01:06
-Name: time, dtype: datetime64[ns]
+user
+dami       3
+gaeun      2
+seoyeon    1
+Name: count, dtype: int64
 ```
 
-- 읽는 법: 겉모습은 같지만, 맨 아래 <mark>`datetime64` 는 이 열이 날짜·시간 값으로 바뀌었다는 표시</mark>입니다.
-
-<h2>알아 둘 것 — 시각 값에서 「시」만 꺼내기</h2>
-
-<mark>`.dt.hour` 는 시각 값에서 「시」만 숫자로 꺼냅니다.</mark> 실습 3-2 의 `add_hour` 에 미리 채워져 있어서 직접 쓰지 않고 읽기만 합니다. 자세한 쓰임은 다음에 차차 배웁니다.
+위 코드에 이어서 실행하는 다음 코드입니다.
 
 ```python
-import pandas as pd  # 판다스를 pd 라는 짧은 이름으로 불러온다
-events = pd.read_json("normalized_events.json")  # 이벤트 파일을 표로 읽는다
-
-time_texts = events["time"]  # time 열만 꺼낸다
-times = pd.to_datetime(time_texts)  # 문자열 시각을 시각 값으로 바꾼다
-
-hours = times.dt.hour  # 시각 값에서 「시」만 숫자로 꺼낸다(02:14 → 2, 09:01 → 9)
-first_hours = hours.head(3)  # 처음 3개만 남긴다
-for hour in first_hours:  # 처음 3개를 하나씩 꺼낸다
-    print(hour)  # 2, 9, 9 가 한 줄씩 나온다
+many = counts[counts >= 2]  # 2번 이상인 사용자만 남긴다
+names = list(many.index)    # 남은 결과의 인덱스(사용자 이름)만 꺼내 리스트로 만든다
+print(names)                # 이름 리스트를 출력한다
 ```
 
 실행 결과:
 
 ```
-2
-9
-9
+['dami', 'gaeun']
 ```
 
-- 읽는 법: 첫 이벤트(02:14)는 2, 둘째와 셋째(09:01)는 9입니다.
-
-<h2>알아 둘 것 — 표에 새 열 붙이기</h2>
-
-`표["새 열 이름"] = 값` 은 <mark>표 맨 오른쪽에 새 열을 붙입니다</mark>. 실습 3-2 의 `add_hour` 에 미리 채워져 있어서 직접 쓰지 않고 읽기만 합니다. 자세한 쓰임은 다음에 차차 배웁니다.
-
-```python
-import pandas as pd  # 판다스를 pd 라는 짧은 이름으로 불러온다
-events = pd.read_json("normalized_events.json")  # 이벤트 파일을 표로 읽는다
-
-time_texts = events["time"]  # time 열만 꺼낸다
-times = pd.to_datetime(time_texts)  # 문자열 시각을 시각 값으로 바꾼다
-hours = times.dt.hour  # 시각 값에서 「시」만 숫자로 꺼낸다
-
-events["hour"] = hours  # 표 맨 오른쪽에 hour 라는 새 열을 붙인다
-shape = events.shape  # 붙인 뒤 표의 크기를 꺼낸다
-print(shape)  # (57, 7) — 열이 6개에서 7개가 되었다
-```
-
-실행 결과:
-
-```
-(57, 7)
-```
-
-- 읽는 법: 행은 그대로 57개이고, <mark>열이 6개에서 7개로 늘었습니다</mark>.
-
-<h2>알아 둘 것 — 표를 CSV 파일로 저장하기</h2>
-
-`표.to_csv(파일 이름, index=False)` 는 표를 엑셀로도 열 수 있는 CSV 파일(값을 쉼표(,)로 구분해 적은 텍스트 파일)로 저장합니다. 실습 3-2 의 `save_failed` 에 미리 채워져 있어서 직접 쓰지 않고 읽기만 합니다. 자세한 쓰임은 다음에 차차 배웁니다.
-
-```python
-failed.to_csv("failed_events.csv", index=False)  # 표를 failed_events.csv 파일로 저장한다 — index=False 는 행 번호를 저장하지 않는다는 뜻
-```
-
-- 실행하면 같은 폴더에 `failed_events.csv` 파일이 생깁니다. VS Code 로 열면 첫 줄은 열 이름이고, 둘째 줄부터 이벤트가 한 줄씩 있습니다.
-- 엑셀로 열었을 때 한글이 깨져 보이면 VS Code 로 열어 확인합니다.
+- 읽는 법: 첫 번째 출력은 입력 표입니다. 두 번째 출력은 사용자별 실패 횟수입니다(dami 3번 · gaeun 2번 · seoyeon 1번). <mark>세 번째 출력은 2번 이상 실패한 사용자 이름만 담은 리스트</mark>입니다.
+- 여기서는 눈으로 보기 쉽게 `list()` 로 리스트를 만들었습니다. 실습에서는 `list()` 없이 `.index` 를 그대로 `isin` 에 넣어도 됩니다.
 
 <h2>한 장 정리</h2>
 
 | 함수 | 받는 것 | 리턴하는 것 |
 |---|---|---|
-| `load_events` · `pick_failed` | (실습 3-1과 같아서 미리 채움) | 이벤트 표 · 실패한 행만 담은 표 |
-| `count_by_user` | 실패한 이벤트 표 | 사용자별 실패 횟수(많은 순서) |
-| `add_hour` | 이벤트 표 | `hour` 열이 더해진 표 |
-| `count_by_hour` | 실패한 이벤트 표 | 시간대별 실패 횟수 |
-| `save_failed` | 표와 파일 이름 | 없음(파일로 저장) |
+| `load_events` | 파일 경로 | 이벤트 표(미리 채움) |
+| `pick_server_failures` | 이벤트 표 | 판정 서버 실패 이벤트 표(미리 채움) |
+| `pick_suspicious` | 서버 실패 표 | 실패가 반복된 사용자의 이벤트 표 |
+| `judge_failure` | 사용자 · 행동 | 판정 이유와 우선순위 |
 
-- **직접 쓰는 곳은 두 함수**(번호 1 ~ 5)입니다. 나머지는 미리 채웠습니다. `load_events` 와 `pick_failed` 는 실습 3-1과 같고, `add_hour` 와 `save_failed` 는 아직 배우지 않은 문법이라 읽기만 합니다.
-  - `count_by_user`(1 ~ 3번): 사용자별로 묶어 세고 큰 순서로 정렬합니다.
-  - `count_by_hour`(4 · 5번): 시간대별로 묶어 셉니다. 묶기와 세기는 1 · 2번과 같고 열 이름만 다릅니다.
-  - `add_hour` · `save_failed`(미리 채움): 시각을 바꿔 `hour` 열을 더하고, 실패한 이벤트를 CSV 로 저장합니다. 읽어 보기만 합니다.
+**직접 쓰는 곳은 세 줄**(① ~ ③)이고, 함수 두 개 안에 나뉘어 있습니다. 나머지 줄은 미리 채워 두었고, 주석에 하는 일을 적었습니다.
 
-## 2.2 묶을 때 비어 있는 값은 빠집니다
+| 함수 | 빈칸 | 직접 쓰는 일 | 미리 채운 줄 |
+|---|---|---|---|
+| `pick_suspicious` | ① · ② | `.index` 로 이름 꺼내기, `isin` | 횟수 세기 · 행 고르기 |
+| `judge_failure` | ③ | `check_permission` 으로 판정 | `split` · 우선순위 꺼내기 |
 
-- `groupby("user")` 는 `user` 가 비어 있는 행(`null`)을 그룹에 넣지 않고 **제외합니다.** <mark>웹 서버 이벤트는 `user` 가 없어서 사용자별 개수에 들어가지 않습니다.</mark>
-- 그래서 <mark>사용자별 개수를 모두 더하면 실패한 이벤트 전체 개수보다 작아질 수 있습니다</mark>. 숫자를 읽을 때 「빠진 행이 있는가」를 함께 봅니다.
-- <mark>오류 메시지는 나오지 않으므로 모르고 지나치기 쉽습니다.</mark>
-
-## 실습 3-2 · 실패를 묶어 세고 CSV로 저장
+## 실습 3-2 · 반복 거절 찾고 이유별 순서 정하기
 
 <h2>이런 상황이 있습니다</h2>
 
-- **지금은**: 실패가 23개라는 것만 알고, 누구에게 많이 났는지, 언제 많이 났는지는 모릅니다.
-- **그래서 만드는 것**: `events_time.py` 입니다.
-  - 실패를 사용자별로 묶어 많은 순서로 셉니다.
-  - 시각에서 「시」를 꺼내 시간대별로 셉니다.
-  - 실패한 이벤트를 CSV 파일로 저장합니다.
-- **실행하면**: 단계 1: 사용자별 실패 횟수, 단계 2: 시간대별 실패 횟수, 단계 3: 저장한 행 수가 나오고 `failed_events.csv` 파일이 만들어집니다.
-- **현업에서는**: 알림이 나면 근거 이벤트를 파일로 남겨 담당자가 열어 봅니다. 사용자별 · 시간대별 집계는 평소와 비교할 때의 출발점입니다.
+- **지금은**: <mark>판정 서버의 거절 9건을 하나씩 읽어야 하고, 어느 것이 급한지 알 수 없습니다</mark>.
+- **그래서 만드는 것**: `access_detection.py` 입니다.
+  - 실패가 3번 이상 반복된 사용자의 이벤트를 고릅니다.
+  - 고른 이벤트를 Lab 1 `check_permission` 으로 다시 판정해 이유를 알아냅니다.
+  - 이유로 순서를 정합니다.
+- **실행하면**: <mark>단계 1: 서버 실패 이벤트 수, 단계 2: 먼저 확인할 이벤트 수, 단계 3: 순서대로 이벤트가 한 줄씩 나옵니다.</mark>
+- **현업에서는**: 같은 계정의 요청이 반복해서 거절되면 먼저 확인할 근거가 됩니다. 이유별로 순서를 정해 두면 퇴사자 계정처럼 급한 것을 빠뜨리지 않고, 서버 설정 문제는 따로 점검합니다.
 
 <h2>할 일</h2>
 
-1. **`events_time.py` · `exercise3-2_run.py` 두 파일**을 만들고, `events_time.py` 의 `count_by_user` · `count_by_hour` 에서 직접 쓰는 곳을 씁니다.
-2. 실행해서 <mark>사용자별 실패 횟수</mark>(단계 1), <mark>시간대별 실패 횟수</mark>(단계 2), <mark>저장한 파일의 행 수</mark>(단계 3)를 읽습니다.
+1. 작업 폴더 `network-study-notes/anomaly_detection` 에 `access_detection.py` · `exercise3-2_run.py` 두 파일을 만들고, `access_detection.py` 의 `# ←` 가 있는 <mark>세 곳</mark>(① ~ ③)을 한 줄씩 채웁니다.
+2. 실행해서 <mark>서버 실패 수</mark>(단계 1), <mark>먼저 확인할 이벤트 수</mark>(단계 2), <mark>이유별 순서</mark>(단계 3)를 읽습니다.
 
-<h3><code>events_time.py</code></h3>
+<h3><code>access_detection.py</code></h3>
 
 ```python exercise
-import pandas as pd  # 판다스를 pd 라는 짧은 이름으로 불러온다
+import pandas as pd                                   # 판다스를 pd 라는 짧은 이름으로 불러온다
+from rbac import check_permission                     # Lab 1에서 만든 권한 판정 함수를 불러온다
 
-EVENTS_PATH = "normalized_events.json"  # 읽을 정규화 이벤트 파일 이름
-FAILED_PATH = "failed_events.csv"  # 실패한 이벤트를 저장할 파일 이름
+EVENTS_PATH = "normalized_events.json"                # 읽을 정규화 이벤트 파일 이름
+REPEAT_LIMIT = 3                                      # 한 사용자의 실패가 이 횟수 이상이면 먼저 확인한다
+PRIORITY = {"퇴사한 계정": 1, "권한 없음": 2, "허용": 3}  # 판정 이유별로 우선순위(작을수록 먼저)
 
 
-def load_events(path):  # 파일 경로를 받는 함수
+def load_events(path):                                # 파일 경로를 받는 함수
     """이벤트 파일을 표로 읽는다.
     분석을 시작할 때 맨 먼저 쓴다.
     """
-    events = pd.read_json(path)  # 파일을 읽어 표로 만든다
-    return events  # 표를 리턴한다
+    events = pd.read_json(path)                       # 파일 속 이벤트를 표 한 개로 읽는다
+    return events                                     # 이벤트 표를 리턴한다
 
 
-def pick_failed(events):  # 표를 받는 함수
-    """실패한 이벤트만 골라 새 표로 만든다.
-    무엇이 잘못됐는지 조사할 때 성공한 이벤트는 빼고 보는 데 쓴다.
+def pick_server_failures(events):                     # 이벤트 표를 받는 함수
+    """판정 서버 로그에서 실패한 이벤트만 골라 새 표로 만든다.
+    서버가 거절한 요청을 조사하기 전에 쓴다.
     """
-    results = events["result"]  # result 열 하나를 꺼낸다
-    is_fail = results == "실패"  # 행마다 실패면 True, 아니면 False
-    failed = events[is_fail]  # True 인 행만 남긴다
-    return failed  # 실패한 행만 담은 표를 리턴한다
+    sources = events["source"]                        # source 열만 꺼낸다
+    is_server = sources == "server"                   # 각 행이 판정 서버 이벤트인지 비교해 True 또는 False 를 만든다
+    results = events["result"]                        # result 열만 꺼낸다
+    is_fail = results == "실패"                       # 각 행이 실패인지 비교해 True 또는 False 를 만든다
+    both_true = is_server & is_fail                   # 두 조건이 모두 True 인 행만 True 로 만든다
+    server_failures = events[both_true]               # True 인 행만 골라 새 표로 만든다
+    return server_failures                            # 서버 실패 이벤트 표를 리턴한다
 
 
-def count_by_user(failed):  # 실패한 이벤트 표를 받는 함수
-    """실패 횟수를 사용자별로 세어 많은 순서로 리턴한다.
-    누구에게 실패가 많이 났는지 볼 때 쓴다.
+def pick_suspicious(server_failures):                 # 서버 실패 표를 받는 함수
+    """실패가 반복된 사용자의 이벤트만 골라 새 표로 만든다.
+    같은 사용자가 여러 번 거절당했는지 볼 때 쓴다.
     """
-    # ← 아래를 직접 씁니다 (주석은 두고 각 주석 바로 아래 줄에 씁니다)
-    # 1. failed 를 "user" 열 기준으로 묶어(groupby) grouped 에 담는다
-#|     grouped = failed.groupby("user")
-    # 2. grouped.size() 의 결과를 user_fail_counts 에 담는다
-#|     user_fail_counts = grouped.size()
-    # 3. user_fail_counts 를 큰 값부터 정렬해(sort_values, ascending=False) sorted_user_fail_counts 에 담는다
-#|     sorted_user_fail_counts = user_fail_counts.sort_values(ascending=False)
-    return sorted_user_fail_counts  # 많은 순서로 정렬한 개수를 리턴한다
+    users = server_failures["user"]                   # user 열만 꺼낸다
+    user_counts = users.value_counts()                # 사용자마다 실패가 몇 번인지 센다
+    is_many = user_counts >= REPEAT_LIMIT             # 사용자마다 실패 횟수가 REPEAT_LIMIT 이상인지 비교해 True 또는 False 를 만든다
+    repeated_users = user_counts[is_many]             # 반복된 사용자와 횟수만 남긴다
+
+    # ① repeated_users 의 .index(사용자 이름들)를 repeated_names 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+#|     repeated_names = repeated_users.index
+
+    # ② users 가 repeated_names 안에 있는지 isin 으로 구해 is_repeated_user 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+#|     is_repeated_user = users.isin(repeated_names)
+
+    suspicious = server_failures[is_repeated_user]    # True 인 행만 골라 새 표로 만든다
+    return suspicious                                 # 먼저 확인할 실패 이벤트 표를 리턴한다
 
 
-def add_hour(events):  # 표를 받는 함수
-    """time 열을 시각으로 바꾸고 「시」만 담은 hour 열을 더한다.
-    시간대별로 세기 전에 쓴다.
+def judge_failure(user, action):                      # 사용자와 행동을 받는 함수
+    """서버가 거절한 요청을 Lab 1 권한 규칙으로 다시 판정해 이유와 우선순위를 리턴한다.
+    거절이 규칙대로인지 확인할 때 쓴다.
     """
-    times = pd.to_datetime(events["time"])  # 문자열 시각을 시각 값으로 바꾼다
-    hours = times.dt.hour  # 시각에서 「시」(0~23)만 꺼낸다
-    events["hour"] = hours  # hour 라는 새 열로 표에 더한다
-    return events  # hour 열이 더해진 표를 리턴한다
+    parts = action.split(":")                         # ":" 로 나눠 두 조각의 리스트로 만든다 ("SALES:QUERY" → ["SALES", "QUERY"])
+    resource = parts[0]                               # 첫 번째 조각이 자원이다
+    permission_action = parts[1]                      # 두 번째 조각이 행위이다
 
+    # ③ check_permission 에 user, resource, permission_action 을 넣고, 결과를 is_allowed 와 reason 에 나눠 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+#|     is_allowed, reason = check_permission(user, resource, permission_action)
 
-def count_by_hour(failed):  # 실패한 이벤트 표를 받는 함수
-    """실패 횟수를 시간대별로 센다.
-    실패가 몇 시에 많이 났는지 볼 때 쓴다.
-    """
-    # ← 아래를 직접 씁니다 (주석은 두고 각 주석 바로 아래 줄에 씁니다)
-    # 4. failed 를 "hour" 열 기준으로 묶어 grouped 에 담는다
-#|     grouped = failed.groupby("hour")
-    # 5. grouped.size() 의 결과를 hour_fail_counts 에 담는다
-#|     hour_fail_counts = grouped.size()
-    return hour_fail_counts  # 시간대별 개수를 리턴한다
-
-
-def save_failed(failed, path):  # 표와 저장할 파일 이름을 받는 함수
-    """실패한 이벤트 표를 CSV 파일로 저장한다.
-    담당자가 엑셀로 근거를 확인하게 할 때 쓴다.
-    """
-    failed.to_csv(path, index=False)  # 표를 CSV 파일로 저장한다 — 미리 채운 줄
+    priority = PRIORITY.get(reason, 4)                # 이유의 우선순위를 꺼낸다(딕셔너리에 없는 이유이면 4)
+    return reason, priority                           # 판정 이유와 우선순위를 리턴한다
 ```
 
-- 들여쓰기는 **미리 채운 줄에 맞춥니다.** 1 ~ 5번은 모두 함수 안이라 앞에 공백 4개입니다.
-- 번호 주석이 연달아 붙어 있어도(예: 1 · 2 · 3번), <mark>주석 1번 아래에 코드 한 줄, 주석 2번 아래에 코드 한 줄을 씁니다</mark>.
-- **채우기 전에 실행하면 `NameError: name 'sorted_user_fail_counts' is not defined` 오류가 납니다.** 3번까지 쓰지 않았기 때문입니다.
+- 주석 줄은 그대로 두고, **각 주석 바로 아래의 빈 줄**에 씁니다. ① ~ ③ 은 모두 함수 안이라 앞에 공백 4개(4칸)입니다.
+- 뒤 조각을 `action` 이 아니라 `permission_action` 에 담는 것은 `action` 이라는 이름이 이미 `"SALES:QUERY"` 전체를 담고 있기 때문입니다.
+- `PRIORITY.get(reason, 4)` 는 키가 딕셔너리에 없으면 기본값 4 를 돌려줍니다(Lab 1 실습 1-3 의 `counts.get(키, 0)` 과 같은 모양).
+
+<h2>문법 상자 · ③ 의 모양 (예시 값 · 읽기만 합니다)</h2>
+
+`check_permission` 은 값 두 개를 함께 돌려주므로, `=` 왼쪽에 이름 두 개를 쉼표로 적어 나눠 받습니다(Lab 1 실습 1-2).
+
+```python
+is_allowed, reason = check_permission("dami", "SALES", "QUERY")  # 판정 결과와 이유를 나눠 받는다
+print(is_allowed, reason)                                         # False 퇴사한 계정
+```
+
+<h3>직접 쓰는 곳</h3>
+
+| 빈칸 | 쓰는 줄 | 들여쓰기 |
+|---|---|---|
+| ① | 센 결과의 `.index` 를 `repeated_names` 에 담음 | 4칸 |
+| ② | `users.isin(…)` 결과를 `is_repeated_user` 에 담음 | 4칸 |
+| ③ | `check_permission(…)` 결과를 둘로 나눠 받음 | 4칸 |
+
+- 채우기 전에 실행하면 단계 1 줄이 나온 뒤 `NameError: name 'is_repeated_user' is not defined` 오류가 납니다. ② 를 아직 안 써서 `is_repeated_user` 가 없기 때문이니 정상입니다. 뒤에 `Did you mean: …` 이 붙어 나와도 같은 오류입니다.
+- ① 확인: ① 만 쓰고 실행해도 같은 `NameError: name 'is_repeated_user' is not defined` 가 나와야 합니다. 다른 오류(`TypeError` 등)가 나오면 ① 줄을 봅니다. 막히면: 위 `.index` 문법 상자의 `names = list(many.index)` 에서 `list( )` 를 빼고 이름만 바꿉니다.
+- ② 확인: ② 까지 쓰고 실행하면 `--- 단계 2: 먼저 확인할 실패 이벤트 7 개` 가 나온 뒤 `NameError: name 'reason' is not defined` 가 나와야 합니다. ③ 을 아직 안 써서 나는 오류입니다. 7 이 아니라 0 이면 ① 에 `.index` 가 빠졌습니다. 막히면: `isin` 문법 상자의 `df["user"].isin(blocked_users)` 에서 `df["user"]` 자리에 `users`, `blocked_users` 자리에 `repeated_names` 를 넣습니다.
+- ③ 확인: ③ 까지 쓰고 실행하면 단계 3 에 일곱 줄이 나오고 첫 줄이 `1 퇴사한 계정 dami SALES:QUERY 2026-11-02 11:02:00` 이면 성공입니다. 막히면: 위 ③ 문법 상자에서 `"dami", "SALES", "QUERY"` 자리에 `user, resource, permission_action` 을 넣습니다.
 
 <h3><code>exercise3-2_run.py</code></h3>
 
-<mark>그대로 붙여 넣습니다.</mark> 직접 쓰는 줄은 없습니다. 이벤트를 읽어 실패만 골라 묶고 저장한 뒤 **세 단계**로 출력합니다. 단계 3에서 `pd.read_csv(파일)` 은 저장한 CSV 를 다시 표로 읽고, `len(표)` 는 그 표의 행 수입니다. 저장이 잘 됐는지 행 수로 확인하는 줄이라 읽기만 합니다.
+그대로 붙여 넣습니다. 직접 쓰는 줄은 없습니다. 처음 보는 줄은 이렇게 읽습니다.
+
+| 코드 | 뜻 |
+|---|---|
+| `len(표)` | 표의 행 수 |
+| `suspicious.to_dict("records")` | 표의 행 하나를 딕셔너리 하나(열 이름이 키)로 바꾼 리스트 |
+| `LABELS.get(이유, 이유)` | `LABELS` 에 있는 이유이면 담당자가 읽는 말로 바꾸고, 없으면 이유를 그대로 씁니다 |
+
+- `to_dict("records")` 로 바꾸면 `event["user"]` 처럼 키로 값을 꺼낼 수 있습니다.
+- 「허용」만 쓰면 거절 기록인데 허용으로 오해할 수 있어서 `LABELS` 로 바꿉니다.
+- 단계 3의 `for` 두 개는 순서 1을 모두 출력한 뒤 2, 그다음 3을 출력하려고 겹쳐 썼습니다. 바깥 `for` 가 순서를 하나 정하면, 안쪽 `for` 가 판정 결과를 처음부터 끝까지 보며 그 순서인 것만 출력합니다.
 
 ```python
-import pandas as pd  # 저장한 파일을 다시 읽을 수 있게 판다스를 불러온다
-from events_time import (
-    load_events, add_hour, pick_failed, count_by_user, count_by_hour,
-    save_failed, EVENTS_PATH, FAILED_PATH,
-)  # 방금 만든 함수를 불러온다
+from access_detection import load_events, pick_server_failures, pick_suspicious, judge_failure, EVENTS_PATH  # 방금 만든 함수를 불러온다
 
-events = load_events(EVENTS_PATH)  # 이벤트 파일을 표로 읽는다
-events = add_hour(events)  # 시각을 바꾸고 hour 열을 더한다
-failed = pick_failed(events)  # 실패한 이벤트만 골라낸다
+LABELS = {"퇴사한 계정": "퇴사한 계정", "권한 없음": "권한 없음", "허용": "규칙은 허용인데 서버가 거절"}  # 판정 이유를 담당자가 읽는 말로 바꾼다
 
-by_user = count_by_user(failed)  # 실패 횟수를 사용자별로 센다
-print("--- 단계 1: 사용자별 실패 횟수")  # 단계 1 시작을 알리는 줄
-print(by_user)  # 많은 순서로 출력한다
+events = load_events(EVENTS_PATH)                            # 이벤트 파일을 표로 읽는다
+server_failures = pick_server_failures(events)               # 판정 서버의 실패 이벤트만 골라낸다
+failure_count = len(server_failures)                         # 서버 실패가 모두 몇 개인지 센다
+print("--- 단계 1: 판정 서버의 실패 이벤트", failure_count, "개")  # 단계 1 시작을 알리는 줄과 개수
 
-by_hour = count_by_hour(failed)  # 실패 횟수를 시간대별로 센다
-print("--- 단계 2: 시간대별 실패 횟수")  # 단계 2 시작을 알리는 줄
-print(by_hour)  # 시간대 순서로 출력한다
+suspicious = pick_suspicious(server_failures)                # 먼저 확인할 실패 이벤트만 골라낸다
+suspicious_count = len(suspicious)                           # 먼저 확인할 이벤트가 몇 개인지 센다
+print("--- 단계 2: 먼저 확인할 실패 이벤트", suspicious_count, "개")  # 단계 2 시작을 알리는 줄과 개수
 
-save_failed(failed, FAILED_PATH)  # 실패한 이벤트를 CSV 로 저장한다
-saved = pd.read_csv(FAILED_PATH)  # 저장한 파일을 다시 읽어 확인한다
-saved_count = len(saved)  # 저장된 행이 몇 개인지 센다
-print("--- 단계 3: 저장한 파일", FAILED_PATH)  # 단계 3 시작을 알리는 줄
-print("저장된 행", saved_count, "개")  # 저장된 행 수를 출력한다
+suspicious_list = suspicious.to_dict("records")              # 표를 이벤트 딕셔너리 리스트로 바꾼다
+judged_list = []                                             # 판정 결과를 담을 빈 리스트
+for event in suspicious_list:                                # 이벤트를 하나씩 꺼낸다
+    reason, priority = judge_failure(event["user"], event["action"])  # Lab 1 규칙으로 다시 판정한다
+    judged = {"priority": priority, "reason": reason, "event": event}  # 순서 · 이유 · 이벤트를 딕셔너리로 만든다
+    judged_list.append(judged)                               # 판정 결과를 리스트에 추가한다
+
+print("--- 단계 3: 우선순위")                            # 단계 3 시작을 알리는 줄
+for priority in [1, 2, 3]:                                   # 우선순위대로 꺼낸다
+    for judged in judged_list:                               # 판정 결과를 하나씩 꺼낸다
+        if judged["priority"] == priority:                   # 지금 순서의 결과이면
+            event = judged["event"]                          # 그 이벤트를 꺼낸다
+            label = LABELS.get(judged["reason"], judged["reason"])  # 담당자가 읽는 말로 바꾼다
+            print(priority, label, event["user"], event["action"], event["time"])  # 순서 · 이유 · 사용자 · 행동 · 시각을 출력한다
 ```
 
 <h2>순서</h2>
 
-1. **[VS Code]** 파일 **`events_time.py` · `exercise3-2_run.py`** 를 만들어 위 코드를 붙여 넣습니다.
-2. **[VS Code]** `events_time.py` 에서 **직접 쓰는 곳 다섯 군데**를 씁니다. 2.1 의 판다스 문법 상자를 보고 씁니다.
-3. **[터미널]** <mark>`pwd` 의 결과가 `anomaly_detection` 으로 끝나는지</mark> 확인하고 실행합니다(맥북은 `python3`).
+1. **[VS Code]** 왼쪽 목록에서 `anomaly_detection` 폴더를 오른쪽 클릭 › **New File** 로 `access_detection.py` 와 `exercise3-2_run.py` 를 만들고, 위의 같은 이름 코드 상자를 각각 붙여 넣어 저장합니다. `access_detection.py` 의 `from rbac import check_permission` 은 시작하기에서 새로 만든 `anomaly_detection/rbac.py` 를 불러옵니다(`access_control/rbac.py` 가 아닙니다). 그래서 `anomaly_detection` 폴더에 `rbac.py` 와 `config/users.json` · `config/roles.json` 이 있어야 합니다.
+2. **[VS Code]** `access_detection.py` 의 `# ←` <mark>세 곳(① ~ ③)을 채웁니다</mark>. 위 판다스 문법 상자와 ③ 문법 상자를 참고해 씁니다. 막히면 아래 「실습 3-2 정리」를 봅니다.
+
+<!-- checklist -->
+- [ ] `anomaly_detection` 폴더에 `access_detection.py` 를 만들어 붙여 넣고 빈칸 ① ~ ③ 을 채워 저장했다
+- [ ] `anomaly_detection` 폴더에 `exercise3-2_run.py` 를 만들어 붙여 넣고 저장했다
+<!-- /checklist -->
+
+3. **[터미널]** <mark>`pwd` 의 결과가 `anomaly_detection` 으로 끝나는지</mark> 확인하고 실행합니다.
    ```bash
    pwd
    python exercise3-2_run.py
    ```
    - 명령 풀이: `pwd` 지금 있는 폴더의 위치 확인 · `python exercise3-2_run.py` 파이썬으로 실행 파일 실행
-4. 출력은 **세 단계**입니다. `--- 단계` 제목 줄은 세지 않고, 단계 1은 6줄, 단계 2는 7줄, 단계 3은 1줄입니다.
-5. **[VS Code]** 새로 생긴 `failed_events.csv` 를 열어 첫 줄이 열 이름(`time,source,user,ip,action,result,hour`)인지 보고, <mark>`hour` 가 9 인 행의 `source` 를 봅니다</mark>.
-6. **[실습 기록]** `report_u3.md` 의 `## 실습 3-2` 아래를 채웁니다.
-   - (가) 실행한 출력 전체를 붙여 넣고, 실패가 가장 많은 사용자와 횟수, 실패가 가장 많이 난 시간대와 횟수, 저장된 행 수를 적어 주세요.
-   - (나) [핵심 질문] 시간대별 결과에서 실패가 가장 많이 난 시간대의 개수를 보세요. 이 개수는 실습 3-1 단계 3의 어느 소스 개수와 같은가요? 그 실패가 어느 소스에서 났는지 적고(근거는 숫자가 같다는 것까지 쓰면 됩니다), 이어서 확인할 것도 적어 주세요.
-   - (다) [핵심 질문] 사용자별 실패 횟수를 모두 더하면 실패한 이벤트 전체보다 적습니다. 몇 개가 모자라고 왜 모자란지 적어 주세요. 그리고 이 차이를 모르고 사용자별 숫자만 보면 어떤 잘못된 판단을 할 수 있을지도 적어 주세요.
+4. 출력은 **세 단계**입니다. 제목 줄(`--- 단계 …`)은 줄 수에 넣지 않습니다. 단계 1과 단계 2는 숫자가 제목 줄에 함께 나오므로 그 아래 줄이 없고, 단계 3은 7줄입니다.
 
-<!-- answer: 04|실습 3-2 정답 -->
+<!-- checklist -->
+- [ ] `python exercise3-2_run.py` 를 실행해 단계 1 `9 개`, 단계 2 `7 개`, 단계 3 첫 줄 `1 퇴사한 계정 dami …` 가 나왔다
+<!-- /checklist -->
+
+5. 다음 질문으로 실습 결과를 점검합니다.
+   - [핵심 질문] 실행한 출력을 보고, 서버 실패 수와 먼저 확인할 이벤트 수, 1순위 사용자를 적어 주세요.
+   - [핵심 판단 근거] ① dami 의 실패 4개는 Lab 1 규칙으로 어떤 이유로 판정됐고, 왜 1순위일까요? ② gaeun 의 실패 3개는 규칙으로는 「허용」인데 서버가 거절했습니다. 공격이라고 확정할 수 있는지 적고, 먼저 무엇을 확인해야 하는지 적어 주세요.
+
+**확인** — 단계 1 이 `9 개`, 단계 2 가 `7 개` 이고, 단계 3 의 일곱 줄 중 앞의 네 줄이 `1 퇴사한 계정 dami …`, 뒤의 세 줄이 `3 규칙은 허용인데 서버가 거절 gaeun …` 이면 성공입니다. 안 나오면 하단 바의 ‘정답 보기’로 연 해설의 출력과 맞춰 봅니다.
+
+<!-- answer: 07|실습 3-2 정답 -->
 
 ## 실습 3-2 정리
 
+<section class="practice-debrief">
+
+서버가 여러 번 거절했다는 사실만으로는 어느 요청부터 조사할지 정하기 어렵습니다.
+
+사용자별로 반복 거절을 찾고 Lab 1의 권한 규칙으로 이유를 다시 확인했습니다. 남은 일곱 줄에서 dami의 네 건은 퇴사한 계정이고, gaeun의 세 건은 규칙상 허용인데 서버가 거절한 사례입니다.
+
+**더 생각해 보기**
+
+gaeun의 경우 실제 서버가 쓰던 정책과 비교할 수 있도록 로그에 어떤 정보를 더 남기면 좋을까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
+
 | 하려는 일 | 코드 · 말 |
 |---|---|
-| 같은 값끼리 묶어 개수 세기 | `grouped = failed.groupby("user")` → `user_fail_counts = grouped.size()` |
-| 큰 값부터 정렬 | `sorted_user_fail_counts = user_fail_counts.sort_values(ascending=False)` |
-| 문자열 시각을 시각 값으로 | `times = pd.to_datetime(events["time"])` |
-| 「시」만 꺼내 새 열로 | `hours = times.dt.hour` → `events["hour"] = hours` |
-| CSV 로 저장 | `failed.to_csv(path, index=False)` |
-| 비어 있는 값 | `groupby` 는 비어 있는 값(`null`)의 행을 빼고 센다 |
+| 센 결과의 왼쪽 이름(인덱스) | `repeated_names = repeated_users.index` |
+| 리스트 안에 있는지 | `is_repeated_user = users.isin(repeated_names)` |
+| Lab 1 규칙으로 판정 | `is_allowed, reason = check_permission(user, resource, permission_action)` |
+| 순서 (미리 채움) | `priority = PRIORITY.get(reason, 4)` |
+
+</details>
 
 ---
 
-## 마무리 · 이번 Unit에서 만든 것을 깃허브에 올리기
+## 실습 결과 확인 및 저장소 반영
 
-문제가 아니라 이번 Unit에서 한 일을 저장소에 올리는 마무리입니다. 실습 3-2 마지막 약 10분에 합니다. 어느 터미널을 써도 되고, <mark>`pwd` 로 위치를 먼저 확인한 뒤 결과가 `anomaly_detection` 으로 끝나면 아래 1번의 `cd ..` 를 칩니다</mark>.
+핵심 실습을 마친 뒤 실행 결과를 확인해 저장소에 반영합니다. 이 단계는 블로그 문제 해결 기록과 응용 실습보다 먼저 합니다.
 
-<h2>이런 상황이 있습니다</h2>
+<h2>1. 오늘 한 일 확인</h2>
 
-- **지금은**: 팀장이 「이번 Unit에서 만든 집계 코드와 실패 이벤트 파일을 저장소에 남겨 달라」고 합니다.
-- **그래서 하는 것**: `git status` 로 올라갈 파일을 확인한 뒤(**`.env` 같은 비밀 키 파일이 섞이면 안 됩니다**) `git add` → `git commit` → `git push` 순서로 올립니다.
-- **끝나면**: 깃허브 저장소의 `anomaly_detection` 폴더에 이번 Unit에서 만든 파일이 보입니다.
+1. 웹 서버 요청을 분마다 세고, 평소 평균의 3배(6.0번) 이상인 분을 찾았다 (실습 3-1)
+2. 판정 서버 거절 9건 중 반복된 7건을 Lab 1의 `check_permission` 으로 다시 판정하고, 이유로 순서를 정했다 (실습 3-2)
 
-<h2>순서</h2>
+<h2>2. 파일 확인</h2>
 
-0. **[터미널]** 이번 Unit에서 만든 파일이 있는지 `anomaly_detection` 폴더에서 확인합니다. `report_u3.md` 의 실습 3-2 칸에서 `답:` 뒤가 비어 있는 질문이 없는지도 봅니다.
-   ```bash
-   ls
-   ```
-   - 명령 풀이: `ls` 폴더 안의 파일 이름 보기
-   - `normalized_events.json` · `events_basic.py` · `events_time.py` · `exercise3-1_run.py` · `exercise3-2_run.py` · `failed_events.csv` 와 `report_u3.md` 가 보여야 합니다.
-1. **[터미널]** `security-agent-toolkit` 폴더로 옮기고 위치를 확인합니다. <mark>결과가 `…/security-agent-toolkit` 으로 끝나야</mark> 합니다.
+**[터미널]** 작업 폴더 `network-study-notes/anomaly_detection` 에서 확인합니다.
+
+```bash
+pwd
+ls
+ls config
+```
+
+- 명령 풀이: `pwd` 지금 있는 폴더의 위치 확인 · `ls` 폴더 안의 파일 이름 보기 · `ls config` config 폴더 안 보기
+- 오늘 만든 `baseline_traffic.csv` · `traffic_detection.py` · `exercise3-1_run.py` · `rbac.py` · `access_detection.py` · `exercise3-2_run.py` 가 보여야 합니다. `normalized_events.json` 과 Unit 2 파일도 함께 보입니다.
+- `config` 안에는 `users.json` · `roles.json` 이 보여야 합니다.
+- `__pycache__` 폴더는 파이썬이 실행하면서 만든 임시 폴더라 있어도 됩니다.
+
+<h2>3. 깃허브에 올리기</h2>
+
+1. **[터미널]** `network-study-notes` 폴더로 옮기고 위치를 확인합니다. <mark>결과가 `…/network-study-notes` 으로 끝나야 합니다.</mark>
    ```bash
    cd ..
    pwd
    ```
    - 명령 풀이: `cd ..` 한 단계 위 폴더로 이동 · `pwd` 지금 위치 확인
-   - 결과가 다르면 VS Code 왼쪽 목록에서 `security-agent-toolkit` 폴더를 오른쪽 클릭 › **Open in Integrated Terminal** 로 터미널을 새로 엽니다.
-2. **[터미널]** 무엇이 바뀌었는지 먼저 봅니다. 빨간 글씨 줄에 <mark>`.env` 나 `.venv` 가 보이면 올리지 말고</mark>, 아래 안내대로 `.gitignore` 를 고친 뒤 `git status` 를 다시 봅니다.
+   - 결과가 다르면 VS Code 왼쪽 목록에서 `network-study-notes` 폴더를 오른쪽 클릭 › **Open in Integrated Terminal** 로 터미널을 새로 엽니다.
+2. **[터미널]** 무엇이 바뀌었는지 먼저 봅니다. <mark>빨간 목록에 `.env` 나 `.venv` 가 보이면 올리지 않고 멈춥니다.</mark>
    ```bash
    git status
    ```
    - 명령 풀이: `git status` 올릴 파일의 상태를 봄
-   - `.env` 가 보이면: VS Code 왼쪽 목록에서 `security-agent-toolkit` 바로 아래의 `.gitignore` 를 열어 맨 아래에 `.env` 한 줄을 적고 저장한 뒤 `git status` 를 다시 칩니다.
-     - `.venv` 도 같은 방법으로 합니다.
-   - `anomaly_detection/__pycache__/` (파이썬이 실행하면서 자동으로 만드는 임시 폴더)가 보이면 `.gitignore` 맨 아래에 `__pycache__/` 한 줄을 적고 저장한 뒤 `git status` 를 다시 칩니다.
-3. **[실습 기록]** `report_u3.md` 의 `## 저장소 반영 확인` 아래를 채웁니다. <mark>올리기 전에 채워야 깃허브에 빈칸 없이 올라갑니다</mark>.
-   - (가) `git status` 를 쳤을 때 `.env` 나 `.venv` 가 보였는지, 보였다면 어떻게 했는지 적어 주세요.
-   - 앞 실습에서 못 적은 기록 칸이 있으면 `모름 — 막힌 곳: …` 으로 적고 올립니다. 올린 뒤에 이어서 적어 다시 올려도 됩니다.
+   - 아래 표의 이름이 보이면 VS Code 왼쪽 목록에서 `network-study-notes` 바로 아래의 `.gitignore` 를 열어 맨 아래에 그 줄을 적고 저장합니다. `.env` · `.venv` 는 적은 뒤 `git status` 를 다시 칩니다.
+
+   | 보이는 이름 | `.gitignore` 맨 아래에 적을 줄 |
+   |---|---|
+   | `.env` | `.env` |
+   | `.venv` | `.venv/` |
+   | `anomaly_detection/__pycache__/` | `__pycache__/` |
+
+<!-- checklist -->
+- [ ] 2번의 파일이 `anomaly_detection` 과 `anomaly_detection/config` 에 모두 있는 것을 보고, `network-study-notes` 폴더에서 `git status` 로 `.env` · `.venv` 가 올라가지 않게 했다
+<!-- /checklist -->
+
+3. GitHub에 올릴 변경에 실습 파일만 들어 있는지 다시 확인합니다.
 4. **[터미널]** 바뀐 파일을 모두 담고(`add`), 기록하고(`commit`), 올립니다(`push`).
    ```bash
    git add .
-   git commit -m "Add anomaly detection unit 3 pandas basics"
+   git commit -m "Add anomaly detection unit 3 traffic spike and repeated denial detection"
    git push
    ```
-   - 명령 풀이: `git add .` 바뀐 파일을 올릴 대상에 담음 · `git commit -m "…"` 따옴표 안의 설명을 붙여 기록으로 저장 · `git push` 깃허브로 올림
-   - `git push` 가 거절(`rejected`)되면 깃허브에 내 PC 에 없는 기록이 있다는 뜻입니다. <mark>`git pull` 을 입력해 받아 온 뒤 `git push` 를 다시 합니다</mark>
-   - `git pull` 뒤에 편집기 화면이 뜨면 `Esc` 를 누르고 `:wq` 를 입력한 뒤 `Enter` 를 누릅니다
-5. **[브라우저]** 깃허브의 내 저장소를 새로 고쳐 `anomaly_detection` 폴더를 열고, VS Code 왼쪽 목록의 `anomaly_detection` 폴더에 있는 파일들이 깃허브에도 보이는지 확인합니다. `__pycache__` 폴더는 없어도 됩니다.
-   - 빠진 이름이 있으면 VS Code 왼쪽 목록의 `anomaly_detection` 폴더에 내 PC 에도 있는지 봅니다.
-     - 없으면 다른 폴더에 만든 것이니 `anomaly_detection` 안으로 옮기고, `pwd` 로 위치를 확인한 뒤 2번의 `git status` 부터 다시 합니다.
+   - 명령 풀이: `git add .` 바뀐 파일을 올릴 목록에 담음 · `git commit -m "…"` 따옴표 안의 설명을 붙여 기록으로 저장 · `git push` 깃허브로 올림
+   - `git push` 가 거절(`rejected`)되면 `git pull --no-rebase` 로 받아 와 합친 뒤 `git push` 를 다시 합니다(편집기 화면이 뜨면 `Esc` → `:wq` → `Enter`).
+5. **[브라우저]** 깃허브의 내 `network-study-notes` 저장소를 새로 고쳐 `anomaly_detection` 폴더를 열고, 2번에서 본 파일이 모두 있는지 확인합니다.
 
-<!-- answer: 04|정답 마무리 -->
+<!-- checklist -->
+- [ ] `git add .` · `git commit` · `git push` 로 올리고, 깃허브의 `anomaly_detection` 폴더에서 파일을 확인했다
+<!-- /checklist -->
 
-## 문제 해결 과정을 블로그에 기록하기
+**확인** — 깃허브의 `anomaly_detection` 폴더에 2번에서 본 핵심 실습 파일이 보이고 `.env` 가 없으면 성공입니다. 안 보이면 `git status` 를 다시 쳐서 빨간 목록이 남아 있는지 보고, 남아 있으면 3번의 4를 다시 합니다.
 
-두 실습을 마친 뒤, 실패 이벤트를 어떤 기준으로 집계했고 결과를 어떻게 확인했는지 GitHub 블로그에 기록합니다. `report_u3.md`는 실행 출력과 질문 답을 남기는 기술 실습 기록입니다. 블로그 글에는 문제를 해석하고 근거를 확인한 과정, 선택한 집계 기준과 그 한계를 다른 개발자가 따라갈 수 있도록 정리합니다.
+<h2>4. 이어지는 곳</h2>
 
-M3 Unit 1에서 만든 `network-study-notes` 저장소의 `_posts` 폴더에 글을 작성합니다. GitHub Pages와 Jekyll을 아직 설정하지 않았다면 [M3 Unit 1의 Jekyll·GitHub Pages 설정 안내](__SITE__/exercises/module/3/unit/1/lesson/1/page/4)를 먼저 따라 합니다.
-
-이번 Unit의 샘플 데이터에서 직접 확인한 사실만 씁니다. 실패 개수만으로 어느 로그가 더 위험하다고 판단할 수 없는 이유, `user`가 비어 있는 웹 이벤트가 사용자별 집계에서 빠지는 점, 시간대 집계에서 확인한 단서를 고를 수 있습니다. 관찰한 사실과 추측을 나누고, 추가로 확인해야 할 자료도 적습니다. AI를 사용했다면 질문과 답 중 직접 실행하거나 자료와 대조한 내용을 요약합니다.
-
-아래 틀을 복사해 `_posts/YYYY-MM-DD-m4-u3-failure-analysis.md`로 저장하고 날짜와 제목을 실제 경험에 맞게 바꿉니다.
-
-<pre class="copyable"><code>---
-layout: post
-title: "실패 이벤트를 집계할 때 확인한 기준과 한계"
-date: YYYY-MM-DD
-module: 4
-unit: 3
----
-
-&#35;# 문제 상황
-어떤 이벤트를 세고 무엇을 확인하려 했나요?
-
-&#35;# 확인한 근거
-어떤 표나 실행 결과를 직접 봤나요?
-
-&#35;# 가능한 원인
-실패가 몰린 이유로 무엇을 생각했나요? 사실과 추측을 구분합니다.
-
-&#35;# 집계 기준과 이유
-어떤 열로 묶어 세었고, 그 기준을 선택한 이유는 무엇인가요?
-
-&#35;# 다시 확인한 결과
-CSV와 집계 결과에서 직접 확인한 내용은 무엇인가요?
-
-&#35;# 남은 질문
-추가로 확인하려면 어떤 자료가 더 필요할까요?
-
-&#35;# AI 도움 (사용했다면)
-어떤 질문을 했고 답변 중 무엇을 직접 확인했나요?
-</code></pre>
-
-`network-study-notes` 저장소에서 글을 커밋해 올리고, GitHub Pages에서 새 글을 확인합니다.
-
-```bash
-cd ~/network-study-notes
-git status --short
-git add _posts
-git commit -m "Record M4 Unit 3 problem solving"
-git push
-```
-
-다음 Unit에서는 이번 Unit의 집계 결과를 **평소 기준(baseline)** 과 비교해, 평소보다 많은 로그인 실패와 요청 급증을 찾는 탐지 규칙을 만듭니다.
+1. 다음 Unit 4(위험 점수 매기고 오탐 줄이기)에서는 이번 Unit 의 탐지 결과를 **같은 사용자의 기록끼리 이어서 함께 보고**, 위험 점수를 매겨 등급으로 나눕니다.
+2. 오늘 만든 `access_detection.py` 는 다음 Unit 에서 여러 번 불러 씁니다. 파일 이름과 함수 이름을 바꾸지 않습니다.
 
 ---
 

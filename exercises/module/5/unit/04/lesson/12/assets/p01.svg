@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 256" role="img" font-family="Pretendard, 'Noto Sans KR', -apple-system, 'Segoe UI', sans-serif" fill="#292929">
+  <title>대상 계정 수에 따라 승인 결정이 달라지는 이유</title>
+  <desc>REQ-1과 REQ-6의 대상 수. 위험 점수에 더한 항목. 합계와 승인 기준 비교를 차례로 확인합니다.</desc>
+  <text x="20" y="35" font-size="20" font-weight="700">대상 계정 수에 따라 승인 결정이 달라지는 이유</text>
+  <rect x="20" y="60" width="680" height="52" rx="8" fill="#f1f1ef" stroke="#dededb"/>
+  <text x="36" y="92" font-size="16" font-weight="700">관찰한 문제</text>
+  <text x="204" y="92" font-size="16">REQ-1과 REQ-6의 대상 수</text>
+  <rect x="20" y="122" width="680" height="52" rx="8" fill="#e6eefb" stroke="#2f6fd0"/>
+  <text x="36" y="154" font-size="16" font-weight="700">확인한 기준</text>
+  <text x="204" y="154" font-size="16">위험 점수에 더한 항목</text>
+  <rect x="20" y="184" width="680" height="52" rx="8" fill="#e4f3ea" stroke="#1f7a4a"/>
+  <text x="36" y="216" font-size="16" font-weight="700">다시 확인한 결과</text>
+  <text x="204" y="216" font-size="16">합계와 승인 기준 비교</text>
+</svg>

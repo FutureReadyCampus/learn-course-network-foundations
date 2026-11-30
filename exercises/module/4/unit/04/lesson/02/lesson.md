@@ -1,308 +1,134 @@
 ---
 id: m4-u04-l02
-title: 실습 4-1 · 평소 기준과 알림 기준 정하기
+title: 위험 점수 실습 입력 준비
 render: markdown
-source:
-  repository: FutureReadyCampus/learn-missions
-  path: network/102_day03_am_baseline_login.md
-  mission_id: GichanSource.m4-1104-am-baseline-login
-  commit: 61cf07917bdf13aa2571a551160363c425443504
 ---
 
-# 실습 4-1 · 평소 기준과 알림 기준 정하기
+# 위험 점수 실습 입력 준비
 
-## 이번 의뢰: 평소 기준과 알림 기준
+## 핵심 실습에 필요한 입력
 
-> **오늘 들어온 일**
->
-> A사 보안 팀장이 보낸 메시지입니다:
-> 「로그인 실패 알림을 만들려는데, 한 주소가 하루 동안 로그인에 몇 번 실패하면 알려야 할지 모르겠습니다. 너무 낮아도, 너무 높아도 곤란합니다.
->
-> 지난 7일 동안 하루에 로그인에 가장 많이 실패한 주소가 몇 번 실패했는지 표를 드립니다. 하루 평균과 가장 많았던 날의 횟수를 구해서, 알림 기준 숫자를 하나 정해 주세요(정하는 방법은 아래 1.1 에서 설명합니다).」
-> - **왜 중요한가**: <mark>「하루 로그인 실패가 몇 번 이상이면 평소보다 많다고 볼 것인가」는 평소를 모르면 정할 수 없습니다.</mark> 평소 기준(baseline, 베이스라인)을 먼저 구해 두면 기준 숫자에 근거가 생기고, 담당자가 바뀌어도 같은 이유로 설명할 수 있습니다.
+실습 4-1은 서버 로그에서 Lab 2 Unit 3 실습 3-2의 탐지 결과를 가져오고, 아래 여섯 신호를 고정 시나리오 입력으로 함께 점수화합니다. 이 여섯 신호는 선택 응용에서 생성하는 결과가 아닙니다. 지정된 시나리오 행을 입력으로 미리 정리한 것으로, 각 행에 근거 위치를 설명해 두었습니다.
 
-## 왜 평소 기준이 먼저 필요한가
+`anomaly_detection` 폴더에 **`risk_inputs.json`** 파일을 만들고 아래 내용을 붙여 넣습니다. `entity` 와 `rule` 은 점수 계산에 쓰고, `origin` 과 `evidence` 는 시나리오 입력의 출처를 이해하기 위한 설명입니다.
 
-1. Unit 3까지는 이벤트를 **세기**만 했습니다. <mark>이번 Unit부터는 세어 낸 숫자가 「많은가?」를 판단합니다.</mark>
-2. 판단하려면 비교할 **평소**가 있어야 합니다. <mark>평소를 모르고 정한 기준에는 두 가지 문제가 생깁니다.</mark>
-   - 너무 낮으면 평범한 날에도 알림이 발생해서, **담당자가 알림을 무시하게 됩니다.**
-   - 너무 높으면 누군가 비밀번호를 계속 바꿔 가며 로그인을 시도해도 **알림이 나지 않습니다.**
-3. 그래서 **지난 며칠의 숫자(평소 기준)** 를 먼저 구하고, <mark>거기서 알림 기준 숫자를 정합니다.</mark>
+```json
+[
+  {
+    "entity": "jiwoo",
+    "rule": "업무 시간 밖 로그인",
+    "origin": "SaaS 로그인 시나리오 행",
+    "evidence": "02:14 로그인 시도"
+  },
+  {
+    "entity": "jiwoo",
+    "rule": "평소와 다른 IP",
+    "origin": "SaaS 로그인 시나리오 행",
+    "evidence": "평소 IP와 다른 주소에서 로그인 시도"
+  },
+  {
+    "entity": "seoyeon",
+    "rule": "평소와 다른 IP",
+    "origin": "SaaS 로그인 시나리오 행",
+    "evidence": "평소 IP와 다른 주소에서 로그인"
+  },
+  {
+    "entity": "seoyeon",
+    "rule": "대량 다운로드",
+    "origin": "SaaS 파일 활동 시나리오 행",
+    "evidence": "짧은 시간에 파일 5개 이상 다운로드"
+  },
+  {
+    "entity": "198.51.100.90",
+    "rule": "경로 스캔",
+    "origin": "웹 요청 시나리오 행",
+    "evidence": "민감 경로를 연속 요청"
+  },
+  {
+    "entity": "gaeun",
+    "rule": "여러 로그 연결",
+    "origin": "서버·SaaS·웹 시나리오 행의 고정 요약",
+    "evidence": "서로 다른 로그 3종류가 41분 안에 나타남"
+  }
+]
+```
 
-## 1.1 평소 기준과 알림 기준
+**확인** — 파일을 저장한 뒤 JSON 문법 오류 표시가 없고, 여섯 개 객체가 보이면 준비됐습니다. 실습 4-1에서 이 입력을 서버 로그의 핵심 탐지 결과와 합칩니다. SaaS·웹 탐지기나 로그 연결 코드를 직접 작성하는 선택 응용은 필요하지 않습니다.
 
-| 말 | 뜻 | 이번 Unit의 예 |
-|---|---|---|
-| 평소 기준(baseline, 베이스라인) | 지난 7일에 실제로 나온 숫자들 | 지난 7일 표의 숫자 7개(하루마다 주소 하나가 가장 많이 실패한 횟수) |
-| 임계값(threshold, 쓰레숄드) | 한 주소의 하루 로그인 실패 횟수가 이 숫자 이상이면 알리기로 정한 숫자 | 5번(평소 기준의 최댓값 4 에 1 을 더함) |
-| 알림(alert, 얼럿) | 한 주소의 하루 로그인 실패 횟수가 임계값 이상일 때 담당자에게 먼저 확인해 달라고 보내는 통지 | 한 주소가 하루에 로그인에 5번 이상 실패함 |
+<!-- checklist -->
+- [ ] `anomaly_detection/risk_inputs.json` 에 위 여섯 시나리오 입력을 저장했다
+<!-- /checklist -->
 
-지난 7일의 숫자는 이렇게 생겼습니다(연습용 숫자입니다).
+## Unit 3 파일이 없을 때 `access_detection.py`
 
-| 날짜 | 하루 최다 로그인 실패 횟수 |
-|---|---|
-| 10/26 | 2 |
-| 10/27 | 3 |
-| 10/28 | 1 |
-| 10/29 | 4 |
-| 10/30 | 2 |
-| 10/31 | 3 |
-| 11/1 | 2 |
+시작하기 레슨의 확인에서 `Unit 3 파일 정상 57` 이 나왔다면 **이 페이지는 건너뜁니다.** Unit 3 실습 3-2에서 직접 만든 파일을 그대로 씁니다.
 
-- **평균**은 7개 숫자를 모두 더해 7로 나눈 값으로, 하루에 보통 몇 번인지 알려 줍니다. **최댓값**은 7개 중 가장 큰 숫자로, 가장 많았던 날이 몇 번인지 알려 줍니다.
-- 이 수업에서는 **최댓값보다 1 큰 숫자**를 알림 기준으로 삼습니다. <mark>지난 7일의 최댓값은 4번이므로 알림 기준은 5번입니다.</mark> 5번은 지난 7일에 한 번도 없었던 횟수라서, 평소에는 알림이 발생하지 않습니다.
-- 「5번 이상」은 <mark>5번 · 6번 · 7번 …을 모두 포함합니다.</mark>
-- 이번에 정한 기준은 이 규칙에서 나온 값 하나로 **고정**하고, 값을 바꿔 가며 비교하지 않습니다.
-
-<h2>판다스 문법 상자 — CSV 파일을 표로 읽기</h2>
-
-**<mark>`pd.read_csv(파일 이름)`</mark> 은 쉼표로 나뉜 CSV 파일을 열어 표로 만듭니다. 첫 줄은 헤더(열 이름)가 되고, 둘째 줄부터 한 줄이 한 행이 됩니다**
-
-CSV 파일 안은 이렇게 생겼고(왼쪽), 읽으면 표가 됩니다(오른쪽). Unit 3에서 `pd.read_json` 으로 JSON 파일을 표로 읽은 것과 같은 일을 CSV 로 합니다.
-
-| CSV 파일의 줄 | 표에서의 모양 |
-|---|---|
-| `date,failed_logins` | 헤더(열 이름 두 개): `date` · `failed_logins` |
-| `2026-10-26,2` | 0번 행: `date` 가 2026-10-26, `failed_logins` 가 2 |
-| `2026-10-27,3` | 1번 행: `date` 가 2026-10-27, `failed_logins` 가 3 |
+`No module named 'access_detection'` 이나 `ImportError` 가 나왔다면 `anomaly_detection` 폴더에 **`access_detection.py`** 를 만들고 아래 내용을 붙여 넣습니다. Unit 3 실습 3-2의 완성본입니다. 판정 서버가 거절한 요청 가운데 3번 이상 반복된 사용자를 고르고, Lab 1에서 만든 권한 판정 `check_permission` 으로 다시 판정해 이유를 붙입니다.
 
 ```python
-import pandas as pd  # 판다스를 pd 라는 짧은 이름으로 불러온다
-daily = pd.read_csv("baseline_logins.csv")  # CSV 파일을 읽어 표로 만든다 — 한 행이 하루
+import pandas as pd                                   # 판다스를 pd 라는 짧은 이름으로 불러온다
+from rbac import check_permission                     # Lab 1(접근통제)에서 만든 권한 판정 함수를 불러온다
 
-shape = daily.shape  # 표의 크기를 (행 수, 열 수) 로 구한다
-print(shape)  # (7, 2) — 하루 7개(행), 열 2개
-```
-
-실행 결과:
-
-```
-(7, 2)
-```
-
-위 코드에 이어서 실행하는 다음 코드입니다.
-
-```python
-print(daily)  # 표 전체를 출력한다 — 왼쪽 숫자는 판다스가 붙인 행 번호
-```
-
-실행 결과:
-
-```
-         date  failed_logins
-0  2026-10-26              2
-1  2026-10-27              3
-2  2026-10-28              1
-3  2026-10-29              4
-4  2026-10-30              2
-5  2026-10-31              3
-6  2026-11-01              2
-```
-
-- 읽는 법: `(7, 2)` 는 **7행 2열**입니다. <mark>하루가 7개(행), 열이 `date` · `failed_logins` 2개라는 뜻입니다.</mark> 왼쪽 숫자 0 ~ 6 은 판다스가 붙인 행 번호입니다.
-- Unit 3에서 배운 `pd.read_json` 과 이름만 다르고 쓰는 모양은 같습니다. <mark>파일이 JSON 이면 `read_json`, CSV 면 `read_csv` 를 씁니다.</mark>
-
-<h2>판다스 문법 상자 — 열의 평균 구하기</h2>
-
-**<mark>`열.mean()`</mark> 은 열에 있는 숫자들의 평균을 구합니다**
-
-`daily["failed_logins"]` 는 숫자 7개로 이루어진 열(시리즈)입니다. 여기에 `.mean()` 을 쓰면 평균 숫자 하나를 리턴합니다.
-
-- `mean`(민)은 줄임말이 아니라 영어 단어이고, 통계에서 「평균」을 뜻합니다. 모든 값을 더해 개수로 나눈 값입니다.
-
-| 행 번호 | `daily["failed_logins"]` |
-|---|---|
-| 0 | 2 |
-| 1 | 3 |
-| 2 | 1 |
-| 3 | 4 |
-| 4 | 2 |
-| 5 | 3 |
-| 6 | 2 |
-
-합은 2 + 3 + 1 + 4 + 2 + 3 + 2 = 17 이고, 17 ÷ 7 = 2.428… 입니다. 이 값을 아래에서 `round` 로 소수 첫째 자리인 2.4 까지만 남깁니다.
-
-```python
-import pandas as pd  # 판다스를 pd 라는 짧은 이름으로 불러온다
-daily = pd.read_csv("baseline_logins.csv")  # CSV 파일을 읽어 표로 만든다 — 한 행이 하루
-
-daily_failed_logins = daily["failed_logins"]  # failed_logins 열만 꺼낸다 — 하루 실패 횟수 7개가 나열된 열
-average = daily_failed_logins.mean()  # 7개의 평균을 구한다
-rounded_average = round(average, 1)  # 소수 첫째 자리까지 반올림한다 (2.428571… → 2.4)
-print(rounded_average)  # 2.4 — 하루 평균 약 2.4번
-```
-
-실행 결과:
-
-```
-2.4
-```
-
-- 읽는 법: `2.4` 는 하루마다 가장 많이 실패한 주소의 실패 횟수 7개를 평균한 값입니다. <mark>하루에 가장 많이 실패한 주소가 보통 약 2.4번 실패했다는 뜻입니다.</mark>
-- `round`(라운드)는 판다스가 아니라 파이썬 기본 함수입니다. 영어로 「둥글게 만들다」라는 뜻이고, 숫자를 **반올림**합니다.
-- `round(숫자, 1)` 의 `1` 은 소수 몇째 자리까지 남길지입니다. 평균 2.428571… 에서 소수 첫째 자리(4)까지 남기고, 그 아래 자리(2)가 5 보다 작아서 버리면 2.4 가 됩니다.
-- 열을 꺼내는 `daily["failed_logins"]` 는 Unit 3에서 배운 `표["열 이름"]` 과 같습니다.
-
-<h2>판다스 문법 상자 — 열의 최댓값 구하기</h2>
-
-**<mark>`열.max()`</mark> 는 열에 있는 숫자 중 가장 큰 숫자를 구합니다**
-
-- `max`(맥스)는 maximum(맥시멈, 최댓값)의 줄임말입니다.
-
-```python
-import pandas as pd  # 판다스를 pd 라는 짧은 이름으로 불러온다
-daily = pd.read_csv("baseline_logins.csv")  # CSV 파일을 읽어 표로 만든다 — 한 행이 하루
-
-daily_failed_logins = daily["failed_logins"]  # failed_logins 열만 꺼낸다 — 하루 실패 횟수 7개가 나열된 열
-maximum = daily_failed_logins.max()  # 7개 중 가장 큰 값을 구한다
-print(maximum)  # 4 — 가장 많았던 날이 4번
-```
-
-실행 결과:
-
-```
-4
-```
-
-- 읽는 법: <mark>`4` 는 지난 7일 중 가장 많았던 날이 4번이라는 뜻입니다.</mark> 위 표의 3번 행입니다.
-
-<h2>한 장 정리</h2>
-
-| 함수 | 받는 것 | 리턴하는 것 |
-|---|---|---|
-| `load_daily_failures` | 파일 경로 | 하루가 한 행인 표 |
-| `average_failures` | 그 표 | 하루 평균 실패 횟수 |
-| `maximum_failures` | 그 표 | 하루 최대 실패 횟수 |
-| `make_limit` | 평소 최댓값 | 알림 기준(최댓값 + 1) |
-
-- **직접 쓰는 곳은 여섯 군데**(번호 1 ~ 6)이고, 함수 네 개 안에 나뉘어 있습니다. 함수마다 1 ~ 2줄만 쓰고, `import` 와 실행 파일은 미리 채웠습니다.
-  - `load_daily_failures`(1번): 파일을 표로 읽습니다.
-  - `average_failures`(2 · 3번): 열을 꺼내 평균을 구합니다.
-  - `maximum_failures`(4 · 5번): 열을 꺼내 최댓값을 구합니다.
-  - `make_limit`(6번): 최댓값에 1을 더해 알림 기준을 정합니다.
-
-## 실습 4-1 · 평소 기준과 알림 기준 정하기
-
-<h2>이런 상황이 있습니다</h2>
-
-- **지금은**: 로그인 실패가 몇 번이면 알려야 하는지 정해진 숫자가 없습니다.
-- **그래서 만드는 것**: `baseline.py` 입니다.
-  - 지난 7일 파일을 표로 읽습니다.
-  - 하루 평균과 하루 최대를 구합니다.
-  - 최대보다 1 큰 숫자를 알림 기준으로 정합니다.
-- **실행하면**: 단계 1: 지난 7일 표, 단계 2: 평균, 단계 3: 최대, 단계 4: 알림 기준이 나옵니다.
-- **현업에서는**: 알림 규칙을 만들 때는 며칠 치 평소 숫자부터 모아 기준을 정합니다. 근거가 남아 있으면 「왜 5번인가」에 답할 수 있습니다.
-
-<h2>할 일</h2>
-
-1. `baseline.py` · `exercise4-1_run.py` **두 파일**을 만들고, `baseline.py` 의 네 함수에서 직접 쓰는 곳을 씁니다.
-2. 실행해서 <mark>지난 7일 표</mark>(단계 1), <mark>하루 평균</mark>(단계 2), <mark>하루 최대</mark>(단계 3), <mark>알림 기준</mark>(단계 4)를 읽습니다.
-
-<h3><code>baseline.py</code></h3>
-
-```python exercise
-import pandas as pd  # 판다스를 pd 라는 짧은 이름으로 불러온다
-
-LOGIN_PATH = "baseline_logins.csv"  # 지난 7일의 하루 로그인 실패 횟수 파일 이름
+EVENTS_PATH = "normalized_events.json"                # 읽을 정규화 이벤트 파일 이름
+REPEAT_LIMIT = 3                                      # 한 사용자의 실패가 이 횟수 이상이면 먼저 확인한다
+PRIORITY = {"퇴사한 계정": 1, "권한 없음": 2, "허용": 3}  # 판정 이유별로 우선순위(작을수록 먼저)
 
 
-def load_daily_failures(path):  # 파일 경로를 받는 함수
-    """지난 7일의 하루 로그인 실패 횟수 파일을 표로 읽는다.
-    평소 기준을 만들기 전에 맨 먼저 쓴다.
+def load_events(path):                                # 파일 경로를 받는 함수
+    """이벤트 파일을 표로 읽는다.
+    분석을 시작할 때 맨 먼저 쓴다.
     """
-    # ← 아래를 직접 씁니다 (주석은 두고 각 주석 바로 아래 줄에 씁니다)
-    # 1. pd.read_csv 로 path 의 파일을 읽어 daily 에 담는다 (path 는 따옴표 없이 그대로 쓴다)
-#|     daily = pd.read_csv(path)
-    return daily  # 하루가 한 행인 표를 리턴한다
+    events = pd.read_json(path)                       # 파일 속 이벤트를 표 한 개로 읽는다
+    return events                                     # 이벤트 표를 리턴한다
 
 
-def average_failures(daily):  # 표를 받는 함수
-    """지난 7일 표 숫자 7개의 평균을 구한다.
-    「평소 하루에 몇 번쯤 실패하는가」를 알고 싶을 때 쓴다.
+def pick_server_failures(events):                     # 이벤트 표를 받는 함수
+    """판정 서버 로그에서 실패한 이벤트만 골라 새 표로 만든다.
+    서버가 거절한 요청을 조사하기 전에 쓴다.
     """
-    # ← 아래를 직접 씁니다 (주석은 두고 각 주석 바로 아래 줄에 씁니다)
-    # 2. daily 의 "failed_logins" 열을 꺼내 daily_failed_logins 에 담는다
-#|     daily_failed_logins = daily["failed_logins"]
-    # 3. daily_failed_logins 의 평균을 .mean() 으로 구해 average 에 담는다
-#|     average = daily_failed_logins.mean()
-    return average  # 평균을 리턴한다
+    sources = events["source"]                        # source 열만 꺼낸다
+    is_server = sources == "server"                   # 각 행이 판정 서버 이벤트인지 비교해 True 또는 False 를 만든다
+    results = events["result"]                        # result 열만 꺼낸다
+    is_fail = results == "실패"                       # 각 행이 실패인지 비교해 True 또는 False 를 만든다
+    both_true = is_server & is_fail                   # 두 조건이 모두 True 인 행만 True 로 만든다
+    server_failures = events[both_true]               # True 인 행만 골라 새 표로 만든다
+    return server_failures                            # 서버 실패 이벤트 표를 리턴한다
 
 
-def maximum_failures(daily):  # 표를 받는 함수
-    """하루 최대 로그인 실패 횟수를 구한다.
-    「평소 가장 많았던 날」이 얼마나 많았는지 알고 싶을 때 쓴다.
+def pick_suspicious(server_failures):                 # 서버 실패 표를 받는 함수
+    """실패가 반복된 사용자의 이벤트만 골라 새 표로 만든다.
+    같은 사용자가 여러 번 거절당했는지 볼 때 쓴다.
     """
-    # ← 아래를 직접 씁니다 (주석은 두고 각 주석 바로 아래 줄에 씁니다)
-    # 4. daily 의 "failed_logins" 열을 꺼내 daily_failed_logins 에 담는다
-#|     daily_failed_logins = daily["failed_logins"]
-    # 5. daily_failed_logins 의 최댓값을 .max() 로 구해 maximum 에 담는다
-#|     maximum = daily_failed_logins.max()
-    return maximum  # 최댓값을 리턴한다
+    users = server_failures["user"]                   # user 열만 꺼낸다
+    user_counts = users.value_counts()                # 사용자마다 실패가 몇 번인지 센다
+    is_many = user_counts >= REPEAT_LIMIT             # 사용자마다 실패 횟수가 REPEAT_LIMIT 이상인지 비교해 True 또는 False 를 만든다
+    repeated_users = user_counts[is_many]             # 반복된 사용자와 횟수만 남긴다
+
+    repeated_names = repeated_users.index             # 반복된 사용자의 이름들(인덱스)을 꺼낸다
+    is_repeated_user = users.isin(repeated_names)     # 각 행의 사용자가 반복된 사용자 이름 안에 있는지 구해 True 또는 False 를 만든다
+    suspicious = server_failures[is_repeated_user]    # True 인 행만 골라 새 표로 만든다
+    return suspicious                                 # 먼저 확인할 실패 이벤트 표를 리턴한다
 
 
-def make_limit(maximum):  # 평소 최댓값을 받는 함수
-    """평소 최댓값보다 1 큰 숫자를 알림 기준(임계값)으로 정한다.
-    이 숫자 이상이면 평소보다 많다고 보고 알릴 때 쓴다.
+def judge_failure(user, action):                      # 사용자와 행동을 받는 함수
+    """서버가 거절한 요청을 Lab 1(접근통제) 권한 규칙으로 다시 판정해 이유와 우선순위를 리턴한다.
+    거절이 규칙대로인지 확인할 때 쓴다.
     """
-    # ← 아래를 직접 씁니다 (주석은 두고 각 주석 바로 아래 줄에 씁니다)
-    # 6. maximum 에 1 을 더해 limit 에 담는다
-#|     limit = maximum + 1
-    return limit  # 알림 기준을 리턴한다
+    parts = action.split(":")                         # ":" 로 나눠 두 조각의 리스트로 만든다
+    resource = parts[0]                               # 첫 번째 조각이 자원이다
+    permission_action = parts[1]                      # 두 번째 조각이 행위이다
+
+    is_allowed, reason = check_permission(user, resource, permission_action)  # Lab 1(접근통제) 판정 결과를 허용 여부와 이유로 나눠 받는다
+    priority = PRIORITY.get(reason, 4)                # 이유의 우선순위를 꺼낸다(없으면 4)
+    return reason, priority                           # 판정 이유와 우선순위를 리턴한다
 ```
 
-- 들여쓰기는 **미리 채운 줄에 맞춥니다.** 1 ~ 6번은 모두 함수 안이라 앞에 공백 4개입니다.
-- 각 번호 주석 바로 아래에 새 줄을 만들어 그 번호의 코드를 한 줄 씁니다. **주석은 지우지 않습니다.**
-- 채우기 전에 실행하면 `NameError: name 'daily' is not defined` 오류가 납니다. 1번을 아직 안 썼기 때문입니다.
+- 이 파일은 `rbac.py` 와 `normalized_events.json` · `config/users.json` · `config/roles.json` 이 있어야 동작합니다. 없으면 Unit 3 시작하기 레슨의 코드 상자로 먼저 만듭니다.
 
-<h3><code>exercise4-1_run.py</code></h3>
+**확인** — 시작하기 레슨의 확인 명령을 다시 쳐서 `Unit 3 파일 정상 57` 이 나오면 성공입니다. `No module named 'rbac'` 이 나오면 Unit 3 시작하기 레슨의 코드 상자로 `rbac.py` 를 먼저 만듭니다.
 
-<mark>그대로 붙여 넣습니다.</mark> 직접 쓰는 줄은 없습니다. 네 단계로 출력합니다.
-
-```python
-from baseline import (
-    load_daily_failures, average_failures, maximum_failures, make_limit, LOGIN_PATH
-)  # 방금 만든 함수를 불러온다
-
-daily = load_daily_failures(LOGIN_PATH)  # 지난 7일 파일을 표로 읽는다
-print("--- 단계 1: 지난 7일 하루 로그인 실패 횟수")  # 단계 1 시작을 알리는 줄
-print(daily)  # 표를 출력한다
-
-average = average_failures(daily)  # 하루 평균을 구한다
-rounded_average = round(average, 1)  # 소수 첫째 자리까지 반올림한다
-print("--- 단계 2: 하루 평균", rounded_average, "번")  # 단계 2 시작을 알리는 줄과 평균
-
-maximum = maximum_failures(daily)  # 하루 최대를 구한다
-print("--- 단계 3: 하루 최대", maximum, "번")  # 단계 3 시작을 알리는 줄과 최댓값
-
-limit = make_limit(maximum)  # 알림 기준을 정한다
-print("--- 단계 4: 알림 기준(임계값)", limit, "번 이상")  # 단계 4 시작을 알리는 줄과 알림 기준
-```
-
-<h2>순서</h2>
-
-1. **[VS Code]** 파일 `baseline.py` · `exercise4-1_run.py` 를 만들어 위 코드를 붙여 넣습니다.
-2. **[VS Code]** `baseline.py` 에서 직접 쓰는 곳 **여섯 군데**를 씁니다. 위 판다스 문법 상자를 보고 씁니다.
-3. **[터미널]** <mark>`pwd` 의 결과가 `anomaly_detection` 으로 끝나는지</mark> 확인하고 실행합니다(맥북은 `python3`).
-   ```bash
-   pwd
-   python exercise4-1_run.py
-   ```
-   - 명령 풀이: `pwd` 지금 있는 폴더의 위치 확인 · `python exercise4-1_run.py` 파이썬으로 실행 파일 실행
-4. 출력은 **네 단계**입니다. 제목 줄(`--- 단계 …`)은 줄 수에 넣지 않습니다. 단계 1은 표 8줄이고, 단계 2 · 3 · 4는 숫자가 제목 줄에 함께 나오므로 그 아래 줄이 없습니다.
-5. **[실습 결과 기록]** `report_u4.md` 의 `## 실습 4-1` 아래를 채웁니다.
-   - (가) 실행한 출력 전체를 붙여 넣고, 하루 평균과 최댓값, 알림 기준을 적어 주세요.
-   - (나) [핵심 질문] ① 지난 7일 중 평균(2.4번) 이상인 날은 며칠인가요? ② 평균(2.4번)을 알림 기준으로 했다면 지난 7일 중 알림이 발생했을 날은 며칠이고, 그 날들은 평소와 다른 날이었나요? ③ 그래서 알림 기준을 평균이 아니라 최댓값보다 1 큰 숫자(5번)로 정한 이유를 적어 주세요.
-   - (다) [핵심 질문] 지난 7일 중 하루가 평소와 달랐다고 가정합니다(예: 어느 하루에 실패가 12번). 그러면 최댓값과 알림 기준(최댓값 + 1)이 어떻게 바뀌는지 적고, 바뀐 알림 기준을 쓰면 어떤 문제가 생기는지 적어 주세요.
-
-<!-- answer: 05|실습 4-1 정답 -->
-
-## 실습 4-1 정리
-
-| 하려는 일 | 코드 · 말 |
-|---|---|
-| CSV 파일을 표로 읽기 | `daily = pd.read_csv(path)` (`load_daily_failures`) |
-| 열 꺼내기 | `daily_failed_logins = daily["failed_logins"]` |
-| 평균 · 최댓값 | `average = daily_failed_logins.mean()` · `maximum = daily_failed_logins.max()` |
-| 알림 기준 | `limit = maximum + 1` (`make_limit`) |
+<!-- checklist -->
+- [ ] `Unit 3 파일 정상 57` 이 이미 나왔거나, `anomaly_detection` 폴더에 `access_detection.py` 를 만들어 붙여 넣고 저장했다
+<!-- /checklist -->
 
 ---
