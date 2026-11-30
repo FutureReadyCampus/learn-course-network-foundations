@@ -2,7 +2,7 @@
 
 접근 권한, 로그 분석, 자동 대응을 공부하며 내린 판단과 확인한 결과를 기록하는 포트폴리오입니다. 실습 폴더와 포트폴리오(Jekyll) 파일이 이 저장소 하나에 함께 있고, GitHub Pages(Jekyll, 기본 빌드)로 공개합니다. 별도 Action이나 설치 없이 동작합니다.
 
-안내: 코스의 Lab 1 Unit 1 「시작하기」 → 「저장소를 만들고 내려받아 작업 폴더 열기」 페이지 (<https://futurereadycampus.github.io/learn-network-security/exercises/module/3/unit/1/lesson/1/page/3>)
+안내: 코스의 Lab 1 Unit 1 「시작하기」 → 「저장소를 만들고 내려받아 작업 폴더 열기」 페이지 (<https://futurereadycampus.github.io/learn-network-security/exercises/lab/1/unit/1/lesson/1/page/3>)
 
 ## 파일 구성
 

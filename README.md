@@ -14,7 +14,7 @@ Security Automation Labs는 위 세 질문을 따라 보안 업무를 직접 구
 
 **예상 읽기 시간 약 10분**
 
-[네트워크 기초 시작하기](https://futurereadycampus.github.io/learn-network-security/) · [Lab 1 시작하기](https://futurereadycampus.github.io/learn-network-security/exercises/module/3/unit/1/lesson/1/page/1) · [Lab 2 시작하기](https://futurereadycampus.github.io/learn-network-security/exercises/module/4/unit/1/lesson/1/page/1) · [Lab 3 시작하기](https://futurereadycampus.github.io/learn-network-security/exercises/module/5/unit/1/lesson/1/page/1)
+[네트워크 기초 시작하기](https://futurereadycampus.github.io/learn-network-security/) · [Lab 1 시작하기](https://futurereadycampus.github.io/learn-network-security/exercises/lab/1/unit/1/lesson/1/page/1) · [Lab 2 시작하기](https://futurereadycampus.github.io/learn-network-security/exercises/lab/2/unit/1/lesson/1/page/1) · [Lab 3 시작하기](https://futurereadycampus.github.io/learn-network-security/exercises/lab/3/unit/1/lesson/1/page/1)
 
 위 링크는 검토용 stage 교재입니다. 운영 중인 수업에서는 안내받은 Learn의 교재를 이용하세요.
 
@@ -123,7 +123,7 @@ AI 도구가 더 많은 코드를 만들어 주는 시대일수록, 사람에게
 
 ## 저장소와 미리보기
 
-이 저장소는 Network Foundations와 Security Automation Labs의 교재 원본을 함께 관리합니다. 네트워크 교재는 [`course.yaml`](course.yaml)과 [`units/`](units/)에 있습니다. Lab의 Markdown은 [`exercises/module/`](exercises/module/) 아래에 있고, 각 Unit의 `unit.md`가 Lesson을 연결합니다. 실습 포트폴리오의 시작 파일은 [`portfolio-starter/`](portfolio-starter/)에 있습니다.
+이 저장소는 Network Foundations와 Security Automation Labs의 교재 원본을 함께 관리합니다. 네트워크 교재는 [`course.yaml`](course.yaml)과 [`units/`](units/)에 있습니다. Lab의 Markdown은 [`exercises/lab/`](exercises/lab/) 아래에 있고, 각 Unit의 `unit.md`가 Lesson을 연결합니다. 실습 포트폴리오의 시작 파일은 [`portfolio-starter/`](portfolio-starter/)에 있습니다.
 
 `stage`는 GitHub Pages 미리보기를 게시합니다. `main`은 Learn에 동기화할 때 검토하는 원본입니다. 로컬에서 정적 교재를 빌드하려면 저장소 루트에서 다음 명령을 실행합니다.
 

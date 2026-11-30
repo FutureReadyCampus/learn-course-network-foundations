@@ -1,0 +1,22 @@
+course:
+  id: exercises-lab-2
+  title: Lab 2 · 로그 기반 이상 탐지
+  language: ko
+  description: 서로 다른 로그를 같은 모양으로 맞추고 pandas로 세어, 평소와 다른 징후를 찾아냅니다. 로그인 실패, 요청 급증, 위험 점수, 오탐 줄이기, AI 요약까지 다룹니다.
+  status: draft
+units:
+- id: lab2-u01
+  title: 로그를 같은 모양으로 맞추기
+  path: exercises/lab/2/unit/01/unit.md
+- id: lab2-u02
+  title: 판다스로 세고 기준 정하기
+  path: exercises/lab/2/unit/02/unit.md
+- id: lab2-u03
+  title: 요청 급증과 반복 거절 찾기
+  path: exercises/lab/2/unit/03/unit.md
+- id: lab2-u04
+  title: 위험 점수 매기고 오탐 줄이기
+  path: exercises/lab/2/unit/04/unit.md
+- id: lab2-u05
+  title: AI 요약과 총정리
+  path: exercises/lab/2/unit/05/unit.md
