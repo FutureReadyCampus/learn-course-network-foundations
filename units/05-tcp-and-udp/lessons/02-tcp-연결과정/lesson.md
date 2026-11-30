@@ -1237,9 +1237,9 @@ TCP 연결을 준비할 때는 바로 파일이나 웹 요청부터 보내지 �
 - **찾아보기 (Lookup):** 세 메시지에 담긴 구체적인 정보는 다음 페이지부터 따라간다.
 
 ## 연결 요청과 RTT
-이제 예를 하나 정해 전체 절차를 따라가 보자. 노트북에서 `192.168.0.20` 주소를 가진 일반 HTTP 웹 서버의 TCP 80번 포트에 연결을 요청한다고 하자. IP 주소가 목적지 컴퓨터를 가리킨다면, 포트 번호는 그 컴퓨터 안에서 통신할 프로그램의 접점을 구분한다. 포트는 케이블을 꽂는 장비의 물리 포트와 다른 개념이다. 포트가 어느 프로그램을 가리키는지에 대한 복습은 [앞 Lesson의 포트 설명](https://futurereadycampus.github.io/learn-course-network-foundations/m2-network/unit/7/lesson/1/page/2)에서 확인할 수 있다.
+이제 예를 하나 정해 전체 절차를 따라가 보자. 노트북에서 `192.168.0.20` 주소를 가진 일반 HTTP 웹 서버의 TCP 80번 포트에 연결을 요청한다고 하자. IP 주소가 목적지 컴퓨터를 가리킨다면, 포트 번호는 그 컴퓨터 안에서 통신할 프로그램의 접점을 구분한다. 포트는 케이블을 꽂는 장비의 물리 포트와 다른 개념이다. 포트가 어느 프로그램을 가리키는지에 대한 복습은 [앞 Lesson의 포트 설명](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/7/lesson/1/page/2)에서 확인할 수 있다.
 
-메시지를 보내고 응답이 돌아올 때까지 걸리는 시간을 RTT(Round Trip Time), 즉 왕복 시간이라고 한다. RTT가 50ms라면 1초의 1000분의 50, 다시 말해 0.05초다. [Unit 6 Lesson 4에서 배운 ping과 RTT](https://futurereadycampus.github.io/learn-course-network-foundations/m2-network/unit/6/lesson/4/page/2)는 네트워크 왕복 시간을 확인하는 예다.
+메시지를 보내고 응답이 돌아올 때까지 걸리는 시간을 RTT(Round Trip Time), 즉 왕복 시간이라고 한다. RTT가 50ms라면 1초의 1000분의 50, 다시 말해 0.05초다. [Unit 6 Lesson 4에서 배운 ping과 RTT](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/6/lesson/4/page/2)는 네트워크 왕복 시간을 확인하는 예다.
 
 이 Lesson의 그림에서는 계산을 쉽게 하려고 RTT 50ms를 가는 데 25ms, 돌아오는 데 25ms로 나누고 서버 처리 시간은 0으로 둔다. 실제 경로는 양방향 시간이 다를 수 있고 서버 처리 시간도 들기 때문에, 25ms씩이라는 값은 이 예를 위한 단순화다. 현실의 왕복 시간을 항상 반으로 나눌 수 있는 것은 아니다.
 

@@ -872,7 +872,7 @@ def build(source_revision: str = "local-draft", source_label: str = "local draft
         "preview_source": {
             "label": source_label,
             "sha": source_revision,
-            "url": f"https://github.com/FutureReadyCampus/learn-course-network-foundations/commit/{source_revision}",
+            "url": f"https://github.com/FutureReadyCampus/learn-network-security/commit/{source_revision}",
         },
     }
     route_aliases = course_meta.get("route_aliases")

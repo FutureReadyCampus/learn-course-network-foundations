@@ -44,7 +44,7 @@ def main() -> None:
                 "preview_source": {
                     "label": label,
                     "sha": revision,
-                    "url": f"https://github.com/FutureReadyCampus/learn-course-network-foundations/commit/{revision}",
+                    "url": f"https://github.com/FutureReadyCampus/learn-network-security/commit/{revision}",
                 },
             }
             OUTPUT.parent.mkdir(parents=True, exist_ok=True)

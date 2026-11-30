@@ -2,7 +2,7 @@
 
 Module 3~5 실습에서 쓴 파이썬 코드와 고민을 기록하는 저장소입니다. 실습 폴더와 포트폴리오(Jekyll) 파일이 이 저장소 하나에 함께 있고, GitHub Pages(Jekyll, 기본 빌드)로 공개합니다. 별도 Action이나 설치 없이 동작합니다.
 
-안내: 코스의 Module 3 Unit 1 「시작하기」 → 「저장소를 만들고 내려받아 작업 폴더 열기」 페이지 (<https://futurereadycampus.github.io/learn-course-network-foundations/exercises/module/3/unit/1/lesson/1/page/3>)
+안내: 코스의 Module 3 Unit 1 「시작하기」 → 「저장소를 만들고 내려받아 작업 폴더 열기」 페이지 (<https://futurereadycampus.github.io/learn-network-security/exercises/module/3/unit/1/lesson/1/page/3>)
 
 ## 파일 구성
 

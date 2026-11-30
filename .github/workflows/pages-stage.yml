@@ -34,7 +34,7 @@ jobs:
           python -m pip install -r requirements.txt
           python scripts/audit_svg_steps.py
           python scripts/build_pages.py \
-            --baseurl "/learn-course-network-foundations" \
+            --baseurl "/learn-network-security" \
             --source-revision "$GITHUB_SHA" \
             --source-label "stage · $GITHUB_SHA"
 
