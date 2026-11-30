@@ -1,5 +1,5 @@
 ---
-id: m5-u04-l06
+id: lab3-u04-l06
 title: 응용 4-2 · 근무 시뮬레이션과 대응 지표 산출
 render: markdown
 source:

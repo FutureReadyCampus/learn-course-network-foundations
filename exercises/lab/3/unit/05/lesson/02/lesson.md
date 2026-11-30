@@ -1,5 +1,5 @@
 ---
-id: m5-u05-l02
+id: lab3-u05-l02
 title: 실습 5-1 · 알림 처리 통합 엔진 만들기
 render: markdown
 source:

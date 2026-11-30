@@ -1,5 +1,5 @@
 ---
-id: m5-u05-l08
+id: lab3-u05-l08
 title: 고민하고 공유하기
 render: markdown
 ---

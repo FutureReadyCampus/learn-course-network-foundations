@@ -1,5 +1,5 @@
 ---
-id: m5-u05-l04
+id: lab3-u05-l04
 title: 실습 5-2 · 정책 준수 점검
 render: markdown
 source:

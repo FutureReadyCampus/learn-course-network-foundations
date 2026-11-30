@@ -1,5 +1,5 @@
 ---
-id: m5-u04-l03
+id: lab3-u04-l03
 title: 실습 4-2 · 오탐 신고 처리와 롤백 확인
 render: markdown
 source:

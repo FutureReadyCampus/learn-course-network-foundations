@@ -1,5 +1,5 @@
 ---
-id: m5-u02
+id: lab3-u02
 title: 계정 잠그고 세션 끊기
 lessons:
 - path: lesson/01/lesson.md

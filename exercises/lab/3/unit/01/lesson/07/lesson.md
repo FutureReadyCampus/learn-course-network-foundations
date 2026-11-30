@@ -1,5 +1,5 @@
 ---
-id: m5-u01-l07
+id: lab3-u01-l07
 title: 응용 1-2 · 중복 실행과 잠금 수 제한하기
 render: markdown
 source:

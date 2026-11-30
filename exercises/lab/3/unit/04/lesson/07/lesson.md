@@ -1,5 +1,5 @@
 ---
-id: m5-u04-l07
+id: lab3-u04-l07
 title: 응용 4-3 · 초동 대응 리포트 파일 생성
 render: markdown
 source:

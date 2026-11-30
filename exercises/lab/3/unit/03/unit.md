@@ -1,5 +1,5 @@
 ---
-id: m5-u03
+id: lab3-u03
 title: 되돌리고 티켓 남기기
 lessons:
 - path: lesson/01/lesson.md

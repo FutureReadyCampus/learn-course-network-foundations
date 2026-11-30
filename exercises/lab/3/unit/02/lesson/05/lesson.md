@@ -1,5 +1,5 @@
 ---
-id: m5-u02-l05
+id: lab3-u02-l05
 title: 응용 2-1 · 담당자 승인·거절 적용과 권한 확인
 render: markdown
 source:

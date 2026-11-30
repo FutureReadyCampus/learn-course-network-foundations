@@ -1,5 +1,5 @@
 ---
-id: m5-u03-l02
+id: lab3-u03-l02
 title: 실습 3-1 · 자동 조치 되돌리기와 불가 표시
 render: markdown
 source:

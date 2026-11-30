@@ -1,5 +1,5 @@
 ---
-id: m5-u02-l06
+id: lab3-u02-l06
 title: 응용 2-2 · 연결 오류 재시도와 실패 목록
 render: markdown
 source:

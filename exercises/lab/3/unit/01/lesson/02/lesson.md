@@ -1,5 +1,5 @@
 ---
-id: m5-u01-l02
+id: lab3-u01-l02
 title: 실습 1-1 · 플레이북 쓰고 알림 두 건 수동 처리
 render: markdown
 source:

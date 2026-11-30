@@ -1,5 +1,5 @@
 ---
-id: m5-u04-l04
+id: lab3-u04-l04
 title: 선택 과제용 에스컬레이션·리포트 함수 준비
 render: markdown
 ---

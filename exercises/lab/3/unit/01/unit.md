@@ -1,5 +1,5 @@
 ---
-id: m5-u01
+id: lab3-u01
 title: 플레이북으로 알림 처리하기
 lessons:
 - path: lesson/01/lesson.md
