@@ -1,5 +1,5 @@
 ---
-id: m5-u04-l10
+id: lab3-u04-l10
 title: 정답
 render: markdown
 ---

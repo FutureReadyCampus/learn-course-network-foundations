@@ -1,5 +1,5 @@
 ---
-id: m5-u04-l01
+id: lab3-u04-l01
 title: 시작하기
 render: markdown
 ---

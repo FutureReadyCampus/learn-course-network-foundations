@@ -1,5 +1,5 @@
 ---
-id: m5-u04-l09
+id: lab3-u04-l09
 title: 응용 4-5 · 평가 기준 자동 점검과 점검 목록
 render: markdown
 source:

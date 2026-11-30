@@ -1,5 +1,5 @@
 ---
-id: m5-u05-l03
+id: lab3-u05-l03
 title: 실습 5-2 핵심 입력 · Lab 2 탐지 로그
 render: markdown
 ---

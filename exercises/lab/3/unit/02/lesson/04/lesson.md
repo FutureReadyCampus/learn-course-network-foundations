@@ -1,5 +1,5 @@
 ---
-id: m5-u02-l04
+id: lab3-u02-l04
 title: 실습 2-2 · 활성 세션 종료와 잔존 세션 점검하기
 render: markdown
 source:

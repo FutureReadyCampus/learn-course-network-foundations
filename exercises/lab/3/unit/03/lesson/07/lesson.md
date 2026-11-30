@@ -1,5 +1,5 @@
 ---
-id: m5-u03-l07
+id: lab3-u03-l07
 title: 응용 3-3 · 등급별 알림 전파와 재시도 만들기
 render: markdown
 source:

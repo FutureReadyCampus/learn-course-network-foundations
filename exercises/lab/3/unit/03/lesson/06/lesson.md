@@ -1,5 +1,5 @@
 ---
-id: m5-u03-l06
+id: lab3-u03-l06
 title: 응용 3-2 · 중복 알림 병합과 티켓 상태 전이
 render: markdown
 source:

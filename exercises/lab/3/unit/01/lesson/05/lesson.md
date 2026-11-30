@@ -1,5 +1,5 @@
 ---
-id: m5-u01-l05
+id: lab3-u01-l05
 title: 실습 1-3 · 알림에 맥락 정보 보강하기
 render: markdown
 source:
