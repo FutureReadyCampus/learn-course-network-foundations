@@ -1,5 +1,5 @@
 ---
-id: m5-u03-l05
+id: lab3-u03-l05
 title: 응용 3-1 · 알림 8건 처리와 확인 목록 만들기
 render: markdown
 source:

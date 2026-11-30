@@ -1,5 +1,5 @@
 ---
-id: m5-u02-l02
+id: lab3-u02-l02
 title: 실습 2-1 · 계정 잠금 실행과 감사 기록 남기기
 render: markdown
 source:

@@ -1,5 +1,5 @@
 ---
-id: m5-u03-l04
+id: lab3-u03-l04
 title: 선택 과제용 티켓 병합·알림 함수 준비
 render: markdown
 ---

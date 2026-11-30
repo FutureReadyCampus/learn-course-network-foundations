@@ -1,5 +1,5 @@
 ---
-id: m5-u05-l05
+id: lab3-u05-l05
 title: 응용 5-1 · 탐지 결과 연결과 운영 요약
 render: markdown
 source:

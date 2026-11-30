@@ -1,5 +1,5 @@
 ---
-id: m5-u01-l06
+id: lab3-u01-l06
 title: 응용 1-1 · 맥락에 따라 처리 경로 나누기
 render: markdown
 source:

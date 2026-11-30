@@ -1,5 +1,5 @@
 ---
-id: m5-u04-l05
+id: lab3-u04-l05
 title: 응용 4-1 · 기한 초과 티켓 에스컬레이션
 render: markdown
 source:

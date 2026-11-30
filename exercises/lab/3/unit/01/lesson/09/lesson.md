@@ -1,5 +1,5 @@
 ---
-id: m5-u01-l09
+id: lab3-u01-l09
 title: 블로그 초안 준비
 render: markdown
 ---

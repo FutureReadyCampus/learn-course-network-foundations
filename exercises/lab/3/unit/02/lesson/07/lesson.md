@@ -1,5 +1,5 @@
 ---
-id: m5-u02-l07
+id: lab3-u02-l07
 title: 응용 2-3 · 허용 IP 제외와 차단 자동 해제 만들기
 render: markdown
 source:

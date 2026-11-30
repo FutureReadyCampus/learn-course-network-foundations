@@ -1,5 +1,5 @@
 ---
-id: m5-u01-l03
+id: lab3-u01-l03
 title: 실습 1-2 · 알림 5건 일괄 처리와 감사 기록
 render: markdown
 source:

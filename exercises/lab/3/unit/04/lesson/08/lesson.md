@@ -1,5 +1,5 @@
 ---
-id: m5-u04-l08
+id: lab3-u04-l08
 title: 응용 4-4 · 자동 조치 리스크 평가 문서 작성
 render: markdown
 source:

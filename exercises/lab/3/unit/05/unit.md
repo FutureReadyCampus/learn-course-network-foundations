@@ -1,5 +1,5 @@
 ---
-id: m5-u05
+id: lab3-u05
 title: 통합 엔진과 정책 준수 점검
 lessons:
 - path: lesson/01/lesson.md

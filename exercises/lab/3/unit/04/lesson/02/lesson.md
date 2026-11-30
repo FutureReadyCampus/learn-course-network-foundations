@@ -1,5 +1,5 @@
 ---
-id: m5-u04-l02
+id: lab3-u04-l02
 title: 실습 4-1 · 위험 점수로 조치 요청 분류하기
 render: markdown
 source:

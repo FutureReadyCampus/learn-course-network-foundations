@@ -1,5 +1,5 @@
 ---
-id: m5-u04
+id: lab3-u04
 title: 승인 게이트와 오탐 되돌리기
 lessons:
 - path: lesson/01/lesson.md

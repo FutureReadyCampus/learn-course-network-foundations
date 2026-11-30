@@ -1,5 +1,5 @@
 ---
-id: m5-u02-l03
+id: lab3-u02-l03
 title: 응용과 Unit 3에 필요한 처리 함수 준비
 render: markdown
 ---

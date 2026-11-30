@@ -1,5 +1,5 @@
 ---
-id: m5-u03-l03
+id: lab3-u03-l03
 title: 실습 3-2 · 티켓 생성과 응답 기한 계산하기
 render: markdown
 source:

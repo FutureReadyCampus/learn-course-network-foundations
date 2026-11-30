@@ -1,5 +1,5 @@
 ---
-id: m5-u01-l04
+id: lab3-u01-l04
 title: 응용 실습용 처리 함수 준비
 render: markdown
 ---
