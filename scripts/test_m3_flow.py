@@ -45,7 +45,7 @@ class ExerciseDebriefTest(unittest.TestCase):
             ("3", "01", "02", 8, 7), ("4", "04", "04", 5, 6), ("5", "01", "02", 9, 9)
         ]:
             with self.subTest(module=module):
-                path = (ROOT if module == "3" else module_root / module / "unit") / unit / "lesson" / lesson / "lesson.md"
+                path = (ROOT if module == "3" else ROOT.parents[1] / "2/unit" if module == "4" else module_root / module / "unit") / unit / "lesson" / lesson / "lesson.md"
                 pages = markdown_pages(path)
                 recap = pages[recap_page - 1]["html"]
                 answer = pages[answer_page - 1]["html"]
