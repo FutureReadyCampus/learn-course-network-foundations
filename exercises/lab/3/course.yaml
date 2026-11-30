@@ -7,16 +7,16 @@ course:
 units:
 - id: m5-u01
   title: 플레이북으로 알림 처리하기
-  path: exercises/module/5/unit/01/unit.md
+  path: exercises/lab/3/unit/01/unit.md
 - id: m5-u02
   title: 계정 잠그고 세션 끊기
-  path: exercises/module/5/unit/02/unit.md
+  path: exercises/lab/3/unit/02/unit.md
 - id: m5-u03
   title: 되돌리고 티켓 남기기
-  path: exercises/module/5/unit/03/unit.md
+  path: exercises/lab/3/unit/03/unit.md
 - id: m5-u04
   title: 승인 게이트와 오탐 되돌리기
-  path: exercises/module/5/unit/04/unit.md
+  path: exercises/lab/3/unit/04/unit.md
 - id: m5-u05
   title: 통합 엔진과 정책 준수 점검
-  path: exercises/module/5/unit/05/unit.md
+  path: exercises/lab/3/unit/05/unit.md
