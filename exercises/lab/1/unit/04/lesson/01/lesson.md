@@ -13,7 +13,7 @@ source:
 
 ## Unit 4에서 할 일: 계획, 승인, 실행으로 회수
 
-핵심 실습 전에 [블로그 초안 준비](__SITE__/exercises/module/3/unit/4/lesson/1/page/3)에서 이번 유닛의 글 파일을 엽니다.
+핵심 실습 전에 [블로그 초안 준비](__SITE__/exercises/lab/1/unit/4/lesson/1/page/3)에서 이번 유닛의 글 파일을 엽니다.
 
 Lab 1 Unit 3에서는 필요 없어진 권한 후보를 찾았습니다. Unit 4의 핵심 실습에서는 먼저 회수 방법과 승인을 기록하고, 승인된 회수만 실행한 뒤 결과를 확인하고 이력을 남깁니다.
 
@@ -23,7 +23,7 @@ Lab 1 Unit 3에서는 필요 없어진 권한 후보를 찾았습니다. Unit 4�
 
 핵심 실습과 고민을 마친 뒤 「고민하고 공유하기」에서 결과를 남깁니다. 블로그 설정이 아직 없다면 Lab 1 Unit 1의 Jekyll/GitHub Pages 설정을 먼저 마칩니다.
 
-> **Lab 1 Unit 1 준비**: `rbac.py`, `exception_policy.py`, `policy.py`, `config_loader.py`와 `config` 안의 사용자·역할·예외 설정이 필요합니다. 준비되어 있지 않다면 [Lab 1 Unit 1 시작하기](__SITE__/exercises/module/3/unit/1/lesson/1/page/1)로 돌아가 설정합니다.
+> **Lab 1 Unit 1 준비**: `rbac.py`, `exception_policy.py`, `policy.py`, `config_loader.py`와 `config` 안의 사용자·역할·예외 설정이 필요합니다. 준비되어 있지 않다면 [Lab 1 Unit 1 시작하기](__SITE__/exercises/lab/1/unit/1/lesson/1/page/1)로 돌아가 설정합니다.
 >
 > **회수 대상 데이터**: 핵심 실습은 Lab 1 Unit 3 시나리오의 회수 대상 8건을 고정 입력으로 사용합니다. 다음 준비 레슨에서 `revoke_input.py`를 만들어 주므로 Lab 1 Unit 3의 응용 문제를 하지 않아도 진행할 수 있습니다.
 
@@ -53,7 +53,7 @@ Lab 1 Unit 3에서는 필요 없어진 권한 후보를 찾았습니다. Unit 4�
 
 ## 블로그 초안 준비
 
-VS Code에서 저장소 `network-study-notes`를 엽니다. 블로그를 처음 설정한다면 [GitHub Pages 설정 안내](__SITE__/exercises/module/3/unit/1/lesson/1/page/4)를 먼저 따라 하세요.
+VS Code에서 저장소 `network-study-notes`를 엽니다. 블로그를 처음 설정한다면 [GitHub Pages 설정 안내](__SITE__/exercises/lab/1/unit/1/lesson/1/page/4)를 먼저 따라 하세요.
 
 1. 저장소 바로 아래에 `_posts` 폴더를 만듭니다. 이미 있으면 그 폴더를 엽니다.
 2. **New File**을 누르고 `2026-11-20-revoke.md`처럼 이름을 짓습니다. 앞의 날짜는 오늘 날짜로 바꿉니다. 이번 유닛 글이 이미 있으면 그 파일을 이어 씁니다.

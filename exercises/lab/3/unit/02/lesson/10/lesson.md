@@ -8,7 +8,7 @@ render: markdown
 
 ## 고민하고 공유하기
 
-`_posts`에서 실습 전에 만든 Lab 3 Unit 2 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/module/5/unit/2/lesson/9/page/1)에서 시작합니다.
+`_posts`에서 실습 전에 만든 Lab 3 Unit 2 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/lab/3/unit/2/lesson/9/page/1)에서 시작합니다.
 
 **계정을 잠근 뒤에도 열린 세션을 확인하는 이유**
 
@@ -38,7 +38,7 @@ render: markdown
 
 <h2>근거를 찾는 힌트</h2>
 
-[실습 2-2 · 활성 세션 종료와 잔존 세션 점검하기](__SITE__/exercises/module/5/unit/2/lesson/4/page/3)을 다시 엽니다. 단계 1의 처음 점검과 단계 3의 조치 뒤 점검에서 잔존 세션이 있는 계정 목록을 찾습니다.
+[실습 2-2 · 활성 세션 종료와 잔존 세션 점검하기](__SITE__/exercises/lab/3/unit/2/lesson/4/page/3)을 다시 엽니다. 단계 1의 처음 점검과 단계 3의 조치 뒤 점검에서 잔존 세션이 있는 계정 목록을 찾습니다.
 
 ## 코드에서 근거 찾기
 
@@ -61,7 +61,7 @@ git commit -m "Publish Lab 3 Unit 2 practice post"
 git push
 ```
 
-GitHub Pages의 **전체 글**에서 제목을 누르고 본문과 코드 링크를 열어 봅니다. 글이 보이지 않으면 [첫 화면 점검 안내](__SITE__/exercises/module/3/unit/1/lesson/1/page/9)를 확인하세요.
+GitHub Pages의 **전체 글**에서 제목을 누르고 본문과 코드 링크를 열어 봅니다. 글이 보이지 않으면 [첫 화면 점검 안내](__SITE__/exercises/lab/1/unit/1/lesson/1/page/9)를 확인하세요.
 
 <!-- checklist -->
 - [ ] 독자가 제목에서 주제를 읽고 본문에서 직접 확인한 근거를 찾을 수 있다

@@ -8,7 +8,7 @@ render: markdown
 
 ## 목표와 전체 지도
 
-핵심 실습 전에 [블로그 초안 준비](__SITE__/exercises/module/5/unit/1/lesson/9/page/1)에서 이번 유닛의 글 파일을 엽니다.
+핵심 실습 전에 [블로그 초안 준비](__SITE__/exercises/lab/3/unit/1/lesson/9/page/1)에서 이번 유닛의 글 파일을 엽니다.
 
 이번 Unit 1로 Lab 3 「보안 알림 대응」을 시작합니다. Lab 2에서는 로그를 읽어 **위험한 대상을 찾아 점수와 등급을 매겼습니다.** Lab 3은 그 **알림이 난 뒤에 하는 일**을 다룹니다. 계정을 잠그고, **티켓**(ticket, 티켓: 처리할 일 한 건을 적어 두고 누가 맡았는지와 처리됐는지를 추적하는 기록)을 만들고, 담당자에게 알리는 일을 정해 둔 절차대로 프로그램이 실행하게 만듭니다. 회사는 이번에도 **A사**입니다.
 
@@ -80,7 +80,7 @@ render: markdown
 
 ## 폴더 열고 파일 준비하기
 
-1. **[VS Code]** 프로젝트 폴더 `network-study-notes` 을 열고, 왼쪽 목록에서 그 폴더를 오른쪽 클릭 › **Open in Integrated Terminal** 로 터미널을 엽니다. 터미널 오른쪽 위 이름 칸에 **bash** 가 보이는지 확인합니다. `powershell` 이 보이면 그 옆 `+` 의 **∨** 를 눌러 **Git Bash** 를 고릅니다([Lab 1 Unit 1 시작하기 레슨의 「저장소를 만들고 내려받아 작업 폴더 열기」 페이지](__SITE__/exercises/module/3/unit/1/lesson/1/page/3)에서 한 방법).
+1. **[VS Code]** 프로젝트 폴더 `network-study-notes` 을 열고, 왼쪽 목록에서 그 폴더를 오른쪽 클릭 › **Open in Integrated Terminal** 로 터미널을 엽니다. 터미널 오른쪽 위 이름 칸에 **bash** 가 보이는지 확인합니다. `powershell` 이 보이면 그 옆 `+` 의 **∨** 를 눌러 **Git Bash** 를 고릅니다([Lab 1 Unit 1 시작하기 레슨의 「저장소를 만들고 내려받아 작업 폴더 열기」 페이지](__SITE__/exercises/lab/1/unit/1/lesson/1/page/3)에서 한 방법).
 2. **[터미널]** 지금 위치를 확인합니다. <mark>`pwd` 결과가 `…/network-study-notes` 으로 끝나면</mark> 됩니다. 결과가 다르면 `network-study-notes` 폴더에서 터미널을 새로 엽니다.
    ```bash
    pwd
@@ -101,7 +101,7 @@ render: markdown
 4. **파일은 이렇게 만듭니다.** 「`파일이름` 파일을 만들어 붙여 넣습니다」라고 하면:
    1. **[VS Code]** 왼쪽 목록에서 알려 준 폴더를 오른쪽 클릭 › **New File** 을 누르고, 알려 준 **파일 이름을 확장자까지 그대로** 적고 Enter 를 칩니다.
    2. 코드 상자의 복사 버튼으로 내용을 복사해 새 파일에 붙여 넣고, `Ctrl + S` 로 저장합니다.
-   - 핵심 실습 전에 [블로그 초안 준비](__SITE__/exercises/module/5/unit/1/lesson/9/page/1)에서 이번 유닛의 글 파일을 엽니다.
+   - 핵심 실습 전에 [블로그 초안 준비](__SITE__/exercises/lab/3/unit/1/lesson/9/page/1)에서 이번 유닛의 글 파일을 엽니다.
 5. **[VS Code]** 오늘 쓸 데이터 파일 다섯 개를 왼쪽 목록에서 `soar_response` 폴더를 오른쪽 클릭 › **New File** 로 하나씩 만들고(`incident_samples.json` · `system_state.json` · `users_info.json` · `source_ips.json` · `trusted_ips.json`), 아래에서 같은 이름의 코드 상자 내용을 그대로 붙여 넣어 저장합니다. 폴더는 이렇게 됩니다. 나머지 파일은 실습 때 만듭니다.
    ```
    soar_response/

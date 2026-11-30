@@ -8,7 +8,7 @@ render: markdown
 
 ## 목표와 오늘의 계획
 
-핵심 실습 전에 [블로그 초안 준비](__SITE__/exercises/module/4/unit/3/lesson/8/page/1)에서 이번 유닛의 글 파일을 엽니다.
+핵심 실습 전에 [블로그 초안 준비](__SITE__/exercises/lab/2/unit/3/lesson/8/page/1)에서 이번 유닛의 글 파일을 엽니다.
 
 실습 2-3 에서는 같은 주소가 로그인에 몇 번 실패했는지 세어 알림 기준을 정했습니다. 오늘은 탐지 규칙을 두 개 더 만듭니다. 하나는 **요청이 갑자기 늘어난 때(트래픽 급증, traffic spike)** 를 찾는 규칙이고, 다른 하나는 **같은 사람이 여러 번 거절당한 기록**을 찾아 거절 이유로 순서를 정하는 규칙입니다.
 
@@ -63,8 +63,8 @@ render: markdown
 | `config/users.json` · `config/roles.json` | Lab 1 Unit 1 실습 1-1 | 실습 3-2 (`rbac.py` 가 읽음) | 다음 페이지에서 새로 만듭니다 |
 | `login_detection.py` | Unit 2 실습 2-3 | 응용 3-1 만 | 아래 설명을 따릅니다 |
 
-- Lab 1의 파일은 `network-study-notes/access_control` 폴더에 있고 오늘 작업 폴더는 `network-study-notes/anomaly_detection` 입니다. 따라서 필요한 `rbac.py` 와 두 설정 JSON 은 이 레슨에서 `anomaly_detection` 안에 별도로 만듭니다. `access_control` 폴더의 파일은 그대로 둡니다. 두 JSON 값은 [Lab 1 Unit 1 실습 1-1의 하단 바의 ‘정답 보기’](__SITE__/exercises/module/3/unit/1/lesson/2/page/7), `rbac.py` 의 빈칸은 [Lab 1 Unit 1 실습 1-2의 하단 바의 ‘정답 보기’](__SITE__/exercises/module/3/unit/1/lesson/3/page/4)에서 확인합니다. Lab 1 Unit 1을 다 마치지 않았어도 필요한 내용을 이 레슨에서 다시 준비할 수 있습니다.
-- `login_detection.py` 는 선택 실습 3-1에서만 씁니다. 만들 때는 [Lab 2 Unit 2 실습 2-3의 코드와 하단 바의 ‘정답 보기’](__SITE__/exercises/module/4/unit/2/lesson/4/page/4)를 참고합니다.
+- Lab 1의 파일은 `network-study-notes/access_control` 폴더에 있고 오늘 작업 폴더는 `network-study-notes/anomaly_detection` 입니다. 따라서 필요한 `rbac.py` 와 두 설정 JSON 은 이 레슨에서 `anomaly_detection` 안에 별도로 만듭니다. `access_control` 폴더의 파일은 그대로 둡니다. 두 JSON 값은 [Lab 1 Unit 1 실습 1-1의 하단 바의 ‘정답 보기’](__SITE__/exercises/lab/1/unit/1/lesson/2/page/7), `rbac.py` 의 빈칸은 [Lab 1 Unit 1 실습 1-2의 하단 바의 ‘정답 보기’](__SITE__/exercises/lab/1/unit/1/lesson/3/page/4)에서 확인합니다. Lab 1 Unit 1을 다 마치지 않았어도 필요한 내용을 이 레슨에서 다시 준비할 수 있습니다.
+- `login_detection.py` 는 선택 실습 3-1에서만 씁니다. 만들 때는 [Lab 2 Unit 2 실습 2-3의 코드와 하단 바의 ‘정답 보기’](__SITE__/exercises/lab/2/unit/2/lesson/4/page/4)를 참고합니다.
 
 <h2>순서</h2>
 
@@ -90,7 +90,7 @@ render: markdown
 3. **파일은 이렇게 만듭니다.** 모두 코드 상자에서 복사해 직접 만듭니다. 「`파일이름` 파일을 만들어 아래 내용을 붙여 넣습니다」라고 하면:
    1. **[VS Code]** 왼쪽 목록에서 알려 준 폴더를 오른쪽 클릭 › **New File** 을 누르고, 알려 준 **파일 이름을 그대로** 적고 Enter 를 칩니다. 이미 있으면 새로 만들지 않고 그 파일을 엽니다.
    2. 코드 상자의 복사 버튼으로 내용을 복사해 붙여 넣고, `Ctrl + S` 로 저장합니다.
-   - 핵심 실습 전에 [블로그 초안 준비](__SITE__/exercises/module/4/unit/3/lesson/8/page/1)에서 이번 유닛의 글 파일을 엽니다.
+   - 핵심 실습 전에 [블로그 초안 준비](__SITE__/exercises/lab/2/unit/3/lesson/8/page/1)에서 이번 유닛의 글 파일을 엽니다.
 4. 문제는 **할 일 → 순서**대로 하고, `[창 이름]` 이 지금 쓸 창입니다. 코드를 채울 때는 주석이 말하는 일을 하면 몇 줄이든 맞고, 막히면 이 Unit 뒤쪽의 정답을 봅니다.
 
 **확인** — `pwd` 가 `…/anomaly_detection` 으로 끝나고 판다스 버전 번호가 나오면 성공입니다. 안 나오면 이 레슨의 「오류가 나면」 페이지를 봅니다.

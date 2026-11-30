@@ -8,7 +8,7 @@ render: markdown
 
 ## 고민하고 공유하기
 
-`_posts`에서 실습 전에 만든 Lab 1 Unit 4 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/module/3/unit/4/lesson/1/page/3)에서 시작합니다.
+`_posts`에서 실습 전에 만든 Lab 1 Unit 4 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/lab/1/unit/4/lesson/1/page/3)에서 시작합니다.
 
 1. 회수 실행 전후에 어떤 권한이 달라졌나요?
 2. 승인이 필요한 회수를 계획 단계에서 구분하는 이유는 무엇인가요?
@@ -62,7 +62,7 @@ git commit -m "Publish Lab 1 Unit 4 practice post"
 git push
 ```
 
-GitHub Pages의 **전체 글**에서 제목을 누르고 본문과 코드 링크를 열어 봅니다. 글이 보이지 않으면 [첫 화면 점검 안내](__SITE__/exercises/module/3/unit/1/lesson/1/page/9)를 확인하세요.
+GitHub Pages의 **전체 글**에서 제목을 누르고 본문과 코드 링크를 열어 봅니다. 글이 보이지 않으면 [첫 화면 점검 안내](__SITE__/exercises/lab/1/unit/1/lesson/1/page/9)를 확인하세요.
 
 <!-- checklist -->
 - [ ] 독자가 제목에서 질문을, 본문에서 직접 확인한 근거를 찾을 수 있다

@@ -289,4 +289,4 @@ print("예외 사용", used)                                          # 예외 �
 ---
 
 
-실습을 마치면 [고민하고 공유하기](__SITE__/exercises/module/3/unit/1/lesson/15/page/1)에서 글을 쓰고 코드와 함께 GitHub에 올립니다.
+실습을 마치면 [고민하고 공유하기](__SITE__/exercises/lab/1/unit/1/lesson/15/page/1)에서 글을 쓰고 코드와 함께 GitHub에 올립니다.

@@ -299,7 +299,7 @@ for item in to_revoke:                                           # 회수 대상
 
 </details>
 
-- 응용 파일을 GitHub에 추가하려면 [고민하고 공유하기](__SITE__/exercises/module/3/unit/3/lesson/9/page/4)의 코드 업로드 순서를 다시 진행합니다.
+- 응용 파일을 GitHub에 추가하려면 [고민하고 공유하기](__SITE__/exercises/lab/1/unit/3/lesson/9/page/4)의 코드 업로드 순서를 다시 진행합니다.
 
 ---
 

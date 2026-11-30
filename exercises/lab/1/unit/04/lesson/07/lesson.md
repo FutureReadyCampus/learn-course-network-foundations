@@ -358,7 +358,7 @@ print("판정까지 간 응답", answered, "건 / 로그에 남은 줄", len(ent
 - [ ] **터미널 1**에서 요청 줄(200 · 403 · 400)을 확인하고 `Ctrl + C` 로 서버를 껐다
 <!-- /checklist -->
 
-선택 응용의 결과와 판단 근거는 원하면 [고민하고 공유하기](__SITE__/exercises/module/3/unit/4/lesson/10/page/1)에 덧붙일 수 있습니다.
+선택 응용의 결과와 판단 근거는 원하면 [고민하고 공유하기](__SITE__/exercises/lab/1/unit/4/lesson/10/page/1)에 덧붙일 수 있습니다.
 
 <!-- answer: 08|응용 4-3 정답 -->
 
@@ -402,7 +402,7 @@ print("판정까지 간 응답", answered, "건 / 로그에 남은 줄", len(ent
 
 응용 4-2 · 4-3을 했다면 그 파일도 깃허브에 올립니다. 서버는 `Ctrl + C` 로 끈 뒤에 합니다.
 
-1. **[터미널]** [블로그 기록 레슨의 공개 전 점검 안내](__SITE__/exercises/module/3/unit/4/lesson/10/page/4)를 따라 응용 파일을 추가로 올립니다. 커밋 메시지는 아래처럼 씁니다.
+1. **[터미널]** [블로그 기록 레슨의 공개 전 점검 안내](__SITE__/exercises/lab/1/unit/4/lesson/10/page/4)를 따라 응용 파일을 추가로 올립니다. 커밋 메시지는 아래처럼 씁니다.
    ```bash
    git add .
    git commit -m "Add access control unit 4 conditional policy and check server"
