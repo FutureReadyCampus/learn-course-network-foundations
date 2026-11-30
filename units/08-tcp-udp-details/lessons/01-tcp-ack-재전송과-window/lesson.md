@@ -403,7 +403,7 @@ page_metadata:
 animations_dir: units/08-tcp-udp-details/lessons/01-tcp-ack-재전송과-window/assets/animations
 ---
 
-Unit 5에서는 [IP 헤더의 Protocol 필드](https://futurereadycampus.github.io/learn-course-network-foundations/m2-network/unit/5/lesson/1/page/3)가 안쪽 데이터를 TCP·UDP·ICMP 중 무엇으로 넘길지 알려 준다는 것을 배웠다. Unit 6에서는 [ping으로 왕복 시간(RTT)](https://futurereadycampus.github.io/learn-course-network-foundations/m2-network/unit/6/lesson/4/page/2)을 살펴봤고, Unit 7에서는 [TCP 연결을 열며 시작 순서 번호를 주고받는 과정](https://futurereadycampus.github.io/learn-course-network-foundations/m2-network/unit/7/lesson/2/page/4)을 따라갔다. 이제 그 연결에서 데이터가 빠지거나 늦게 오고 수신 버퍼가 찰 때 TCP가 어떻게 대응하는지 본다. ping의 RTT와 TCP의 재전송 시간은 관련은 있지만 같은 측정값은 아니다.
+Unit 5에서는 [IP 헤더의 Protocol 필드](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/5/lesson/1/page/3)가 안쪽 데이터를 TCP·UDP·ICMP 중 무엇으로 넘길지 알려 준다는 것을 배웠다. Unit 6에서는 [ping으로 왕복 시간(RTT)](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/6/lesson/4/page/2)을 살펴봤고, Unit 7에서는 [TCP 연결을 열며 시작 순서 번호를 주고받는 과정](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/7/lesson/2/page/4)을 따라갔다. 이제 그 연결에서 데이터가 빠지거나 늦게 오고 수신 버퍼가 찰 때 TCP가 어떻게 대응하는지 본다. ping의 RTT와 TCP의 재전송 시간은 관련은 있지만 같은 측정값은 아니다.
 
 ## 확인 응답(ACK)은 다음 바이트 위치를 알린다
 

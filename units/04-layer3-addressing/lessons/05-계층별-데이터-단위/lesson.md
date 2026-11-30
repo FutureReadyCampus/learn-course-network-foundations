@@ -607,7 +607,7 @@ TCP에는 한 세그먼트에 실을 수 있는 데이터의 최대 크기 기�
 | MTU | 링크를 지나는 IP 패킷 전체 | IP 헤더 + TCP 헤더 + TCP 데이터 |
 | MSS | TCP 세그먼트 안의 데이터 부분 | TCP 데이터만; TCP·IP 헤더는 제외 |
 
-따라서 MTU가 1,500바이트라면 그 안에는 IP 헤더와 TCP 헤더가 들어갈 자리도 남겨야 하므로, MSS는 MTU보다 작다. 이번에는 크기 관계만 이해하고, 헤더 길이를 빼서 MSS를 계산하는 예는 [Unit 7 Lesson 2의 MSS 설명](https://futurereadycampus.github.io/learn-course-network-foundations/m2-network/unit/7/lesson/2/page/6)에서 확인한다.
+따라서 MTU가 1,500바이트라면 그 안에는 IP 헤더와 TCP 헤더가 들어갈 자리도 남겨야 하므로, MSS는 MTU보다 작다. 이번에는 크기 관계만 이해하고, 헤더 길이를 빼서 MSS를 계산하는 예는 [Unit 7 Lesson 2의 MSS 설명](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/7/lesson/2/page/6)에서 확인한다.
 
 ### 이 Lesson에서 가져갈 것
 

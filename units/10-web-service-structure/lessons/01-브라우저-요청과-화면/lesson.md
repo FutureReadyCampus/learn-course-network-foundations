@@ -389,7 +389,7 @@ page_metadata:
 
 브라우저에서 `https://shop.example/login`을 열었다고 하자. 브라우저가 서버의 IP 주소를 알아내고 TCP 연결을 준비한 뒤 HTTP 요청을 보내는 흐름은 앞 단원에서 배웠다. 이 Lesson은 그 요청이 서버에 도착한 뒤 어떤 구성요소를 만나고, 응답이 어떻게 화면으로 이어지는지에 초점을 둔다.
 
-하이퍼텍스트 전송 프로토콜(HTTP)은 브라우저와 웹 서버가 요청과 응답을 주고받는 규칙이다. 이 규칙이 TCP/IP 전달을 대신하는 것은 아니다. 편지를 쓸 때 내용과 봉투를 구별하듯, HTTP 요청의 의미와 그것을 전달하는 네트워크의 역할은 서로 다른 층에 있다. ([HTTP 요청·응답](https://futurereadycampus.github.io/learn-course-network-foundations/m2-network/unit/9/lesson/4/page/1))
+하이퍼텍스트 전송 프로토콜(HTTP)은 브라우저와 웹 서버가 요청과 응답을 주고받는 규칙이다. 이 규칙이 TCP/IP 전달을 대신하는 것은 아니다. 편지를 쓸 때 내용과 봉투를 구별하듯, HTTP 요청의 의미와 그것을 전달하는 네트워크의 역할은 서로 다른 층에 있다. ([HTTP 요청·응답](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/9/lesson/4/page/1))
 
 웹 페이지는 하나의 파일만으로 끝나지 않을 수 있다. HTML 문서가 CSS, JavaScript, 이미지 같은 다른 자원을 가리키면 브라우저는 그 자원도 요청한다. 그러므로 브라우저 화면은 서버에서 온 한 장의 완성된 사진이 아니라, 받은 문서와 자원을 브라우저가 해석해 만든 결과일 수 있다.
 
@@ -401,11 +401,11 @@ page_metadata:
 
 친구에게 전화하려면 먼저 연락처에서 번호를 찾고, 전화를 연결한 다음 말을 건넨다. 웹 접속에도 비슷하게 구분되는 단계가 있다. 주소창에 도메인 이름을 입력했다고 해서 그 문서가 즉시 화면에 나타나는 것은 아니다.
 
-첫째, 브라우저는 도메인 이름 시스템(DNS)에 사이트 이름을 물어 인터넷 프로토콜(IP) 주소를 찾는다. 주소록에서 사람 이름에 연결된 전화번호를 찾는 것과 비슷하다. DNS가 돌려주는 것은 서버를 찾을 주소이며, 웹 페이지 내용 그 자체는 아니다. ([DNS 복습](https://futurereadycampus.github.io/learn-course-network-foundations/m2-network/unit/9/lesson/1/page/1))
+첫째, 브라우저는 도메인 이름 시스템(DNS)에 사이트 이름을 물어 인터넷 프로토콜(IP) 주소를 찾는다. 주소록에서 사람 이름에 연결된 전화번호를 찾는 것과 비슷하다. DNS가 돌려주는 것은 서버를 찾을 주소이며, 웹 페이지 내용 그 자체는 아니다. ([DNS 복습](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/9/lesson/1/page/1))
 
-둘째, 브라우저는 서버와 전송 제어 프로토콜(TCP) 연결을 준비한다. IP 주소는 어느 컴퓨터로 보낼지 알려 주고, 포트 번호는 그 컴퓨터 안에서 어떤 통신 서비스를 찾아갈지 구분한다. 실제 연결 과정은 앞선 TCP 단원에서 다뤘으므로 여기서는 요청을 주고받을 통로를 마련한다고 이해하면 된다. ([TCP와 포트 복습](https://futurereadycampus.github.io/learn-course-network-foundations/m2-network/unit/7/lesson/1/page/2))
+둘째, 브라우저는 서버와 전송 제어 프로토콜(TCP) 연결을 준비한다. IP 주소는 어느 컴퓨터로 보낼지 알려 주고, 포트 번호는 그 컴퓨터 안에서 어떤 통신 서비스를 찾아갈지 구분한다. 실제 연결 과정은 앞선 TCP 단원에서 다뤘으므로 여기서는 요청을 주고받을 통로를 마련한다고 이해하면 된다. ([TCP와 포트 복습](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/7/lesson/1/page/2))
 
-셋째, 브라우저는 HTTP 요청을 보낸다. 예를 들어 로그인 화면을 가져올 때는 `GET /login`처럼 요청할 자원과 동작을 표시한다. 넷째, 서버는 처리 결과를 HTTP 응답으로 돌려준다. 응답에는 상태 코드, 헤더, 본문이 포함될 수 있고, 본문에는 화면을 구성할 HTML 문서가 담길 수 있다. ([URL·URI 복습](https://futurereadycampus.github.io/learn-course-network-foundations/m2-network/unit/9/lesson/3/page/1), [HTTP 복습](https://futurereadycampus.github.io/learn-course-network-foundations/m2-network/unit/9/lesson/4/page/1))
+셋째, 브라우저는 HTTP 요청을 보낸다. 예를 들어 로그인 화면을 가져올 때는 `GET /login`처럼 요청할 자원과 동작을 표시한다. 넷째, 서버는 처리 결과를 HTTP 응답으로 돌려준다. 응답에는 상태 코드, 헤더, 본문이 포함될 수 있고, 본문에는 화면을 구성할 HTML 문서가 담길 수 있다. ([URL·URI 복습](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/9/lesson/3/page/1), [HTTP 복습](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/9/lesson/4/page/1))
 
 이 네 걸음은 설명을 위한 큰 흐름이다. 브라우저가 이미 주소를 알고 있거나 TCP 연결을 재사용하면 DNS 조회나 연결 준비를 매번 새로 하지 않을 수 있다. 핵심은 이름 찾기, 전달 통로 마련, 요청 보내기, 응답 받기를 서로 다른 일로 구별하는 것이다.
 

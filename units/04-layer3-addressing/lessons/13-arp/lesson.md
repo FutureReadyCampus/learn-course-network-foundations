@@ -791,7 +791,7 @@ animations_dir: units/04-layer3-addressing/lessons/13-arp/assets/animations
 ---
 ## IP 주소와 MAC 주소 복습
 
-상대의 IP 주소를 알고 있는데도, 프레임을 보내려면 왜 MAC 주소를 따로 찾아야 할까? [앞에서 본 IP 주소와 MAC 주소의 역할](https://futurereadycampus.github.io/learn-course-network-foundations/m2-network/unit/4/lesson/1/page/1)에서처럼 IP 주소는 목적지가 있는 네트워크를 찾고, MAC 주소는 현재 연결된 링크에서 프레임을 받을 인터페이스를 가리킨다. 이번 Lesson은 알고 있는 IP 주소에 대응하는 MAC 주소를 같은 LAN에서 찾는 과정을 다룬다.
+상대의 IP 주소를 알고 있는데도, 프레임을 보내려면 왜 MAC 주소를 따로 찾아야 할까? [앞에서 본 IP 주소와 MAC 주소의 역할](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/4/lesson/1/page/1)에서처럼 IP 주소는 목적지가 있는 네트워크를 찾고, MAC 주소는 현재 연결된 링크에서 프레임을 받을 인터페이스를 가리킨다. 이번 Lesson은 알고 있는 IP 주소에 대응하는 MAC 주소를 같은 LAN에서 찾는 과정을 다룬다.
 
 ### 이 Lesson에서 가져갈 것
 
@@ -822,7 +822,7 @@ ARP(Address Resolution Protocol)는 같은 LAN에서 목적지 IPv4 주소에 �
 
 ## Gateway의 MAC이 필요한 이유
 
-이 Ethernet 예에서 인터넷으로 나가려면 게이트웨이의 MAC 주소를 알아야 한다. 게이트웨이를 192.168.0.1, 부팅 후 DHCP로 설정을 받은 PC를 192.168.0.100이라고 하자. PC는 DHCP 설정을 통해 자신의 게이트웨이가 192.168.0.1이라는 사실은 알고 있다. 그러나 이 IP에 대응하는 MAC 주소는 별도로 알아내야 한다. [Unit 5 Lesson 2의 서브넷 경계](https://futurereadycampus.github.io/learn-course-network-foundations/m2-network/unit/5/lesson/2/page/1)로 목적지가 같은 네트워크인지 판단하고, 밖이라면 [Unit 4 Lesson 4에서 배운 기본 게이트웨이](https://futurereadycampus.github.io/learn-course-network-foundations/m2-network/unit/4/lesson/4/page/3)에 전달을 맡긴다.
+이 Ethernet 예에서 인터넷으로 나가려면 게이트웨이의 MAC 주소를 알아야 한다. 게이트웨이를 192.168.0.1, 부팅 후 DHCP로 설정을 받은 PC를 192.168.0.100이라고 하자. PC는 DHCP 설정을 통해 자신의 게이트웨이가 192.168.0.1이라는 사실은 알고 있다. 그러나 이 IP에 대응하는 MAC 주소는 별도로 알아내야 한다. [Unit 5 Lesson 2의 서브넷 경계](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/5/lesson/2/page/1)로 목적지가 같은 네트워크인지 판단하고, 밖이라면 [Unit 4 Lesson 4에서 배운 기본 게이트웨이](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/4/lesson/4/page/3)에 전달을 맡긴다.
 
 ### 이 Lesson에서 가져갈 것
 
@@ -842,7 +842,7 @@ ARP(Address Resolution Protocol)는 같은 LAN에서 목적지 IPv4 주소에 �
 
 ## 브로드캐스트로 MAC 질의
 
-PC는 ARP Request를 브로드캐스트로 보내 ‘192.168.0.1을 사용하는 호스트’를 찾는다. 다른 호스트들은 그 주소의 주인이 아니므로 응답하지 않는다. 해당 IP 주소를 사용하는 게이트웨이는 자신을 찾는 요청이라는 사실을 알 수 있다. [Unit 3 Lesson 3의 브로드캐스트 범위](https://futurereadycampus.github.io/learn-course-network-foundations/m2-network/unit/3/lesson/3/page/1)를 떠올리자. 이 요청은 같은 LAN의 Ethernet 방송이며, 외부 서버까지 IP 패킷을 방송하는 과정은 아니다.
+PC는 ARP Request를 브로드캐스트로 보내 ‘192.168.0.1을 사용하는 호스트’를 찾는다. 다른 호스트들은 그 주소의 주인이 아니므로 응답하지 않는다. 해당 IP 주소를 사용하는 게이트웨이는 자신을 찾는 요청이라는 사실을 알 수 있다. [Unit 3 Lesson 3의 브로드캐스트 범위](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/3/lesson/3/page/1)를 떠올리자. 이 요청은 같은 LAN의 Ethernet 방송이며, 외부 서버까지 IP 패킷을 방송하는 과정은 아니다.
 
 ### 이 Lesson에서 가져갈 것
 
@@ -862,7 +862,7 @@ PC는 ARP Request를 브로드캐스트로 보내 ‘192.168.0.1을 사용하는
 
 ## IP Packet을 Frame에 담기
 
-IP 패킷의 출발지는 PC인 192.168.0.100, 목적지는 외부 사이트를 가정한 3.3.3.3이다. 이를 담은 Ethernet 프레임의 출발지 MAC은 PC의 NIC 주소, 목적지 MAC은 게이트웨이의 주소다. IP 목적지는 “최종적으로 누구에게 보낼까?”, 프레임의 목적지 MAC은 “이번 LAN에서 누구에게 맡길까?”에 답한다. [Unit 4 Lesson 1의 주소 역할 설명](https://futurereadycampus.github.io/learn-course-network-foundations/m2-network/unit/4/lesson/1/page/1)과 이어서 기억하자. 프레임은 먼저 게이트웨이에 전달하고, 게이트웨이가 IP 헤더의 목적지를 보고 다음 경로로 라우팅한다.
+IP 패킷의 출발지는 PC인 192.168.0.100, 목적지는 외부 사이트를 가정한 3.3.3.3이다. 이를 담은 Ethernet 프레임의 출발지 MAC은 PC의 NIC 주소, 목적지 MAC은 게이트웨이의 주소다. IP 목적지는 “최종적으로 누구에게 보낼까?”, 프레임의 목적지 MAC은 “이번 LAN에서 누구에게 맡길까?”에 답한다. [Unit 4 Lesson 1의 주소 역할 설명](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/4/lesson/1/page/1)과 이어서 기억하자. 프레임은 먼저 게이트웨이에 전달하고, 게이트웨이가 IP 헤더의 목적지를 보고 다음 경로로 라우팅한다.
 
 ### 이 Lesson에서 가져갈 것
 
