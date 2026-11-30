@@ -1,5 +1,5 @@
 ---
-id: m3-u02-l01
+id: lab1-u02-l01
 title: 준비 · 내 작업 폴더 열기
 render: markdown
 source:

@@ -1,5 +1,5 @@
 ---
-id: m3-u05
+id: lab1-u05
 title: 결과 보고하기
 lessons:
 - path: lesson/01/lesson.md

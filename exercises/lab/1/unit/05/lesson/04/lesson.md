@@ -1,5 +1,5 @@
 ---
-id: m3-u05-l04
+id: lab1-u05-l04
 title: 실습 5-2 · 상황별 원인과 해결법 정리하기
 render: markdown
 source:

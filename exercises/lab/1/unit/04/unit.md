@@ -1,5 +1,5 @@
 ---
-id: m3-u04
+id: lab1-u04
 title: 권한 거두기
 lessons:
 - path: lesson/01/lesson.md

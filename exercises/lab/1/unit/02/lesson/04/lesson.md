@@ -1,5 +1,5 @@
 ---
-id: m3-u02-l04
+id: lab1-u02-l04
 title: 실습 2-2 · 승인·반려 함수 만들기
 render: markdown
 source:

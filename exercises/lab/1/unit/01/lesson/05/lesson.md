@@ -1,5 +1,5 @@
 ---
-id: m3-u01-l05
+id: lab1-u01-l05
 title: 실습 1-3 · 최종 판정 policy.py 만들기
 render: markdown
 source:

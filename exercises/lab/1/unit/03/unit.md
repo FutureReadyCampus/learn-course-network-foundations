@@ -1,5 +1,5 @@
 ---
-id: m3-u03
+id: lab1-u03
 title: 안 쓰는 권한 점검하기
 lessons:
 - path: lesson/01/lesson.md

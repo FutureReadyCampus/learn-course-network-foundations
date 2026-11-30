@@ -262,7 +262,8 @@
   const checklistKey = (item, pageIndex) => {
     // Keep previously saved checks when these pages are shown in their new Lessons.
     const moved = {"m3-u01-l14": ["m3-u01-l05", 7], "m3-u02-l12": ["m3-u02-l04", 6]};
-    const [id, offset] = moved[item.lesson.id] || [item.lesson.id, 0];
+    const legacyId = item.lesson.id.replace(/^lab1-u/, "m3-u");
+    const [id, offset] = moved[legacyId] || [legacyId, 0];
     return `nc-cl:${location.pathname.split("/unit/")[0]}:${id}:${pageIndex + offset}`;
   };
   const readChecks = (key, count) => {
@@ -586,7 +587,7 @@
     const sourceUrl = course.preview_source?.url;
     banner.innerHTML = `<strong>Learn 콘텐츠 후보</strong><span>${esc(course.preview_source?.label || "develop 미리보기")}</span>${sourceUrl ? `<a href="${esc(sourceUrl)}" target="_blank" rel="noreferrer" title="${esc(sha)}">${esc(sha.slice(0, 12))}</a>` : ""}`;
     const main = document.getElementById("network-lesson");
-    main.classList.toggle("exercise-headings", /^m[345]-u\d+$/.test(item.unit.id));
+    main.classList.toggle("exercise-headings", /^(?:m[345]|lab1)-u\d+$/.test(item.unit.id));
     main.replaceChildren();
     const title = document.createElement("h1");
     title.textContent = page.title;

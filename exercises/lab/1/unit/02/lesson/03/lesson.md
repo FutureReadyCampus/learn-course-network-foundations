@@ -1,5 +1,5 @@
 ---
-id: m3-u02-l03
+id: lab1-u02-l03
 title: 실습 2-1 · 권한 요청서 만들기
 render: markdown
 source:

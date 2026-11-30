@@ -1,5 +1,5 @@
 ---
-id: m3-u01
+id: lab1-u01
 title: 역할로 권한 정하기
 lessons:
 - path: lesson/01/lesson.md

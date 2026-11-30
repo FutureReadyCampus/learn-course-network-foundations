@@ -1,5 +1,5 @@
 ---
-id: m3-u04-l05
+id: lab1-u04-l05
 title: 응용 4-1 · 회수 대상의 회수 계획 세우기
 render: markdown
 source:

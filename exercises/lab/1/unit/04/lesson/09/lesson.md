@@ -1,5 +1,5 @@
 ---
-id: m3-u04-l09
+id: lab1-u04-l09
 title: 보고서 쓰기
 render: markdown
 ---

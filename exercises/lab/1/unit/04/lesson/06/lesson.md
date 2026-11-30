@@ -1,5 +1,5 @@
 ---
-id: m3-u04-l06
+id: lab1-u04-l06
 title: 응용 4-2 · 시간·위치 조건으로 판정하기
 render: markdown
 source:

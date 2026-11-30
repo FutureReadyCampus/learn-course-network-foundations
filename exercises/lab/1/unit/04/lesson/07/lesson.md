@@ -1,5 +1,5 @@
 ---
-id: m3-u04-l07
+id: lab1-u04-l07
 title: 응용 4-3 · 판정 서버와 요청 로그 만들기
 render: markdown
 source:

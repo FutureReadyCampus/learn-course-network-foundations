@@ -1,5 +1,5 @@
 ---
-id: m3-u01-l08
+id: lab1-u01-l08
 title: 응용 1-3 · 기간이 정해진 예외 권한 만들기
 render: markdown
 source:

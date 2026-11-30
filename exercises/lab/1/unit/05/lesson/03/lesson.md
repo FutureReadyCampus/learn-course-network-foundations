@@ -1,5 +1,5 @@
 ---
-id: m3-u05-l03
+id: lab1-u05-l03
 title: 주간 보고서 생성 준비
 render: markdown
 ---

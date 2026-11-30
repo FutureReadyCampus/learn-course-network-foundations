@@ -1,5 +1,5 @@
 ---
-id: m3-u03-l06
+id: lab1-u03-l06
 title: 응용 3-2 · 점검 결과 한 장 리포트로 합치기
 render: markdown
 source:

@@ -1,5 +1,5 @@
 ---
-id: m3-u04-l02
+id: lab1-u04-l02
 title: 핵심 회수 계획 준비
 render: markdown
 ---
