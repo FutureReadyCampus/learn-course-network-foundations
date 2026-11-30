@@ -13,7 +13,7 @@ source:
 
 ## 목표와 오늘의 계획
 
-핵심 실습 전에 [블로그 초안 준비](__SITE__/exercises/module/5/unit/2/lesson/9/page/1)에서 이번 유닛의 글 파일을 엽니다.
+핵심 실습 전에 [블로그 초안 준비](__SITE__/exercises/lab/3/unit/2/lesson/9/page/1)에서 이번 유닛의 글 파일을 엽니다.
 
 Unit 1 은 알림을 플레이북으로 처리하고 알림에 맥락을 붙이는 판단 단계였습니다. 오늘은 판단한 대응 조치를 연습용 시스템(실제 서버 대신 연습용으로 만든 시뮬레이션 환경)에서 **실행하고, 사후 검증하고, 감사 기록으로 남깁니다**. 사후 검증(post-action verification)은 조치 후 실제 상태를 다시 확인하는 일이고, 감사 기록(audit log)은 조치를 순서대로 남긴 기록입니다. 침해 사고 대응에서 이 단계는 봉쇄(containment, 컨테인먼트: 피해가 더 확산되기 전에 사고를 차단하는 단계)에 해당합니다. 미국 국립표준기술연구원(NIST)이 낸 침해 사고 대응 안내서 NIST SP 800-61 Rev. 2 는 봉쇄를 「봉쇄 · 제거 · 복구」(Containment, Eradication, and Recovery) 단계 안에 둡니다.
 
@@ -72,7 +72,7 @@ PY
 3. **파일은 이렇게 만듭니다.** 코드 상자에서 내용을 복사해 새 파일로 저장합니다.
    1. **[VS Code]** 왼쪽 목록에서 알려 준 폴더를 오른쪽 클릭 › **New File** 을 누르고, 알려 준 **파일 이름을 그대로** 적고 Enter 를 칩니다.
    2. 코드 상자의 복사 버튼으로 내용을 복사해 붙여 넣고, `Ctrl + S` 로 저장합니다.
-   - 핵심 실습 전에 [블로그 초안 준비](__SITE__/exercises/module/5/unit/2/lesson/9/page/1)에서 이번 유닛의 글 파일을 엽니다.
+   - 핵심 실습 전에 [블로그 초안 준비](__SITE__/exercises/lab/3/unit/2/lesson/9/page/1)에서 이번 유닛의 글 파일을 엽니다.
 4. **[VS Code]** 설정 · 데이터 파일 세 개를 만듭니다. 경로는 모두 작업 폴더 `network-study-notes/soar_response` 기준입니다.
    - `soar_response` 폴더 안의 `config` 폴더를 오른쪽 클릭 › **New File** 으로 `vip_accounts.json` 과 `allowlist_ips.json` 을 하나씩 만듭니다(`config/vip_accounts.json` · `config/allowlist_ips.json`).
    - `soar_response` 폴더를 오른쪽 클릭 › **New File** 으로 `ip_users.json` 을 만듭니다.

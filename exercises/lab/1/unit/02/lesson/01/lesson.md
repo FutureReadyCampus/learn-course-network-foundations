@@ -13,7 +13,7 @@ source:
 
 ## Unit 1 작업 이어서 하기
 
-핵심 실습 전에 [블로그 초안 준비](__SITE__/exercises/module/3/unit/2/lesson/1/page/2)에서 이번 유닛의 글 파일을 엽니다.
+핵심 실습 전에 [블로그 초안 준비](__SITE__/exercises/lab/1/unit/2/lesson/1/page/2)에서 이번 유닛의 글 파일을 엽니다.
 
 Unit 1에서 사용한 내 컴퓨터와 저장소 `network-study-notes` 를 그대로 사용합니다. VS Code에서 **File › Open Folder** 를 누르고 `network-study-notes` 폴더를 엽니다. 저장소를 찾지 못하면 Unit 1 「시작하기」에서 저장소를 내려받은 위치를 확인하세요.
 
@@ -32,7 +32,7 @@ pwd
 
 ## 블로그 초안 준비
 
-VS Code에서 저장소 `network-study-notes`를 엽니다. 블로그를 처음 설정한다면 [GitHub Pages 설정 안내](__SITE__/exercises/module/3/unit/1/lesson/1/page/4)를 먼저 따라 하세요.
+VS Code에서 저장소 `network-study-notes`를 엽니다. 블로그를 처음 설정한다면 [GitHub Pages 설정 안내](__SITE__/exercises/lab/1/unit/1/lesson/1/page/4)를 먼저 따라 하세요.
 
 1. 저장소 바로 아래에 `_posts` 폴더를 만듭니다. 이미 있으면 그 폴더를 엽니다.
 2. **New File**을 누르고 `2026-11-20-request-review.md`처럼 이름을 짓습니다. 앞의 날짜는 오늘 날짜로 바꿉니다. 이번 유닛 글이 이미 있으면 그 파일을 이어 씁니다.

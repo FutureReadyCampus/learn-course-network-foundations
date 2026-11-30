@@ -8,7 +8,7 @@ render: markdown
 
 ## 고민하고 공유하기
 
-`_posts`에서 실습 전에 만든 Lab 2 Unit 3 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/module/4/unit/3/lesson/8/page/1)에서 시작합니다.
+`_posts`에서 실습 전에 만든 Lab 2 Unit 3 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/lab/2/unit/3/lesson/8/page/1)에서 시작합니다.
 
 **분당 요청 수로 판단한 급증 규칙은 무엇을 찾고 무엇을 놓쳤나요?**
 
@@ -61,7 +61,7 @@ git commit -m "Publish Lab 2 Unit 3 practice post"
 git push
 ```
 
-GitHub Pages의 **전체 글**에서 제목을 누르고 본문과 코드 링크를 열어 봅니다. 글이 보이지 않으면 [첫 화면 점검 안내](__SITE__/exercises/module/3/unit/1/lesson/1/page/9)를 확인하세요.
+GitHub Pages의 **전체 글**에서 제목을 누르고 본문과 코드 링크를 열어 봅니다. 글이 보이지 않으면 [첫 화면 점검 안내](__SITE__/exercises/lab/1/unit/1/lesson/1/page/9)를 확인하세요.
 
 <!-- checklist -->
 - [ ] 독자가 제목에서 질문을, 본문에서 직접 확인한 근거를 찾을 수 있다

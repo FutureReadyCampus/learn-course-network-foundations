@@ -345,7 +345,7 @@ def pick_suspicious(server_failures):      # 서버 실패 표를 받는 함수
 
 ## 핵심 실습 결과 확인
 
-**지금 실습 5-2 를 막 끝냈다면, 먼저 [「고민하고 공유하기」](__SITE__/exercises/module/4/unit/5/lesson/9/page/1)를 마친 뒤 이 쪽으로 돌아옵니다.**
+**지금 실습 5-2 를 막 끝냈다면, 먼저 [「고민하고 공유하기」](__SITE__/exercises/lab/2/unit/5/lesson/9/page/1)를 마친 뒤 이 쪽으로 돌아옵니다.**
 
 핵심 실습을 마친 뒤 작업 파일을 점검합니다. 글쓰기에서 공개한 코드가 아래 목록과 맞는지 확인하세요.
 

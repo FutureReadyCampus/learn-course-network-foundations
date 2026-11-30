@@ -8,7 +8,7 @@ render: markdown
 
 ## 목표와 오늘의 계획
 
-핵심 실습 전에 [블로그 초안 준비](__SITE__/exercises/module/5/unit/5/lesson/7/page/1)에서 이번 유닛의 글 파일을 엽니다.
+핵심 실습 전에 [블로그 초안 준비](__SITE__/exercises/lab/3/unit/5/lesson/7/page/1)에서 이번 유닛의 글 파일을 엽니다.
 
 Unit 1 ~ 4에서는 플레이북 찾기(Unit 1) · 계정 잠금과 IP 차단(Unit 2) · 티켓(Unit 3) · 승인 게이트(Unit 4)를 단계마다 따로 만들었습니다. 여기서 모듈(module · 모듈)은 함수를 모아 둔 파이썬 파일 하나를 말합니다. 이번 Unit에서는 <mark>**이 모듈들을 하나의 엔진으로 연결해 알림 한 건을 처음부터 끝까지 처리하고, 엔진이 정책을 지켰는지 로그로 점검합니다.**</mark> 통합 엔진(orchestration engine, 오케스트레이션 엔진: 여러 모듈을 정해진 순서로 호출해 하나의 흐름으로 실행하는 프로그램)은 SOAR(Security Orchestration, Automation and Response, 쏘아: 보안 오케스트레이션 · 자동화 · 대응) 제품의 핵심 부분입니다. 이번 Unit에서는 통합 엔진과 정책 점검을 완성하고, 핵심 문제 해결 과정을 포트폴리오 글로 남깁니다.
 
@@ -110,7 +110,7 @@ PY
 5. **실습 파일은 코드 상자의 내용을 복사해 만듭니다.**
    1. **[VS Code]** 왼쪽 목록에서 알려 준 폴더(`soar_response` 또는 그 안의 `config`)를 오른쪽 클릭 › **New File** 을 누르고, 알려 준 **파일 이름을 그대로** 적고 Enter 를 칩니다.
    2. 코드 상자의 복사 버튼으로 내용을 복사해 붙여 넣고, `Ctrl + S` 로 저장합니다.
-   - 핵심 실습 전에 [블로그 초안 준비](__SITE__/exercises/module/5/unit/5/lesson/7/page/1)에서 이번 유닛의 글 파일을 엽니다.
+   - 핵심 실습 전에 [블로그 초안 준비](__SITE__/exercises/lab/3/unit/5/lesson/7/page/1)에서 이번 유닛의 글 파일을 엽니다.
 6. **[VS Code]** `soar_response` 폴더를 오른쪽 클릭 › **New File** 로 `engine_alerts.json` 파일을 만들어 아래 내용을 붙여 넣고 저장합니다.
 
 <h3><code>engine_alerts.json</code></h3>

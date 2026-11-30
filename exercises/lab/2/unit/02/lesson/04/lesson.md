@@ -437,7 +437,7 @@ ls
    ```
    - 명령 풀이: `git status` 올릴 파일의 상태를 봄
    - `.env` · `.venv/` · `__pycache__/`(파이썬이 실행하면서 자동으로 만든 임시 폴더)는 Lab 1 Unit 1에서 만든 `.gitignore` 에 이미 들어 있어서 보통은 보이지 않습니다. 줄을 새로 적지 않습니다.
-   - 그런데도 보이면 VS Code 왼쪽 목록에서 `.gitignore` 가 `network-study-notes` 바로 아래에 있는지, 이름이 `.gitignore` 와 똑같은지 봅니다. 파일이 없거나 다른 폴더에 있으면 [Lab 1 Unit 1의 `.gitignore`](__SITE__/exercises/module/3/unit/1/lesson/1/page/7) 내용으로 `network-study-notes` 바로 아래에 만들고 `git status` 를 다시 칩니다.
+   - 그런데도 보이면 VS Code 왼쪽 목록에서 `.gitignore` 가 `network-study-notes` 바로 아래에 있는지, 이름이 `.gitignore` 와 똑같은지 봅니다. 파일이 없거나 다른 폴더에 있으면 [Lab 1 Unit 1의 `.gitignore`](__SITE__/exercises/lab/1/unit/1/lesson/1/page/7) 내용으로 `network-study-notes` 바로 아래에 만들고 `git status` 를 다시 칩니다.
 3. GitHub에 올릴 변경에 실습 파일만 들어 있는지 다시 확인합니다.
 4. **[터미널]** 바뀐 파일을 모두 담고(`add`), 기록하고(`commit`), 올립니다(`push`).
    ```bash
