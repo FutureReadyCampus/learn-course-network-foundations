@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 from html import escape as html_escape
 import json
 import re
@@ -79,7 +80,7 @@ def emit(course: dict, output: Path, baseurl: str, revision: str, dispatch: dict
     # GitHub Pages serves this copy for deep links; the reader restores the route from pathname.
     # The root 404 also serves /exercises/<id>/ deep links, so it switches base and data to that course.
     if dispatch:
-        script = (f"<script>(function(){{var m=location.pathname.match({json.dumps('^' + baseurl + '/exercises/(module/[^/]+)/')});"
+        script = (f"<script>(function(){{var m=location.pathname.match({json.dumps('^' + baseurl + '/exercises/((?:module|lab)/[^/]+)/')});"
                   f"var d={json.dumps(dispatch, ensure_ascii=False)};if(m&&d[m[1]]){{window.NETWORK_SITE_BASE={json.dumps(baseurl)}+'/exercises/'+m[1];"
                   f"window.NETWORK_NO_COPY=true;window.NETWORK_COURSE_URL=window.NETWORK_SITE_BASE+'/data/course.json{revision_query}';"
                   "document.querySelector('.topbar-course').textContent=d[m[1]];}})();</script></body>")
@@ -122,9 +123,13 @@ def main() -> None:
         for module in (4, 5):
             slug = f"module/{module}"
             add_stage_writing_examples(exercises[slug], ROOT / "exercises" / slug / "stage-writing-examples.yaml")
-    emit(course, output, baseurl, args.source_revision, {k: v["title"] for k, v in exercises.items()}, baseurl)
+    aliases = {f"lab/{number - 2}": exercises[f"module/{number}"] for number in (3, 4, 5)}
+    dispatch = {k: v["title"] for k, v in {**exercises, **aliases}.items()}
+    emit(course, output, baseurl, args.source_revision, dispatch, baseurl)
     for slug, exercise in exercises.items():
-        emit(exercise, output / "exercises" / slug, f"{baseurl}/exercises/{slug}", args.source_revision, site=baseurl, no_copy=True)
+        emit(copy.deepcopy(exercise), output / "exercises" / slug, f"{baseurl}/exercises/{slug}", args.source_revision, site=baseurl, no_copy=True)
+    for slug, exercise in aliases.items():
+        emit(copy.deepcopy(exercise), output / "exercises" / slug, f"{baseurl}/exercises/{slug}", args.source_revision, site=baseurl, no_copy=True)
     if exercises:
         cards = []
         for slug, exercise in exercises.items():
