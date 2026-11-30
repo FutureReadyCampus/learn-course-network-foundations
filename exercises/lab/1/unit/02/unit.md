@@ -1,5 +1,5 @@
 ---
-id: m3-u02
+id: lab1-u02
 title: 요청서로 권한 주기
 lessons:
 - path: lesson/01/lesson.md

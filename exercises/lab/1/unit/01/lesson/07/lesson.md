@@ -1,5 +1,5 @@
 ---
-id: m3-u01-l07
+id: lab1-u01-l07
 title: 응용 1-2 · 역할 부여·회수 함수 만들기
 render: markdown
 source:

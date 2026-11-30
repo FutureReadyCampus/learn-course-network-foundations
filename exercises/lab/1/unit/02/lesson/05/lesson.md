@@ -1,5 +1,5 @@
 ---
-id: m3-u02-l05
+id: lab1-u02-l05
 title: 권한 부여 준비
 render: markdown
 ---

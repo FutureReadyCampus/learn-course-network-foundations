@@ -1,5 +1,5 @@
 ---
-id: m3-u03-l02
+id: lab1-u03-l02
 title: 실습 3-1 · 권한 현황 리스트 만들기
 render: markdown
 source:

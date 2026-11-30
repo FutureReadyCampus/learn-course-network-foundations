@@ -1,5 +1,5 @@
 ---
-id: m3-u03-l07
+id: lab1-u03-l07
 title: 응용 3-3 · 회수 제외 권한 가려내기
 render: markdown
 source:

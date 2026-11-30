@@ -1,5 +1,5 @@
 ---
-id: m3-u04-l04
+id: lab1-u04-l04
 title: 실습 4-2 · 회수 실행하고 이력 남기기
 render: markdown
 source:

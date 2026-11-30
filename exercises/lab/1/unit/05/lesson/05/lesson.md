@@ -1,5 +1,5 @@
 ---
-id: m3-u05-l05
+id: lab1-u05-l05
 title: 응용 5-1 · 로그 집계와 주간 보고서 만들기
 render: markdown
 source:

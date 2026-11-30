@@ -1,5 +1,5 @@
 ---
-id: m3-u01-l04
+id: lab1-u01-l04
 title: 예외 판정 준비
 render: markdown
 ---

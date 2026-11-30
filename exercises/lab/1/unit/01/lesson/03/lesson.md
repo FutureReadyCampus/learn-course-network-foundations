@@ -1,5 +1,5 @@
 ---
-id: m3-u01-l03
+id: lab1-u01-l03
 title: 실습 1-2 · 권한 판정 함수 만들기
 render: markdown
 source:

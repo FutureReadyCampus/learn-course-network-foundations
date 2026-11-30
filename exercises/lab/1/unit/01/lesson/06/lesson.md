@@ -1,5 +1,5 @@
 ---
-id: m3-u01-l06
+id: lab1-u01-l06
 title: 응용 1-1 · 기록 재판정과 미사용 권한 찾기
 render: markdown
 source:

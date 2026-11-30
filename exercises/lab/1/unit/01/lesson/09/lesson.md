@@ -1,5 +1,5 @@
 ---
-id: m3-u01-l09
+id: lab1-u01-l09
 title: 응용 1-4 · 설정 파일이 고장 나도 거부하기
 render: markdown
 source:

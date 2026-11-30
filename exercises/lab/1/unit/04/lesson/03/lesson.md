@@ -1,5 +1,5 @@
 ---
-id: m3-u04-l03
+id: lab1-u04-l03
 title: 실습 4-1 · 승인이 필요한 회수 계획 가려내기
 render: markdown
 source:

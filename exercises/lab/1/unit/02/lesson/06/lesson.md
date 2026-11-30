@@ -1,5 +1,5 @@
 ---
-id: m3-u02-l06
+id: lab1-u02-l06
 title: 응용 2-1 · 정책 확인 후 예외 권한 부여
 render: markdown
 source:
