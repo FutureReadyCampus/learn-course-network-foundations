@@ -1,39 +1,119 @@
-# Network Foundations course content
+# Security Automation Labs
 
-Markdown source for the Network Foundations course served by Learn. `main` is
-the reviewed content source for Learn; `stage` publishes a public static reader
-for reviewing the course outside Learn.
+### 질문에서 시작해, 실행하고, 설명할 수 있는 결과까지
 
-## Local preview
+**어떤 직원이 어떤 정보에 접근해도 될까요? 그 규칙이 어긋났다는 신호는 어떻게 찾을까요? 알림이 들어오면 무엇을 자동으로 처리하고, 어디에서 사람의 판단을 기다려야 할까요?**
 
-Use GitHub `main` for the current published-source view, or a GitHub PR head for a clearly labeled candidate review. Neither mode reads the current local branch:
+Security Automation Labs는 이 세 질문을 따라 보안 업무를 작은 프로그램으로 만들어 보는 실습 교재입니다. Python을 처음 접하는 학습자도 가상의 회사에서 일어나는 상황을 읽고, 데이터를 살펴보고, 코드의 빈 부분을 채우고, 실행 결과를 확인하며 한 단계씩 나아갑니다. 세 Lab은 하나의 이야기로 이어지지만 각 Lab의 자료를 통해 해당 주제를 따라갈 수 있도록 구성했습니다.
 
-```sh
-python3 scripts/build_preview.py
-python3 scripts/build_preview.py --pr 1
+이 교재가 기르고자 하는 사람은 **AI Product Engineer**입니다. 인공지능을 활용해 무언가를 빠르게 만드는 능력에 더해, 실제 문제를 정의하고, 필요한 데이터를 이해하고, 사람이 신뢰할 수 있는 결과를 설계하고 검증하는 사람입니다. 보안 자동화는 이런 역량을 연습하기에 좋은 소재입니다. 결과 하나가 사람의 접근 권한이나 업무 흐름에 영향을 주기 때문에, 프로그램이 돌아간다는 사실과 올바른 결정을 내렸다는 사실을 각각 확인해야 합니다.
+
+> AI에게 막힌 부분을 물어보세요. 설명을 바꿔 달라고 요청하고, 실행 결과를 함께 읽고, 다른 선택지를 비교해도 좋습니다. 마지막에는 직접 확인한 근거로 자신의 판단을 설명합니다.
+
+**예상 읽기 시간 약 10분**
+
+[Lab 1 시작하기](https://futurereadycampus.github.io/learn-course-network-foundations/exercises/module/3/unit/1/lesson/1/page/1) · [Lab 2 시작하기](https://futurereadycampus.github.io/learn-course-network-foundations/exercises/module/4/unit/1/lesson/1/page/1) · [Lab 3 시작하기](https://futurereadycampus.github.io/learn-course-network-foundations/exercises/module/5/unit/1/lesson/1/page/1)
+
+위 링크는 검토용 stage 교재입니다. 운영 중인 수업에서는 안내받은 Learn의 교재를 이용하세요.
+
+## 세 Lab이 이어지는 이야기
+
+```text
+접근을 정한다                이상 징후를 찾는다              대응을 선택한다
+Lab 1 · 접근 권한 관리  →  Lab 2 · 로그 기반 이상 탐지  →  Lab 3 · 보안 알림 대응
+누가 무엇을 할 수 있나       실제로 무슨 일이 일어났나        확인하고 어떤 조치를 할까
 ```
 
-Each generated catalog records and displays the exact GitHub commit used. `preview/` is generated and ignored. A PR preview is a review candidate; only content merged to `main` is the published-source baseline.
+### Lab 1 · 접근 권한 관리
 
-## Public staging reader
+한 직원이 회사 시스템에 로그인했습니다. 로그인에 성공했다는 사실만으로 급여나 정산 정보까지 볼 수 있을까요? Lab 1은 **누가 어떤 일을 해도 되는지** 규칙을 세우는 곳에서 출발합니다.
 
-Every push to `stage` builds the Markdown catalog and SVG assets, then publishes
-the static reader to GitHub Pages. The reader identifies the branch and exact
-source commit. Open the staging site at:
+역할에 따라 권한을 나누고, 사용자와 역할을 파일로 관리하고, 요청을 허용하거나 거부하는 함수를 만듭니다. 업무를 위해 일시적인 예외가 필요할 때는 유효 기간을 두고, 권한 요청은 승인·반려 과정을 거칩니다. 시간이 흐른 뒤에는 사용하지 않는 권한과 만료된 예외를 찾고, 회수하기 전에 영향을 살피며, 변경한 뒤 판정 결과를 다시 확인합니다.
 
-<https://futurereadycampus.github.io/learn-course-network-foundations/>
+다섯 Unit은 **역할 정하기 → 요청과 승인 → 권한 점검 → 회수 → 결과 보고**로 이어집니다. 이 과정에서 딕셔너리와 JSON, 조건문, 함수, 날짜 비교를 사용합니다. 문법은 보안 문제를 해결하기 위해 필요한 순간에 만납니다.
 
-To preview locally:
+생각해 볼 질문이 있습니다. 누군가 퇴사한 뒤에도 예전에 승인받은 예외 권한이 남아 있다면, 프로그램은 어느 조건을 먼저 확인해야 할까요? 거부했다는 한 줄만으로 충분할까요, 아니면 담당자가 원인을 찾을 수 있도록 이유도 남겨야 할까요?
+
+### Lab 2 · 로그 기반 이상 탐지
+
+규칙을 정한 다음에는 실제로 어떤 일이 일어났는지 알아야 합니다. 그런데 웹 서버, 접근 판정 서버, SaaS 서비스의 기록은 같은 사건을 서로 다른 형식으로 남깁니다. Lab 2에서는 **흩어진 기록을 비교할 수 있는 정보로 바꾸고, 살펴볼 신호를 찾습니다.**
+
+먼저 로그를 읽어 시각, 출처, 사용자, 결과 등을 공통 형식으로 맞춥니다. 이후 pandas로 실패한 이벤트를 골라 사용자와 시간대별로 세고, 반복 로그인 실패와 갑작스러운 요청 증가를 찾습니다. 탐지 결과에는 점수와 이유를 붙이고, 정상적인 활동을 잘못 알린 **오탐**을 줄이는 기준도 살펴봅니다. 마지막에는 탐지 근거를 바탕으로 AI 요약을 만들고 원본과 대조합니다.
+
+다섯 Unit은 **정규화 → 집계와 기준 → 이상 징후 탐지 → 위험 점수와 오탐 → AI 요약** 순서입니다. 한 줄의 로그가 담당자가 읽을 수 있는 정보로 바뀌는 과정을 따라가게 됩니다.
+
+예를 들어 정상 점검에서 생긴 알림을 줄이기 위해 특정 IP 전체를 예외로 둘 수도 있습니다. 하지만 그 주소에서 나오는 다른 종류의 문제까지 보이지 않을 수 있습니다. 실습에서는 예외의 범위를 좁힌 뒤, 알림 수뿐 아니라 실제 문제를 놓쳤는지도 함께 살핍니다. **좋은 기준은 숫자가 줄어든 이유까지 설명할 수 있어야 합니다.**
+
+### Lab 3 · 보안 알림 대응
+
+알림이 울렸습니다. 지금 계정을 잠가야 할까요? 담당자의 승인을 받아야 할까요? 만약 잘못된 알림이었다면 어떻게 되돌릴까요? Lab 3은 **발견 이후의 행동**을 다룹니다.
+
+알림을 처리하는 절차인 플레이북을 만들고, 계정 잠금과 세션 종료, 감사 기록, 티켓과 응답 기한을 다룹니다. 위험한 조치에는 승인 여부를 확인하는 지점을 두고, 오탐이 확인되면 기록을 보고 자동화가 실제로 바꾼 것만 되돌립니다. 마지막에는 앞에서 만든 기능을 연결해 알림 처리 엔진을 만들고, 처리 기록이 정책을 지켰는지 점검합니다.
+
+다섯 Unit은 **플레이북 → 계정과 세션 → 복구와 티켓 → 승인과 오탐 대응 → 통합과 정책 점검**으로 이어집니다. 자동화가 실패하거나 재실행될 때 무엇을 남겨야 하는지, 사람이 개입해야 할 순간을 어디에 둘지도 함께 고민합니다.
+
+계정을 잠갔어도 이미 열려 있던 세션은 남아 있을 수 있습니다. 잠금 성공만 확인하고 끝내는 대신, 열린 세션이 남았는지 다시 검사합니다. 이런 확인은 결과 화면의 숫자 하나를 넘어, 사용자가 실제로 놓일 상태를 생각하는 제품 설계의 출발점입니다.
+
+## 어떻게 공부하나요?
+
+### 상황을 읽고, 먼저 예상합니다
+
+각 실습은 가상의 회사가 마주한 상황과 질문에서 출발합니다. 코드가 무엇을 출력할지 보기 전에, 어떤 요청을 허용해야 하는지 또는 어떤 기록이 조사 대상인지 먼저 생각해 보세요. 처음부터 완벽한 답을 낼 필요는 없습니다. 예상과 실제 결과의 차이가 다음 질문의 출발점이 됩니다.
+
+예를 들어 ‘마지막 사용이 90일을 넘은 권한’을 찾는다면, 정확히 90일인 권한은 포함될까요? 먼저 예상한 뒤 코드와 결과를 비교하면 `>`와 `>=`의 차이가 실제 정책에서 어떤 의미인지 알 수 있습니다.
+
+### 실행하고, 결과를 근거와 연결합니다
+
+제공된 예시와 직접 채우는 부분을 따라 작은 프로그램을 완성합니다. 출력이 예상과 다르면 오류 메시지, 입력 데이터, 조건식 중 어디에서 차이가 생겼는지 하나씩 살펴봅니다. 실습의 마지막에는 풀려고 했던 문제, 선택한 방법, 확인할 결과, 더 생각해 볼 질문을 다시 읽을 수 있습니다.
+
+미국 교육과학연구소의 학습 가이드는 풀이가 있는 예시와 직접 푸는 문제를 번갈아 사용하고, 학습자가 기억에서 내용을 꺼내 보도록 권합니다. 이 교재에서는 예시를 읽은 뒤 빈 부분을 직접 채우고 실행 결과를 설명하는 흐름으로 이 원칙을 적용했습니다. 연구의 제안과 교재의 적용 방식은 구분해서 읽어 주세요. [Organizing Instruction and Study to Improve Student Learning](https://ies.ed.gov/ncee/WWC/PracticeGuide/1)
+
+### AI와 함께 묻고 따져 봅니다
+
+AI는 낯선 개념을 다른 말로 설명하거나, 오류 메시지의 뜻을 풀거나, 생각하지 못한 경계 조건을 제안하는 학습 동료가 될 수 있습니다. 아래 질문을 자신의 실습 상황에 맞게 바꿔 써 보세요.
+
+- **개념이 낯설 때** — “인증과 인가를 회사 출입 사례로 설명해 줘. 각각 성공하고 실패하는 경우를 하나씩 보여 줘.”
+- **코드가 막힐 때** — “이 조건문이 무엇을 검사하는지 한 줄씩 설명해 줘. 답을 바로 고치기 전에 내가 확인할 값부터 알려 줘.”
+- **결과가 다를 때** — “내가 예상한 결과와 실제 출력이 다르다. 어떤 입력과 조건부터 확인하면 좋을까?”
+- **검증을 넓힐 때** — “이 규칙의 경계값과 빠뜨리기 쉬운 사례를 제안해 줘. 각각 기대 결과와 이유도 적어 줘.”
+- **생각을 정리할 때** — “내가 실제로 실행해 확인한 내용만 사용해서 문제, 선택 이유, 결과가 드러나도록 문장을 다듬어 줘.”
+
+AI가 제안한 코드는 실습 데이터로 실행해 보고, 설명은 해당 코드와 출력에 맞는지 확인합니다. AI가 ‘성공’이라고 말해도 실제 상태가 바뀌었는지 확인하는 일은 여전히 필요합니다. 의견이 갈리면 그 차이를 질문으로 바꾸어 다시 실험해 보세요.
+
+2025년 한 대학 물리 수업의 무작위 비교 연구에서는 교육자가 설계한 안내와 질문을 갖춘 AI 튜터를 사용한 학생들이 비교 수업에서 학습한 학생들보다 해당 수업의 평가에서 높은 성과를 보였습니다. 연구자는 학습 내용, 튜터 설계, 수업 환경 등이 결과에 영향을 미칠 수 있다고 설명합니다. 이 사례는 AI에게 질문하고 피드백을 받는 학습의 가능성을 보여 주며, 모든 교과나 모든 사용 방식의 효과를 보장하지는 않습니다. [Kestin 외, AI tutoring outperforms in-class active learning](https://www.nature.com/articles/s41598-025-97652-6)
+
+2026년 프로그래밍 입문 수업의 무작위 연구에서는 학습을 돕는 방향으로 AI에게 질문하는 짧은 교육이 질문 기술을 개선했고, 그 변화는 6주 뒤에도 관찰됐습니다. 다만 비교한 교육 방식들 사이에 기말고사 성적 차이는 나타나지 않았습니다. 질문을 잘 만드는 연습과 실제 학습 성과를 각각 살펴야 한다는 점에서 참고할 만합니다. [Brief instruction durably improves students’ generative AI prompting skills](https://www.nature.com/articles/s41598-026-81859-2)
+
+### 고민과 결과를 내 말로 남깁니다
+
+실습을 마친 뒤에는 GitHub Pages와 Jekyll을 이용해 자신의 포트폴리오 블로그에 기록합니다. 처음에는 관심 있는 문제와 이곳에 남기고 싶은 것을 두 문장으로 소개하는 것부터 시작합니다. 글은 세 질문에 답하는 정도로도 충분합니다.
+
+1. 어떤 문제가 있었나요?
+2. 무엇을 선택했고, 왜 그렇게 했나요?
+3. 실행 결과에서 무엇을 직접 확인했나요?
+
+필요하면 코드나 출력 한 줄을 연결하세요. AI와 나눈 대화가 판단에 도움이 됐다면 어떤 질문을 했고 무엇을 확인했는지도 적을 수 있습니다. 끝내 해결하지 못한 문제라도 어디까지 확인했고 다음에 무엇을 살필지 남기면 다음 실험의 출발점이 됩니다.
+
+예를 들어 “오탐을 줄였다”에서 한 걸음 더 나아가, **어떤 규칙을 어떤 범위로 바꿨는지, 샘플에서 무엇이 달라졌는지, 놓친 문제는 없었는지** 적어 보세요. 나중에 동료나 면접관이 글을 읽을 때 결과와 함께 그 결과에 이른 판단을 따라갈 수 있습니다.
+
+## AI Product Engineer를 향한 연습
+
+실제 제품의 문제는 함수 하나로 끝나지 않습니다. 무엇을 만들지 정하고, 입력의 의미를 살피고, 결과가 영향을 줄 사람을 생각하고, 실패했을 때 복구할 방법을 준비해야 합니다. 이 Lab에서 다루는 권한 표, 탐지 기준, 승인 게이트, 실행 기록은 그 과정을 연습할 수 있는 구체적인 재료입니다.
+
+AI 도구가 더 많은 코드를 만들어 주는 시대일수록, 사람에게는 **좋은 질문을 만들고 결과의 근거를 확인하며 선택의 책임을 설명하는 일**이 중요해집니다. 무엇을 자동화할지 결정하는 능력과 자동화가 멈춰야 할 지점을 설계하는 능력도 함께 자랍니다.
+
+첫 번째 질문으로 돌아가 보세요. 한 직원이 로그인에 성공했습니다. 그 직원은 정산 내역을 볼 수 있을까요? 이제는 ‘예’나 ‘아니요’에 더해 어떤 데이터와 규칙을 확인했고, 그 판단을 어떻게 시험할지 이야기할 수 있습니다. 이 교재가 바라는 성장은 그 설명에서 시작합니다.
+
+## 저장소와 미리보기
+
+이 저장소는 Security Automation Labs와 Learn의 Network Foundations 교재 원본을 함께 관리합니다. Lab의 Markdown은 [`exercises/module/`](exercises/module/) 아래에 있고, 각 Unit의 `unit.md`가 Lesson을 연결합니다. 실습 포트폴리오의 시작 파일은 [`portfolio-starter/`](portfolio-starter/)에 있습니다.
+
+`stage`는 GitHub Pages 미리보기를 게시합니다. `main`은 Learn에 동기화할 때 검토하는 원본입니다. 로컬에서 정적 교재를 빌드하려면 저장소 루트에서 다음 명령을 실행합니다.
 
 ```sh
-python3 scripts/build_pages.py --source-revision local --source-label 'stage local preview'
+python3 -m pip install -r requirements.txt
+python3 scripts/build_pages.py --source-revision local --source-label 'local preview'
 python3 site/local_server.py
 ```
 
-Learn deployment remains a separate release path from the `stage` Pages site.
-
-## Unit 1 source
-
-Each authored Unit lives under `units/NN-unit-name/`. Its `unit.md` lists Lesson source files under `lessons/NN-lesson-name/lesson.md`; each `##` heading in a Lesson is one learner-facing Page. Put Lesson-specific guides and media beside that Lesson under `assets/`.
-
-Unit 1 follows the Wiki catalog. The authored Page text is in the Unit's Lesson Markdown. Each Lesson owns its guides, diagrams, authored animation sources and runtime animations under its `assets/` folder. Source attribution links to the original Wiki revision. See [Content structure](docs/CONTENT_STRUCTURE.md).
+교재 원본 구조와 작성 규칙은 [Content structure](docs/CONTENT_STRUCTURE.md)에서 확인할 수 있습니다.
