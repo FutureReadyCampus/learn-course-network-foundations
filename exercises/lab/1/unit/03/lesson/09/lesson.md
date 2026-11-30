@@ -8,7 +8,7 @@ render: markdown
 
 ## 질문 하나 고르기
 
-`_posts`에서 실습 전에 만든 Lab 1 Unit 3 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/module/3/unit/3/lesson/1/page/3)에서 시작합니다.
+`_posts`에서 실습 전에 만든 Lab 1 Unit 3 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/lab/1/unit/3/lesson/1/page/3)에서 시작합니다.
 
 1. 권한 현황에서 어떤 계정이 미사용 점검 결과에도 나왔나요?
 2. 90일 기준에 걸린 권한을 바로 회수해도 될까요?
@@ -51,7 +51,7 @@ git commit -m "Publish Lab 1 Unit 3 practice post"
 git push
 ```
 
-GitHub Pages의 **전체 글**에서 제목을 누르고 본문과 코드 링크를 열어 봅니다. 글이 보이지 않으면 [첫 화면 점검 안내](__SITE__/exercises/module/3/unit/1/lesson/1/page/9)를 확인하세요.
+GitHub Pages의 **전체 글**에서 제목을 누르고 본문과 코드 링크를 열어 봅니다. 글이 보이지 않으면 [첫 화면 점검 안내](__SITE__/exercises/lab/1/unit/1/lesson/1/page/9)를 확인하세요.
 
 <!-- checklist -->
 - [ ] 독자가 제목에서 질문을, 본문에서 직접 확인한 근거를 찾을 수 있다

@@ -8,7 +8,7 @@ render: markdown
 
 ## 고민하고 공유하기
 
-`_posts`에서 실습 전에 만든 Lab 3 Unit 3 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/module/5/unit/3/lesson/9/page/1)에서 시작합니다.
+`_posts`에서 실습 전에 만든 Lab 3 Unit 3 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/lab/3/unit/3/lesson/9/page/1)에서 시작합니다.
 
 **자동 조치를 되돌릴 때 기존 잠금을 유지하는 이유**
 
@@ -38,7 +38,7 @@ render: markdown
 
 <h2>근거를 찾는 힌트</h2>
 
-[실습 3-1 · 기록을 보고 자동이 바꾼 것만 되돌리기](__SITE__/exercises/module/5/unit/3/lesson/2/page/3)을 다시 엽니다. 조치 기록에서 INC-001과 INC-006의 잠금 상태가 어떻게 달랐는지 보고, 단계 5의 최종 잠금 목록을 찾습니다.
+[실습 3-1 · 기록을 보고 자동이 바꾼 것만 되돌리기](__SITE__/exercises/lab/3/unit/3/lesson/2/page/3)을 다시 엽니다. 조치 기록에서 INC-001과 INC-006의 잠금 상태가 어떻게 달랐는지 보고, 단계 5의 최종 잠금 목록을 찾습니다.
 
 ## 코드에서 근거 찾기
 
@@ -61,7 +61,7 @@ git commit -m "Publish Lab 3 Unit 3 practice post"
 git push
 ```
 
-GitHub Pages의 **전체 글**에서 제목을 누르고 본문과 코드 링크를 열어 봅니다. 글이 보이지 않으면 [첫 화면 점검 안내](__SITE__/exercises/module/3/unit/1/lesson/1/page/9)를 확인하세요.
+GitHub Pages의 **전체 글**에서 제목을 누르고 본문과 코드 링크를 열어 봅니다. 글이 보이지 않으면 [첫 화면 점검 안내](__SITE__/exercises/lab/1/unit/1/lesson/1/page/9)를 확인하세요.
 
 <!-- checklist -->
 - [ ] 독자가 제목에서 주제를 읽고 본문에서 직접 확인한 근거를 찾을 수 있다

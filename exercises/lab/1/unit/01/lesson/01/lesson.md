@@ -23,7 +23,7 @@ source:
 
 ## 목표와 전체 지도
 
-처음이라면 이 레슨 순서대로 저장소와 블로그를 설정한 뒤, 마지막 쪽 [블로그 초안 준비](__SITE__/exercises/module/3/unit/1/lesson/1/page/13)에서 이번 유닛의 글 파일을 엽니다.
+처음이라면 이 레슨 순서대로 저장소와 블로그를 설정한 뒤, 마지막 쪽 [블로그 초안 준비](__SITE__/exercises/lab/1/unit/1/lesson/1/page/13)에서 이번 유닛의 글 파일을 엽니다.
 
 Unit 1부터 Lab 1 「접근 권한 관리」를 시작합니다. 이번 실습에서는 **「누가 무엇을 해도 되나」를 표로 정하고 코드로 지키는 일**을 합니다. 실습 속 회사는 가상의 회사 **A사**입니다.
 
@@ -441,7 +441,7 @@ https://<내 아이디>.github.io/<저장소 이름>/
 
 실습의 샘플에서 영업 담당자의 정산 조회가 권한 목록에 없어도 허용됐습니다. 맡은 일에 필요한 권한만 열리도록, 요청한 권한이 역할의 권한 목록에 있는지 검사하는 두 줄을 채웠습니다. 같은 요청을 다시 넣었을 때 `seoyeon SETTLE QUERY -> False 권한 없음`이 출력되어 거부로 판정된 것을 확인했습니다.
 
-이 예시는 [권한 판정 함수 실습](__SITE__/exercises/module/3/unit/1/lesson/3/page/4)에 나온 상황과 출력입니다. 내 글에는 내가 직접 확인한 출력을 옮깁니다. 코드 파일이 내 사이트에 함께 올라간다면 아래처럼 본문에 링크를 붙입니다. 다른 파일을 설명한 글에서는 링크 문구와 경로를 함께 바꿉니다.
+이 예시는 [권한 판정 함수 실습](__SITE__/exercises/lab/1/unit/1/lesson/3/page/4)에 나온 상황과 출력입니다. 내 글에는 내가 직접 확인한 출력을 옮깁니다. 코드 파일이 내 사이트에 함께 올라간다면 아래처럼 본문에 링크를 붙입니다. 다른 파일을 설명한 글에서는 링크 문구와 경로를 함께 바꿉니다.
 
 <pre class="copyable"><code>[정산 조회를 판정하는 코드]({{ "/access_control/rbac.py" | relative_url }})</code></pre>
 
@@ -525,7 +525,7 @@ cd access_control
 
 ## 블로그 초안 준비
 
-VS Code에서 저장소 `network-study-notes`를 엽니다. 블로그를 처음 설정한다면 [GitHub Pages 설정 안내](__SITE__/exercises/module/3/unit/1/lesson/1/page/4)를 먼저 따라 하세요.
+VS Code에서 저장소 `network-study-notes`를 엽니다. 블로그를 처음 설정한다면 [GitHub Pages 설정 안내](__SITE__/exercises/lab/1/unit/1/lesson/1/page/4)를 먼저 따라 하세요.
 
 1. 저장소 바로 아래에 `_posts` 폴더를 만듭니다. 이미 있으면 그 폴더를 엽니다.
 2. **New File**을 누르고 `2026-11-20-access-decision.md`처럼 이름을 짓습니다. 앞의 날짜는 오늘 날짜로 바꿉니다. 이번 유닛 글이 이미 있으면 그 파일을 이어 씁니다.

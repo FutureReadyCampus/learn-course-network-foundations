@@ -294,4 +294,4 @@ for request in REQUESTS:                                         # 요청서를 
 ---
 
 
-실습을 마치면 [고민하고 공유하기](__SITE__/exercises/module/3/unit/2/lesson/13/page/1)에서 글을 쓰고 코드와 함께 GitHub에 올립니다.
+실습을 마치면 [고민하고 공유하기](__SITE__/exercises/lab/1/unit/2/lesson/13/page/1)에서 글을 쓰고 코드와 함께 GitHub에 올립니다.

@@ -8,7 +8,7 @@ render: markdown
 
 ## 고민하고 공유하기
 
-`_posts`에서 실습 전에 만든 Lab 1 Unit 1 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/module/3/unit/1/lesson/1/page/13)에서 시작합니다.
+`_posts`에서 실습 전에 만든 Lab 1 Unit 1 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/lab/1/unit/1/lesson/1/page/13)에서 시작합니다.
 
 1. 허용된 요청과 거부된 요청에서 자원이나 행위가 어떻게 달랐나요?
 2. 권한표에 없는 작업을 요청하면 어떤 판정을 내려야 하나요?
@@ -66,7 +66,7 @@ git commit -m "Publish Lab 1 Unit 1 practice post"
 git push
 ```
 
-GitHub Pages의 **전체 글**에서 제목을 누르고 본문과 코드 링크를 열어 봅니다. 글이 보이지 않으면 [첫 화면 점검 안내](__SITE__/exercises/module/3/unit/1/lesson/1/page/9)를 확인하세요.
+GitHub Pages의 **전체 글**에서 제목을 누르고 본문과 코드 링크를 열어 봅니다. 글이 보이지 않으면 [첫 화면 점검 안내](__SITE__/exercises/lab/1/unit/1/lesson/1/page/9)를 확인하세요.
 
 <!-- checklist -->
 - [ ] 독자가 제목에서 질문을, 본문에서 직접 확인한 근거를 찾을 수 있다

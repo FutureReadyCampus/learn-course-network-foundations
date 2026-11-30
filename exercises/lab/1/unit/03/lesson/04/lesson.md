@@ -131,7 +131,7 @@ False
 
 <h2>할 일</h2>
 
-1. [핵심 실습 점검 함수 준비](__SITE__/exercises/module/3/unit/3/lesson/3/page/1)에서 `review_rules.py`를 만듭니다. 이 핵심 실습은 이 파일의 `find_stale` 함수만 사용합니다. 선택 응용에서 필요한 파일과 데이터는 각각의 응용 레슨에 있습니다.
+1. [핵심 실습 점검 함수 준비](__SITE__/exercises/lab/1/unit/3/lesson/3/page/1)에서 `review_rules.py`를 만듭니다. 이 핵심 실습은 이 파일의 `find_stale` 함수만 사용합니다. 선택 응용에서 필요한 파일과 데이터는 각각의 응용 레슨에 있습니다.
 2. 작업 폴더 `network-study-notes/access_control` 에 `config/access_log.json` · `review_unused.py` · `exercise3-2_run.py` 세 파일을 만들고(`access_log.json` 은 `config` 폴더 안, 나머지 둘은 `access_control` 바로 아래), `review_unused.py` 의 `# ←` 가 있는 <mark>두 곳</mark>(① · ②)을 한 줄씩 채웁니다.
 3. 실행해서 <mark>안 쓴 일 수</mark>(단계 1: 현황)와 <mark>90일 넘게 안 쓴 후보</mark>(단계 2: 판정)를 읽습니다.
 

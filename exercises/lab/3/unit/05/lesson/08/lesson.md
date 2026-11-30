@@ -8,7 +8,7 @@ render: markdown
 
 ## 고민하고 공유하기
 
-`_posts`에서 실습 전에 만든 Lab 3 Unit 5 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/module/5/unit/5/lesson/7/page/1)에서 시작합니다.
+`_posts`에서 실습 전에 만든 Lab 3 Unit 5 초안을 엽니다. 아직 글이 없으면 [블로그 초안 준비](__SITE__/exercises/lab/3/unit/5/lesson/7/page/1)에서 시작합니다.
 
 **저장된 요청으로 승인 결정을 다시 계산하는 이유**
 
@@ -38,7 +38,7 @@ INC-405의 저장된 결정, 정책을 다시 적용해 얻은 결정, 실제 �
 
 <h2>근거를 찾는 힌트</h2>
 
-[실습 5-2 · 정책 준수 PASS · FAIL 표](__SITE__/exercises/module/5/unit/5/lesson/4/page/3)을 다시 엽니다. gate_off_log.json에서 INC-405의 저장된 결정과 실행 여부를 확인하고, 같은 알림을 단계 2의 정책 점검 결과에서 찾습니다.
+[실습 5-2 · 정책 준수 PASS · FAIL 표](__SITE__/exercises/lab/3/unit/5/lesson/4/page/3)을 다시 엽니다. gate_off_log.json에서 INC-405의 저장된 결정과 실행 여부를 확인하고, 같은 알림을 단계 2의 정책 점검 결과에서 찾습니다.
 
 ## 코드에서 근거 찾기
 
@@ -66,7 +66,7 @@ git commit -m "Publish Lab 3 Unit 5 practice post"
 git push
 ```
 
-GitHub Pages의 **전체 글**에서 제목을 누르고 본문과 코드 링크를 열어 봅니다. 글이 보이지 않으면 [첫 화면 점검 안내](__SITE__/exercises/module/3/unit/1/lesson/1/page/9)를 확인하세요.
+GitHub Pages의 **전체 글**에서 제목을 누르고 본문과 코드 링크를 열어 봅니다. 글이 보이지 않으면 [첫 화면 점검 안내](__SITE__/exercises/lab/1/unit/1/lesson/1/page/9)를 확인하세요.
 
 <!-- checklist -->
 - [ ] 독자가 제목에서 주제를 읽고 본문에서 직접 확인한 근거를 찾을 수 있다
