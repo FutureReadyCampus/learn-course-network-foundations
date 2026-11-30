@@ -1,5 +1,5 @@
 ---
-id: m4-u02
+id: lab2-u02
 title: 판다스로 세고 기준 정하기
 lessons:
 - path: lesson/01/lesson.md

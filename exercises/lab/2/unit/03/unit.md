@@ -1,5 +1,5 @@
 ---
-id: m4-u03
+id: lab2-u03
 title: 요청 급증과 반복 거절 찾기
 lessons:
 - path: lesson/01/lesson.md

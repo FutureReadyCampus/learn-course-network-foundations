@@ -1,5 +1,5 @@
 ---
-id: m4-u05-l05
+id: lab2-u05-l05
 title: 응용 5-2 · 서버별 접속 범위 정하고 적용하기
 render: markdown
 source:

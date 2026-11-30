@@ -1,5 +1,5 @@
 ---
-id: m4-u02-l06
+id: lab2-u02-l06
 title: 응용 2-2 · 이벤트 유형 정하고 유형별로 세기
 render: markdown
 source:

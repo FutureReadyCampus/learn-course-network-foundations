@@ -1,5 +1,5 @@
 ---
-id: m4-u04-l05
+id: lab2-u04-l05
 title: 응용 4-1 · 로그를 한 사용자로 연결하기
 render: markdown
 source:

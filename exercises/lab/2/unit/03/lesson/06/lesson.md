@@ -1,5 +1,5 @@
 ---
-id: m4-u03-l06
+id: lab2-u03-l06
 title: 응용 3-3 · 웹 로그에서 경로를 스캔한 IP 찾기
 render: markdown
 source:

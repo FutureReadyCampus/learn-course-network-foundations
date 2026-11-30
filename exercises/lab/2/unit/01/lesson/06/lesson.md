@@ -1,5 +1,5 @@
 ---
-id: m4-u01-l06
+id: lab2-u01-l06
 title: 응용 1-3 · 세 로그를 합쳐 시간순 저장
 render: markdown
 source:

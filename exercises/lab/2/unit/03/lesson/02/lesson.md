@@ -1,5 +1,5 @@
 ---
-id: m4-u03-l02
+id: lab2-u03-l02
 title: 실습 3-1 · 요청이 갑자기 늘어난 분 찾기
 render: markdown
 source:

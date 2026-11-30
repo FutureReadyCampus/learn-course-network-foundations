@@ -1,5 +1,5 @@
 ---
-id: m4-u05
+id: lab2-u05
 title: AI 요약과 총정리
 lessons:
 - path: lesson/01/lesson.md
