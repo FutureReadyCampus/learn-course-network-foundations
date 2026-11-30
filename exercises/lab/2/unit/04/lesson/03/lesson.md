@@ -1,5 +1,5 @@
 ---
-id: m4-u04-l03
+id: lab2-u04-l03
 title: 실습 4-1 · 위험 점수와 등급·이유 저장하기
 render: markdown
 source:

@@ -1,5 +1,5 @@
 ---
-id: m4-u02-l03
+id: lab2-u02-l03
 title: 실습 2-2 · 실패를 묶어 세고 CSV로 저장
 render: markdown
 source:

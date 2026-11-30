@@ -1,5 +1,5 @@
 ---
-id: m4-u01-l02
+id: lab2-u01-l02
 title: 실습 1-1 · 접속 로그 한 줄 조각내기
 render: markdown
 source:

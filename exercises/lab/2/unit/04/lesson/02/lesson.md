@@ -1,5 +1,5 @@
 ---
-id: m4-u04-l02
+id: lab2-u04-l02
 title: 위험 점수 실습 입력 준비
 render: markdown
 ---

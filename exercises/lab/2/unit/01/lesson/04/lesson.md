@@ -1,5 +1,5 @@
 ---
-id: m4-u01-l04
+id: lab2-u01-l04
 title: 응용 1-1 · 로그 줄 가르기와 SIEM 고르기
 render: markdown
 source:

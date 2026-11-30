@@ -1,5 +1,5 @@
 ---
-id: m4-u04-l06
+id: lab2-u04-l06
 title: 응용 4-2 · 알림의 오탐과 미탐 세기
 render: markdown
 source:

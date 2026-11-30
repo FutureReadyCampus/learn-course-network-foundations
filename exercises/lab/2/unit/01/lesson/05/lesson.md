@@ -1,5 +1,5 @@
 ---
-id: m4-u01-l05
+id: lab2-u01-l05
 title: 응용 1-2 · JSON·CSV 로그를 이벤트로
 render: markdown
 source:

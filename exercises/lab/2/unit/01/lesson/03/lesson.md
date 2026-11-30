@@ -1,5 +1,5 @@
 ---
-id: m4-u01-l03
+id: lab2-u01-l03
 title: 실습 1-2 · 웹 서버 로그를 이벤트로 바꾸기
 render: markdown
 source:

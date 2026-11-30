@@ -1,5 +1,5 @@
 ---
-id: m4-u03-l03
+id: lab2-u03-l03
 title: 실습 3-2 · 반복 거절 찾고 이유별 순서 정하기
 render: markdown
 source:

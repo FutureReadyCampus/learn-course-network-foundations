@@ -1,5 +1,5 @@
 ---
-id: m4-u01
+id: lab2-u01
 title: 로그를 같은 모양으로 맞추기
 lessons:
 - path: lesson/01/lesson.md

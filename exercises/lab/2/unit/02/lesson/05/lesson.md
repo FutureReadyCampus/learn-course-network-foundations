@@ -1,5 +1,5 @@
 ---
-id: m4-u02-l05
+id: lab2-u02-l05
 title: 응용 2-1 · 평소 기준과 알림 기준 정하기
 render: markdown
 source:

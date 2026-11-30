@@ -1,5 +1,5 @@
 ---
-id: m4-u04-l07
+id: lab2-u04-l07
 title: 응용 4-3 · 규칙 합쳐 놓친 문제 다시 세기
 render: markdown
 source:

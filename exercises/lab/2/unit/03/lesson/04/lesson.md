@@ -1,5 +1,5 @@
 ---
-id: m4-u03-l04
+id: lab2-u03-l04
 title: 응용 3-1 · 알림을 한 파일로 모으기
 render: markdown
 source:
