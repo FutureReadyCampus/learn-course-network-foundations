@@ -89,7 +89,7 @@ def emit(course: dict, output: Path, baseurl: str, revision: str, dispatch: dict
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=SITE / "dist")
-    parser.add_argument("--baseurl", default="", help="GitHub Pages project prefix, e.g. /learn-course-network-foundations")
+    parser.add_argument("--baseurl", default="", help="GitHub Pages project prefix, e.g. /learn-network-security")
     parser.add_argument("--source-revision", default="local-draft")
     parser.add_argument("--source-label", default="develop local preview")
     args = parser.parse_args()

@@ -26,5 +26,5 @@ jobs:
           gh api repos/FutureReadyCampus/learn/dispatches \
             --method POST \
             --field event_type=network-content-main-updated \
-            --field client_payload[source_repository]=FutureReadyCampus/learn-course-network-foundations \
+            --field client_payload[source_repository]=FutureReadyCampus/learn-network-security \
             --field client_payload[source_sha]="$SOURCE_SHA"

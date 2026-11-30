@@ -516,7 +516,7 @@ animations_dir: units/04-layer3-addressing/lessons/14-ping과-rtt/assets/animati
 ## Ping과 RTT
 <!-- learn-page-id: ping-rtt -->
 
-Ping은 프로그램의 이름이다. ICMP(Internet Control Message Protocol)를 이용해 RTT(Round Trip Time), 즉 왕복 시간을 측정한다. ICMP는 IP 통신에서 오류나 상태를 알리는 메시지를 주고받는 프로토콜이다. 앞 Lesson에서 본 TTL 만료 알림도 ICMP이고, Ping은 ICMP의 Echo 요청과 응답을 이용한다. [IPv4 헤더의 Protocol 필드](https://futurereadycampus.github.io/learn-course-network-foundations/m2-network/unit/5/lesson/1/page/3)와 연결해 보면 ICMP가 IP 패킷 안에서 어떤 역할을 하는지 떠올릴 수 있다.
+Ping은 프로그램의 이름이다. ICMP(Internet Control Message Protocol)를 이용해 RTT(Round Trip Time), 즉 왕복 시간을 측정한다. ICMP는 IP 통신에서 오류나 상태를 알리는 메시지를 주고받는 프로토콜이다. 앞 Lesson에서 본 TTL 만료 알림도 ICMP이고, Ping은 ICMP의 Echo 요청과 응답을 이용한다. [IPv4 헤더의 Protocol 필드](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/5/lesson/1/page/3)와 연결해 보면 ICMP가 IP 패킷 안에서 어떤 역할을 하는지 떠올릴 수 있다.
 
 철수는 서버와 왕복하는 데 20ms, 영희는 25ms, 길동은 50ms가 걸린다고 가정하면 사용자 간에 지연 차이가 있다. 이런 차이는 게임의 화면 동기화에 중요한 문제가 된다.
 
