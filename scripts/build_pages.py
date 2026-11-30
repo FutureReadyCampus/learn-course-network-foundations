@@ -118,12 +118,12 @@ def main() -> None:
     baseurl = "/" + args.baseurl.strip("/") if args.baseurl.strip("/") else ""
     course = build(args.source_revision, args.source_label)
     # Exercise courses (exercises/<id>/course.yaml) get their own reader copy under /exercises/<id>/.
-    exercises = {f.parent.relative_to(ROOT / "exercises").as_posix(): build(args.source_revision, args.source_label, f) for f in sorted((ROOT / "exercises").glob("module/*/course.yaml")) + sorted((ROOT / "exercises").glob("lab/*/course.yaml"))}
+    exercises = {f.parent.relative_to(ROOT / "exercises").as_posix(): build(args.source_revision, args.source_label, f) for f in sorted((ROOT / "exercises").glob("lab/*/course.yaml"))}
     if args.stage_writing_examples:
         for module in (4, 5):
-            slug = "lab/2" if module == 4 else "module/5"
+            slug = f"lab/{module - 2}"
             add_stage_writing_examples(exercises[slug], ROOT / "exercises" / slug / "stage-writing-examples.yaml")
-    aliases = {"module/3": exercises["lab/1"], "module/4": exercises["lab/2"], "lab/3": exercises["module/5"]}
+    aliases = {f"module/{number + 2}": exercises[f"lab/{number}"] for number in (1, 2, 3)}
     dispatch = {k: v["title"] for k, v in {**exercises, **aliases}.items()}
     emit(course, output, baseurl, args.source_revision, dispatch, baseurl)
     for slug, exercise in exercises.items():
