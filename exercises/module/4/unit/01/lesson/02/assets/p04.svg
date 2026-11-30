@@ -6,22 +6,22 @@
 <text x="24" y="34" font-size="19" fill="#292929" font-weight="700">접속 로그 한 줄의 여섯 부분</text>
 <text x="696" y="34" font-size="14" fill="#666660" text-anchor="end">파란 칸 = 실습 1-1 에서 꺼내는 값</text>
 <rect x="24" y="52" width="330" height="68" rx="8" fill="#e6eefb" stroke="#2f6fd0" stroke-width="1.5"/>
-<text x="189.0" y="80.8" font-size="15" fill="#2558a8" text-anchor="middle" font-weight="700">① 접속자 주소</text>
+<text x="189.0" y="80.8" font-size="15" fill="#2558a8" text-anchor="middle" font-weight="700">(1) 접속자 주소</text>
 <text x="189.0" y="101.8" font-size="15" fill="#292929" text-anchor="middle">203.0.113.50</text>
 <rect x="366" y="52" width="330" height="68" rx="8" fill="#f1f1ef" stroke="#dededb" stroke-width="1.5"/>
-<text x="531.0" y="80.8" font-size="15" fill="#292929" text-anchor="middle" font-weight="700">② 시각</text>
+<text x="531.0" y="80.8" font-size="15" fill="#292929" text-anchor="middle" font-weight="700">(2) 시각</text>
 <text x="531.0" y="101.8" font-size="15" fill="#292929" text-anchor="middle">[02/Nov/2026:09:12:03 +0900]</text>
 <rect x="24" y="132" width="330" height="68" rx="8" fill="#e6eefb" stroke="#2f6fd0" stroke-width="1.5"/>
-<text x="189.0" y="160.8" font-size="15" fill="#2558a8" text-anchor="middle" font-weight="700">③ 요청: 방법 · 경로 · 버전</text>
+<text x="189.0" y="160.8" font-size="15" fill="#2558a8" text-anchor="middle" font-weight="700">(3) 요청: 방법 · 경로 · 버전</text>
 <text x="189.0" y="181.8" font-size="15" fill="#292929" text-anchor="middle">"POST /login HTTP/1.1"</text>
 <rect x="366" y="132" width="330" height="68" rx="8" fill="#e6eefb" stroke="#2f6fd0" stroke-width="1.5"/>
-<text x="531.0" y="160.8" font-size="15" fill="#2558a8" text-anchor="middle" font-weight="700">④ 상태 코드</text>
+<text x="531.0" y="160.8" font-size="15" fill="#2558a8" text-anchor="middle" font-weight="700">(4) 상태 코드</text>
 <text x="531.0" y="181.8" font-size="15" fill="#292929" text-anchor="middle">401</text>
 <rect x="24" y="212" width="330" height="68" rx="8" fill="#f1f1ef" stroke="#dededb" stroke-width="1.5"/>
-<text x="189.0" y="240.8" font-size="15" fill="#292929" text-anchor="middle" font-weight="700">⑤ 응답 크기</text>
+<text x="189.0" y="240.8" font-size="15" fill="#292929" text-anchor="middle" font-weight="700">(5) 응답 크기</text>
 <text x="189.0" y="261.8" font-size="15" fill="#292929" text-anchor="middle">312 (바이트)</text>
 <rect x="366" y="212" width="330" height="68" rx="8" fill="#f1f1ef" stroke="#dededb" stroke-width="1.5"/>
-<text x="531.0" y="240.8" font-size="15" fill="#292929" text-anchor="middle" font-weight="700">⑥ 요청 프로그램</text>
+<text x="531.0" y="240.8" font-size="15" fill="#292929" text-anchor="middle" font-weight="700">(6) 요청 프로그램</text>
 <text x="531.0" y="261.8" font-size="15" fill="#292929" text-anchor="middle">"python-requests/2.31.0"</text>
 <text x="24" y="320" font-size="17" fill="#292929" font-weight="700">상태 코드는 첫 자리가 큰 구분</text>
 <rect x="24" y="336" width="158" height="44" rx="8" fill="#e4f3ea" stroke="#1f7a4a" stroke-width="1.5"/>

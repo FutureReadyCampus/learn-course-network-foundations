@@ -566,6 +566,7 @@
     document.getElementById("topbar-location").textContent = `Unit ${String(unitIndex + 1).padStart(2, "0")} · Lesson ${String(unitLessonIndex + 1).padStart(2, "0")} · Page ${String(state.pageIndex + 1).padStart(2, "0")}`;
     const progress = `${state.lessonIndex + 1} / ${list.length} Lesson · Page ${state.pageIndex + 1} / ${pages.length}`;
     const nav = document.getElementById("network-nav");
+    nav.closest(".course-workspace").classList.toggle("sidebar-right", item.unit.id === "m4-u01");
     nav.innerHTML = `<a class="sidebar-course-title" href="${base}/">전체 학습과정 <span aria-hidden="true">›</span></a><p class="net-progress">${esc(progress)}</p>${course.units.map((unit, ui) => {
       const lessons = course.lessons.map((lesson, li) => ({ lesson, li })).filter(({ lesson }) => lesson.unit === unit.id);
       return `<section class="unit-nav"><h2>UNIT ${String(ui + 1).padStart(2, "0")}</h2><h3>${esc(unit.title)}</h3><ol>${lessons.map(({ lesson, li }, localIndex) => {

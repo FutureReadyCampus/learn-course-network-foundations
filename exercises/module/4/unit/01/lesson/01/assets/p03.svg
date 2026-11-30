@@ -9,29 +9,29 @@
 <rect x="366" y="50" width="330" height="40" rx="8" fill="#e4f3ea" stroke="#1f7a4a" stroke-width="1.5"/>
 <text x="531.0" y="75.2" font-size="15" fill="#292929" text-anchor="middle">누가 운영하나: 우리 · 외부 업체</text>
 <rect x="24" y="106" width="212" height="118" rx="8" fill="#e6eefb" stroke="#2f6fd0" stroke-width="1.5"/>
-<text x="130.0" y="149.2" font-size="15" fill="#2f6fd0" text-anchor="middle" font-weight="700">① 설치형</text>
+<text x="130.0" y="149.2" font-size="15" fill="#2f6fd0" text-anchor="middle" font-weight="700">(1) 설치형</text>
 <text x="130.0" y="170.2" font-size="15" fill="#292929" text-anchor="middle">회사 안 서버 · 직원 운영</text>
 <text x="130.0" y="191.2" font-size="15" fill="#666660" text-anchor="middle">맞는 곳: 금융 · 공공</text>
 <rect x="254" y="106" width="212" height="118" rx="8" fill="#e6eefb" stroke="#2f6fd0" stroke-width="1.5"/>
-<text x="360.0" y="149.2" font-size="15" fill="#2f6fd0" text-anchor="middle" font-weight="700">② 클라우드(SaaS)</text>
+<text x="360.0" y="149.2" font-size="15" fill="#2f6fd0" text-anchor="middle" font-weight="700">(2) 클라우드(SaaS)</text>
 <text x="360.0" y="170.2" font-size="15" fill="#292929" text-anchor="middle">제품사 서비스를 구독</text>
 <text x="360.0" y="191.2" font-size="15" fill="#666660" text-anchor="middle">맞는 곳: 빠른 도입</text>
 <rect x="484" y="106" width="212" height="118" rx="8" fill="#e6eefb" stroke="#2f6fd0" stroke-width="1.5"/>
-<text x="590.0" y="149.2" font-size="15" fill="#2f6fd0" text-anchor="middle" font-weight="700">③ 하이브리드</text>
+<text x="590.0" y="149.2" font-size="15" fill="#2f6fd0" text-anchor="middle" font-weight="700">(3) 하이브리드</text>
 <text x="590.0" y="170.2" font-size="15" fill="#292929" text-anchor="middle">회사 안 + 클라우드</text>
 <text x="590.0" y="191.2" font-size="15" fill="#666660" text-anchor="middle">맞는 곳: 둘 다 가진 곳</text>
 <rect x="24" y="240" width="212" height="118" rx="8" fill="#e4f3ea" stroke="#1f7a4a" stroke-width="1.5"/>
-<text x="130.0" y="283.2" font-size="15" fill="#1f7a4a" text-anchor="middle" font-weight="700">④ 관리형</text>
+<text x="130.0" y="283.2" font-size="15" fill="#1f7a4a" text-anchor="middle" font-weight="700">(4) 관리형</text>
 <text x="130.0" y="304.2" font-size="15" fill="#292929" text-anchor="middle">업체 플랫폼 · 업체 운영</text>
 <text x="130.0" y="325.2" font-size="15" fill="#666660" text-anchor="middle">맞는 곳: 전담 인력 없음</text>
 <rect x="254" y="240" width="212" height="118" rx="8" fill="#e6eefb" stroke="#2f6fd0" stroke-width="1.5"/>
-<text x="360.0" y="283.2" font-size="15" fill="#2f6fd0" text-anchor="middle" font-weight="700">⑤ 오픈소스 직접 구축</text>
+<text x="360.0" y="283.2" font-size="15" fill="#2f6fd0" text-anchor="middle" font-weight="700">(5) 오픈소스 직접 구축</text>
 <text x="360.0" y="304.2" font-size="15" fill="#292929" text-anchor="middle">Wazuh · ELK 직접 운영</text>
 <text x="360.0" y="325.2" font-size="15" fill="#666660" text-anchor="middle">맞는 곳: 비용 절감</text>
 <rect x="484" y="240" width="212" height="118" rx="8" fill="#e4f3ea" stroke="#1f7a4a" stroke-width="1.5"/>
-<text x="590.0" y="283.2" font-size="15" fill="#1f7a4a" text-anchor="middle" font-weight="700">⑥ 제품 + 외부 관제</text>
+<text x="590.0" y="283.2" font-size="15" fill="#1f7a4a" text-anchor="middle" font-weight="700">(6) 제품 + 외부 관제</text>
 <text x="590.0" y="304.2" font-size="15" fill="#292929" text-anchor="middle">우리 제품 · 업체 운영</text>
 <text x="590.0" y="325.2" font-size="15" fill="#666660" text-anchor="middle">맞는 곳: 운영 인력 부족</text>
-<text x="24" y="396" font-size="15" fill="#666660">④ · ⑥ 의 외부 업체 = MSSP. 업계 공식 분류가 아니라 이해를 돕는 구분입니다.</text>
+<text x="24" y="396" font-size="15" fill="#666660">(4) · (6) 의 외부 업체 = MSSP. 업계 공식 분류가 아니라 이해를 돕는 구분입니다.</text>
 </g>
 </svg>

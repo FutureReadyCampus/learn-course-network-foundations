@@ -126,7 +126,11 @@ button { color: inherit; }
 .page-nav .page-answer-toggle { color: var(--accent); background: var(--accent-soft); font-weight: 650; white-space: nowrap; }
 .loading, .empty { max-width: 912px; margin: 40px auto; color: var(--muted); }
 .mobile-overlay { display: none; }
+.sidebar-right .course-sidebar { order: 1; border-inline-end: 0; border-inline-start: 1px solid var(--border); }
+.sidebar-right .page-nav { inset-inline: 0 288px; }
 @media (max-width: 900px) {
+  .sidebar-right .course-sidebar { inset-inline: auto 0; box-shadow: -14px 0 35px rgb(43 33 26 / 12%); transform: translateX(105%); }
+  .sidebar-right .page-nav { inset-inline: 0; }
   .course-sidebar { position: fixed; z-index: 30; inset: 56px auto 0 0; width: min(320px, 88vw); height: calc(100dvh - 56px); box-shadow: 14px 0 35px rgb(43 33 26 / 12%); transform: translateX(-105%); transition: transform .18s ease; }
   .course-workspace.sidebar-open .course-sidebar { transform: translateX(0); }
   .mobile-overlay { position: fixed; z-index: 25; inset: 56px 0 0; display: none; border: 0; background: rgb(43 33 26 / 35%); }
