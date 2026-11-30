@@ -1,10 +1,12 @@
-# Security Automation Labs
+# Network & Security Learning Labs
 
 ### 질문에서 시작해, 실행하고, 설명할 수 있는 결과까지
 
 **어떤 직원이 어떤 정보에 접근해도 될까요? 그 규칙이 어긋났다는 신호는 어떻게 찾을까요? 알림이 들어오면 무엇을 자동으로 처리하고, 어디에서 사람의 판단을 기다려야 할까요?**
 
-Security Automation Labs는 이 세 질문을 따라 보안 업무를 작은 프로그램으로 만들어 보는 실습 교재입니다. Python을 처음 접하는 학습자도 가상의 회사에서 일어나는 상황을 읽고, 데이터를 살펴보고, 코드의 빈 부분을 채우고, 실행 결과를 확인하며 한 단계씩 나아갑니다. 세 Lab은 하나의 이야기로 이어지지만 각 Lab의 자료를 통해 해당 주제를 따라갈 수 있도록 구성했습니다.
+이 저장소에는 네트워크의 작동 원리를 배우는 **Network Foundations**와 보안 업무를 작은 프로그램으로 만들어 보는 **Security Automation Labs**가 있습니다. 네트워크에서 정보가 어떻게 전달되는지 이해하고, 접근 권한을 정하고, 기록에서 이상 징후를 찾아 대응하는 흐름을 공부합니다.
+
+Security Automation Labs는 위 세 질문을 따라 보안 업무를 직접 구현하는 실습 교재입니다. Python을 처음 접하는 학습자도 가상의 회사에서 일어나는 상황을 읽고, 데이터를 살펴보고, 코드의 빈 부분을 채우고, 실행 결과를 확인하며 한 단계씩 나아갑니다. 세 Lab은 하나의 이야기로 이어지지만 각 Lab의 자료를 통해 해당 주제를 따라갈 수 있도록 구성했습니다.
 
 이 교재가 기르고자 하는 사람은 **AI Product Engineer**입니다. 인공지능을 활용해 무언가를 빠르게 만드는 능력에 더해, 실제 문제를 정의하고, 필요한 데이터를 이해하고, 사람이 신뢰할 수 있는 결과를 설계하고 검증하는 사람입니다. 보안 자동화는 이런 역량을 연습하기에 좋은 소재입니다. 결과 하나가 사람의 접근 권한이나 업무 흐름에 영향을 주기 때문에, 프로그램이 돌아간다는 사실과 올바른 결정을 내렸다는 사실을 각각 확인해야 합니다.
 
@@ -12,9 +14,24 @@ Security Automation Labs는 이 세 질문을 따라 보안 업무를 작은 프
 
 **예상 읽기 시간 약 10분**
 
-[Lab 1 시작하기](https://futurereadycampus.github.io/learn-course-network-foundations/exercises/module/3/unit/1/lesson/1/page/1) · [Lab 2 시작하기](https://futurereadycampus.github.io/learn-course-network-foundations/exercises/module/4/unit/1/lesson/1/page/1) · [Lab 3 시작하기](https://futurereadycampus.github.io/learn-course-network-foundations/exercises/module/5/unit/1/lesson/1/page/1)
+[네트워크 기초 시작하기](https://futurereadycampus.github.io/learn-course-network-foundations/) · [Lab 1 시작하기](https://futurereadycampus.github.io/learn-course-network-foundations/exercises/module/3/unit/1/lesson/1/page/1) · [Lab 2 시작하기](https://futurereadycampus.github.io/learn-course-network-foundations/exercises/module/4/unit/1/lesson/1/page/1) · [Lab 3 시작하기](https://futurereadycampus.github.io/learn-course-network-foundations/exercises/module/5/unit/1/lesson/1/page/1)
 
 위 링크는 검토용 stage 교재입니다. 운영 중인 수업에서는 안내받은 Learn의 교재를 이용하세요.
+
+## Network Foundations · 네트워크 기초
+
+브라우저에 주소를 입력하면 내 컴퓨터의 요청은 어떻게 서버에 도착하고, 응답은 어떤 길을 거쳐 돌아올까요? Network Foundations는 이 질문을 따라 네트워크에서 통신이 이루어지는 과정을 살펴봅니다. 장치와 주소, 패킷의 이동을 이해한 뒤 웹 서비스와 보안까지 연결합니다.
+
+15개 Unit에서 로컬 네트워크와 L2 스위칭, IP 주소와 네트워크 범위, 라우팅, TCP와 UDP를 차례로 배웁니다. 이어서 웹 접속과 서비스 구조, 네트워크 장치와 프록시, NAT, 부하 분산, VPN, 네트워크 보안 솔루션을 다룹니다. 그림과 단계별 설명을 읽고, 각 페이지의 질문을 풀면서 배운 개념을 다시 떠올립니다.
+
+예를 들어 같은 집에서 여러 기기가 인터넷을 쓸 때, 각 기기의 사설 IP 주소와 외부에 보이는 주소는 어떻게 다를까요? NAT를 배우면 요청이 나갈 때 주소가 어떻게 바뀌고, 응답이 돌아왔을 때 어떤 기기로 전달되는지 설명할 수 있습니다. 이 기반은 이후 로그에서 IP 주소를 읽고 접속 기록을 해석할 때에도 도움이 됩니다.
+
+```text
+Network Foundations                     Security Automation Labs
+네트워크와 웹이 작동하는 원리 이해  →  접근 관리 · 탐지 · 대응을 코드로 실습
+```
+
+두 교재는 개별적으로도 탐색할 수 있습니다. 수업에서는 안내받은 순서에 따라 학습하세요.
 
 ## 세 Lab이 이어지는 이야기
 
@@ -58,7 +75,7 @@ Lab 1 · 접근 권한 관리  →  Lab 2 · 로그 기반 이상 탐지  →  L
 
 ### 상황을 읽고, 먼저 예상합니다
 
-각 실습은 가상의 회사가 마주한 상황과 질문에서 출발합니다. 코드가 무엇을 출력할지 보기 전에, 어떤 요청을 허용해야 하는지 또는 어떤 기록이 조사 대상인지 먼저 생각해 보세요. 처음부터 완벽한 답을 낼 필요는 없습니다. 예상과 실제 결과의 차이가 다음 질문의 출발점이 됩니다.
+네트워크 교재에서는 통신 상황과 그림을 따라가고, 보안 실습에서는 가상의 회사가 마주한 상황과 질문에서 출발합니다. 코드가 무엇을 출력할지 보기 전에, 어떤 요청을 허용해야 하는지 또는 어떤 기록이 조사 대상인지 먼저 생각해 보세요. 처음부터 완벽한 답을 낼 필요는 없습니다. 예상과 실제 결과의 차이가 다음 질문의 출발점이 됩니다.
 
 예를 들어 ‘마지막 사용이 90일을 넘은 권한’을 찾는다면, 정확히 90일인 권한은 포함될까요? 먼저 예상한 뒤 코드와 결과를 비교하면 `>`와 `>=`의 차이가 실제 정책에서 어떤 의미인지 알 수 있습니다.
 
@@ -106,7 +123,7 @@ AI 도구가 더 많은 코드를 만들어 주는 시대일수록, 사람에게
 
 ## 저장소와 미리보기
 
-이 저장소는 Security Automation Labs와 Learn의 Network Foundations 교재 원본을 함께 관리합니다. Lab의 Markdown은 [`exercises/module/`](exercises/module/) 아래에 있고, 각 Unit의 `unit.md`가 Lesson을 연결합니다. 실습 포트폴리오의 시작 파일은 [`portfolio-starter/`](portfolio-starter/)에 있습니다.
+이 저장소는 Network Foundations와 Security Automation Labs의 교재 원본을 함께 관리합니다. 네트워크 교재는 [`course.yaml`](course.yaml)과 [`units/`](units/)에 있습니다. Lab의 Markdown은 [`exercises/module/`](exercises/module/) 아래에 있고, 각 Unit의 `unit.md`가 Lesson을 연결합니다. 실습 포트폴리오의 시작 파일은 [`portfolio-starter/`](portfolio-starter/)에 있습니다.
 
 `stage`는 GitHub Pages 미리보기를 게시합니다. `main`은 Learn에 동기화할 때 검토하는 원본입니다. 로컬에서 정적 교재를 빌드하려면 저장소 루트에서 다음 명령을 실행합니다.
 
