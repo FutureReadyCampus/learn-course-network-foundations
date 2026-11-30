@@ -1,5 +1,5 @@
 ---
-id: m4-u05-l06
+id: lab2-u05-l06
 title: 응용 5-3 · pipeline.py 로 탐지부터 보고서까지
 render: markdown
 source:

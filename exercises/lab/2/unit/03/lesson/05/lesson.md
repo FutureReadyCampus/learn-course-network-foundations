@@ -1,5 +1,5 @@
 ---
-id: m4-u03-l05
+id: lab2-u03-l05
 title: 응용 3-2 · SaaS 이상 사용 세 가지 찾기
 render: markdown
 source:

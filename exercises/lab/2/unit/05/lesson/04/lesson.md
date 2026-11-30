@@ -1,5 +1,5 @@
 ---
-id: m4-u05-l04
+id: lab2-u05-l04
 title: 응용 5-1 · 컴포즈로 서버 두 대 한 번에 켜기
 render: markdown
 source:

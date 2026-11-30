@@ -262,7 +262,7 @@
   const checklistKey = (item, pageIndex) => {
     // Keep previously saved checks when these pages are shown in their new Lessons.
     const moved = {"m3-u01-l14": ["m3-u01-l05", 7], "m3-u02-l12": ["m3-u02-l04", 6]};
-    const legacyId = item.lesson.id.replace(/^lab1-u/, "m3-u");
+    const legacyId = item.lesson.id.replace(/^lab([12])-u/, (_, number) => `m${Number(number) + 2}-u`);
     const [id, offset] = moved[legacyId] || [legacyId, 0];
     return `nc-cl:${location.pathname.split("/unit/")[0]}:${id}:${pageIndex + offset}`;
   };
@@ -567,7 +567,7 @@
     document.getElementById("topbar-location").textContent = `Unit ${String(unitIndex + 1).padStart(2, "0")} · Lesson ${String(unitLessonIndex + 1).padStart(2, "0")} · Page ${String(state.pageIndex + 1).padStart(2, "0")}`;
     const progress = `${state.lessonIndex + 1} / ${list.length} Lesson · Page ${state.pageIndex + 1} / ${pages.length}`;
     const nav = document.getElementById("network-nav");
-    nav.closest(".course-workspace").classList.toggle("sidebar-right", item.unit.id === "m4-u01");
+    nav.closest(".course-workspace").classList.toggle("sidebar-right", ["m4-u01", "lab2-u01"].includes(item.unit.id));
     nav.innerHTML = `<a class="sidebar-course-title" href="${base}/">전체 학습과정 <span aria-hidden="true">›</span></a><p class="net-progress">${esc(progress)}</p>${course.units.map((unit, ui) => {
       const lessons = course.lessons.map((lesson, li) => ({ lesson, li })).filter(({ lesson }) => lesson.unit === unit.id);
       return `<section class="unit-nav"><h2>UNIT ${String(ui + 1).padStart(2, "0")}</h2><h3>${esc(unit.title)}</h3><ol>${lessons.map(({ lesson, li }, localIndex) => {
@@ -587,7 +587,7 @@
     const sourceUrl = course.preview_source?.url;
     banner.innerHTML = `<strong>Learn 콘텐츠 후보</strong><span>${esc(course.preview_source?.label || "develop 미리보기")}</span>${sourceUrl ? `<a href="${esc(sourceUrl)}" target="_blank" rel="noreferrer" title="${esc(sha)}">${esc(sha.slice(0, 12))}</a>` : ""}`;
     const main = document.getElementById("network-lesson");
-    main.classList.toggle("exercise-headings", /^(?:m[345]|lab1)-u\d+$/.test(item.unit.id));
+    main.classList.toggle("exercise-headings", /^(?:m[345]|lab[12])-u\d+$/.test(item.unit.id));
     main.replaceChildren();
     const title = document.createElement("h1");
     title.textContent = page.title;

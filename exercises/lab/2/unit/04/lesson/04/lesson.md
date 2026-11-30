@@ -1,5 +1,5 @@
 ---
-id: m4-u04-l04
+id: lab2-u04-l04
 title: 실습 4-2 · 예외 규칙으로 오탐 줄이기
 render: markdown
 source:

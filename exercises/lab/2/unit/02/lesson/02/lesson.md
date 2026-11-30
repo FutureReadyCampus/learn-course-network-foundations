@@ -1,5 +1,5 @@
 ---
-id: m4-u02-l02
+id: lab2-u02-l02
 title: 실습 2-1 · 이벤트 표에서 실패만 골라 세기
 render: markdown
 source:

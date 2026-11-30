@@ -1,5 +1,5 @@
 ---
-id: m4-u02-l04
+id: lab2-u02-l04
 title: 실습 2-3 · 로그인 실패 5번 이상인 주소 찾기
 render: markdown
 source:

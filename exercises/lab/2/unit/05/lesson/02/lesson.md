@@ -1,5 +1,5 @@
 ---
-id: m4-u05-l02
+id: lab2-u05-l02
 title: 실습 5-1 · 점수 파일 사실로 AI 요약 받기
 render: markdown
 source:

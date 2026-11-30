@@ -1,5 +1,5 @@
 ---
-id: m4-u04
+id: lab2-u04
 title: 위험 점수 매기고 오탐 줄이기
 lessons:
 - path: lesson/01/lesson.md
