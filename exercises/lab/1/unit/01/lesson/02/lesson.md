@@ -1,5 +1,5 @@
 ---
-id: m3-u01-l02
+id: lab1-u01-l02
 title: 실습 1-1 · 사용자 파일과 역할 파일 만들기
 render: markdown
 source:

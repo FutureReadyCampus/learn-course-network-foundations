@@ -1,5 +1,5 @@
 ---
-id: m3-u03-l05
+id: lab1-u03-l05
 title: 응용 3-1 · 규칙으로 필요 없어진 권한 찾기
 render: markdown
 source:

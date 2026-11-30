@@ -1,5 +1,5 @@
 ---
-id: m3-u05-l02
+id: lab1-u05-l02
 title: 실습 5-1 · 점검 체크리스트로 어긋난 곳 찾기
 render: markdown
 source:

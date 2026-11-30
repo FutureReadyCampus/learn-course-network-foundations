@@ -1,5 +1,5 @@
 ---
-id: m3-u01-l10
+id: lab1-u01-l10
 title: 응용 1-5 · assert 테스트 네 가지 만들기
 render: markdown
 source:

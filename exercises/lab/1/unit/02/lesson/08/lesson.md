@@ -1,5 +1,5 @@
 ---
-id: m3-u02-l08
+id: lab1-u02-l08
 title: 응용 2-3 · 요청 이력 저장과 상태별 건수
 render: markdown
 source:

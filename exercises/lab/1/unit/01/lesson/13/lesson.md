@@ -1,5 +1,5 @@
 ---
-id: m3-u01-l13
+id: lab1-u01-l13
 title: 이전 글쓰기 안내
 render: markdown
 ---

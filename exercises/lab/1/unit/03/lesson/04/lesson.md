@@ -1,5 +1,5 @@
 ---
-id: m3-u03-l04
+id: lab1-u03-l04
 title: 실습 3-2 · 90일 넘게 안 쓴 권한 찾기
 render: markdown
 source:

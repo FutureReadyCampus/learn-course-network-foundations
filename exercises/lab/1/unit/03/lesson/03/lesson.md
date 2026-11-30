@@ -1,5 +1,5 @@
 ---
-id: m3-u03-l03
+id: lab1-u03-l03
 title: 핵심 실습 점검 함수 준비
 render: markdown
 ---

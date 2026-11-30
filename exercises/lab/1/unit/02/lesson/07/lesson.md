@@ -1,5 +1,5 @@
 ---
-id: m3-u02-l07
+id: lab1-u02-l07
 title: 응용 2-2 · 처리 기한 넘긴 요청 찾기(SLA)
 render: markdown
 source:

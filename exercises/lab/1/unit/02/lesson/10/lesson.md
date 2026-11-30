@@ -1,5 +1,5 @@
 ---
-id: m3-u02-l10
+id: lab1-u02-l10
 title: 이전 기록 안내
 render: markdown
 ---
