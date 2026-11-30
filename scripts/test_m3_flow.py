@@ -40,12 +40,12 @@ class M3FlowTest(unittest.TestCase):
 
 class ExerciseDebriefTest(unittest.TestCase):
     def test_recap_and_answer_can_share_a_page_or_appear_separately(self):
-        module_root = ROOT.parents[2] / "module"
+        lab_root = ROOT.parents[1]
         for module, unit, lesson, recap_page, answer_page in [
             ("3", "01", "02", 8, 7), ("4", "04", "04", 5, 6), ("5", "01", "02", 9, 9)
         ]:
             with self.subTest(module=module):
-                path = (ROOT if module == "3" else ROOT.parents[1] / "2/unit" if module == "4" else module_root / module / "unit") / unit / "lesson" / lesson / "lesson.md"
+                path = lab_root / str(int(module) - 2) / "unit" / unit / "lesson" / lesson / "lesson.md"
                 pages = markdown_pages(path)
                 recap = pages[recap_page - 1]["html"]
                 answer = pages[answer_page - 1]["html"]
