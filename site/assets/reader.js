@@ -673,38 +673,45 @@
     nextPage.addEventListener("click", goNext);
     navFooter.append(prevPage);
     const disclosure = prose.querySelector("details.exercise-answer");
+    const writingExample = prose.querySelector(".writing-example");
+    const answerLabel = writingExample ? "예시 답안" : "정답";
     let explanation;
     if (disclosure) {
       explanation = document.createElement("section");
       explanation.className = "exercise-answer";
-      explanation.id = "current-exercise-answer";
       explanation.hidden = true;
       const title = document.createElement("h2");
-      title.textContent = "정답과 해설";
-      disclosure.querySelector("summary").replaceWith(title);
+      const summary = disclosure.querySelector("summary");
+      title.textContent = summary.textContent.replace(/ 보기$/, "");
+      summary.replaceWith(title);
       explanation.append(...disclosure.childNodes);
       disclosure.replaceWith(explanation);
     }
     const lines = [...prose.querySelectorAll("pre code [data-answer-line]")];
-    if (explanation || lines.length) {
+    const panels = [explanation, writingExample].filter(Boolean);
+    if (panels.length || lines.length) {
       const answerToggle = document.createElement("button");
       answerToggle.type = "button";
       answerToggle.className = "page-answer-toggle";
       const codeBoxes = [...new Set(lines.map(line => line.closest("code")))];
       const controlled = codeBoxes.map((code, index) => code.id = "exercise-answer-code-" + index);
-      if (explanation) controlled.push(explanation.id);
+      panels.forEach(panel => {
+        panel.id = panel === writingExample ? "current-writing-example" : "current-exercise-answer";
+        controlled.push(panel.id);
+      });
       answerToggle.setAttribute("aria-controls", controlled.join(" "));
       answerToggle.setAttribute("aria-expanded", "false");
-      answerToggle.textContent = "정답 보기";
+      answerToggle.textContent = `${answerLabel} 보기`;
       const original = lines.map(line => line.textContent);
       answerToggle.addEventListener("click", () => {
         const open = answerToggle.getAttribute("aria-expanded") === "false";
         lines.forEach((line, index) => { line.textContent = open ? line.dataset.answerLine : original[index]; });
-        if (explanation) explanation.hidden = !open;
+        panels.forEach(panel => { panel.hidden = !open; });
         answerToggle.setAttribute("aria-expanded", String(open));
-        answerToggle.textContent = open ? "정답 닫기" : "정답 보기";
+        answerToggle.textContent = `${answerLabel} ${open ? "닫기" : "보기"}`;
         if (open) {
-          const first = lines[0] || explanation;
+          const debrief = explanation && prose.querySelector(".practice-debrief");
+          const first = debrief || lines[0] || panels[0];
           first.tabIndex = -1;
           first.focus({ preventScroll: true });
           first.scrollIntoView({ block: "start" });

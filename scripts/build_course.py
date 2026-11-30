@@ -586,6 +586,7 @@ def markdown_pages(path: Path, lesson_meta: dict | None = None, *, preview_answe
         source = source.replace("<!-- preview-answer: ", "<!-- answer: ")
     else:
         source = re.sub(r"(?m)^<!-- preview-answer: [^\n]+ -->\n", "", source)
+    debrief = re.search(r'<section class="practice-debrief">.*?</section>', source, re.S)
     sections, fenced = [], False
     for line in source.split("\n"):
         fenced ^= line.startswith("```")
@@ -635,11 +636,25 @@ def markdown_pages(path: Path, lesson_meta: dict | None = None, *, preview_answe
                     raise ValueError(f"Included checklist cannot be combined: {source}")
                 checklist = included_checklist
             if kind == "answer":
-                return f'<details class="exercise-answer"><summary>정답과 해설 보기</summary>{html}</details>'
+                label = "정답과 해설"
+                if debrief:
+                    label = "코드와 실행 결과"
+                    if debrief.group() not in text:
+                        label = "문제 해결 과정"
+                        html = md.render(debrief.group()) + "<h3>코드와 실행 결과</h3>" + html
+                return f'<details class="exercise-answer"><summary>{label} 보기</summary>{html}</details>'
             return html
 
         text = re.sub(r"(?m)^<!-- (answer|page): (\d{2})\|(.*?) -->$", included_page, text)
-        page = {"title": title, "paragraphs": [], "html": figure(i) + inline_figures(iconize(md.render(expand_includes(text)))), "terms": [], "questions": []}
+        illustration = figure(i)
+        if "<!-- page-figure -->" in text:
+            text = text.replace("<!-- page-figure -->", illustration)
+            illustration = ""
+        html = illustration + inline_figures(iconize(md.render(expand_includes(text))))
+        if not preview_answers:
+            # Some exercise boxes embed answer attributes directly in HTML.
+            html = re.sub(r' data-answer-line="[^"]*"', "", html)
+        page = {"title": title, "paragraphs": [], "html": html, "terms": [], "questions": []}
         if checklist:
             page["checklist"] = checklist
         if i in videos:

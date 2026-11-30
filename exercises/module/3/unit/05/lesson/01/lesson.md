@@ -11,46 +11,65 @@ source:
 
 # 시작하기
 
-## Unit 5에서 할 일: 점검, 집계, 총정리
+## 목표와 오늘의 계획
 
-M3 Unit 4까지 권한을 점검하고, 회수하고, 요청마다 조건을 확인하는 서버를 만들었습니다. 이번 Unit에서는 그 결과가 **잘 지켜지고 있는지 매주 같은 기준으로 확인하고 한 장으로 보고**합니다. Module 3의 마지막 Unit입니다.
+핵심 실습 전에 [블로그 초안 준비](__SITE__/exercises/module/3/unit/5/lesson/7/page/1)에서 이번 유닛의 글 파일을 엽니다.
 
-- **실습 5-1**: 퇴사자, 만료된 예외, 부서와 역할이 맞는지, 세 가지를 **점검 체크리스트**로 살펴 통과와 실패를 가립니다.
-- **응용 5-1**: 서버가 남기는 **요청 로그**를 모아 허용과 거부 건수, 거부율, 거부 사유를 구하고 **경고 기준**과 비교합니다. 그다음 실습 5-1 점검 결과와 합쳐 **주간 보고서** 파일을 만듭니다.
-- **실습 5-2**: **Module 3 총정리.** 새로 배우는 것 없이, 상황 8개마다 원인과 고치는 방법을 내 말로 정리합니다.
+Unit 5는 Lab 1 「접근 권한 관리」의 마지막 단계인 **결과 보고하기**입니다. 지금까지 권한을 정하고(Unit 1), 요청서로 주고(Unit 2), 안 쓰는 권한을 점검하고(Unit 3), 계획과 승인을 거쳐 거두었습니다(Unit 4). 이번 Unit에서는 그 결과가 **잘 지켜지고 있는지 매주 같은 기준으로 확인하고, 한 장짜리 주간 보고서로** 남깁니다. 주간 보고서는 일주일 동안 있었던 일을 숫자와 함께 한 장에 정리해, 책임자가 읽고 무엇을 처리할지 정하게 돕는 글입니다. 그리고 Lab 1 전체를 상황별로 되짚어 정리합니다.
 
-핵심 실습은 실습 5-1과 실습 5-2입니다. 응용 5-1은 선택 과제입니다. 핵심 실습을 마친 뒤, Module 3에서 실제로 고민하고 확인한 과정을 GitHub 블로그 글로 남깁니다. 다음 Unit부터는 Module 4(이상탐지)를 시작합니다.
+<h2>오늘의 계획 (약 2시간 40분)</h2>
 
-이번 Unit의 핵심 실습은 이전 Unit의 파일을 불러오지 않습니다. 점검할 데이터, 경고 기준, 일주일 치 샘플 로그를 아래에서 새 파일로 만듭니다. 이전 Unit을 건너뛰었어도 진행할 수 있습니다.
+| 단계 | 시간 | 할 일 |
+|---|---|---|
+| 시작 | 15분 | 이 레슨을 읽고 데이터 파일 세 개 만들기 |
+| 핵심 실습 | 약 110분 | 블로그 초안 준비 → 실습 5-1 → 주간 보고서 생성 → 실습 5-2 |
+| 블로그 초안 준비 | 10분 | 글 파일 열기 |
+| 글쓰기 | 20분 | 「고민하고 공유하기」에서 고민하고 공유하기 |
 
-- 샘플 로그(`week_log.jsonl`)는 M3 Unit 4에서 서버가 남긴 `server_log.jsonl` 과 **같은 모양**입니다.
-  - M3 Unit 4의 로그는 8줄뿐이라 일주일 치로 쓰기에 모자라서, 같은 모양으로 40줄을 만든 샘플을 씁니다.
+
+<h2>오늘 만들 것 세 가지</h2>
+
+| 레슨 | 만들 것 | 하는 일 |
+|---|---|---|
+| 실습 5-1 | `checklist.py` 의 빈칸 세 곳(① ~ ③) | 퇴사자 계정 · 만료 예외 · 부서와 역할, 세 가지 점검 |
+| 주간 보고서 생성 | `log_summary.py` · `weekly_report.py` · `weekly_run.py` 준비 | 점검 결과와 일주일 치 로그를 합쳐 주간 보고서 파일 만들기 |
+| 실습 5-2 | **Lab 1 총정리** | 새로 배우는 것 없이, Lab 1에서 다룬 상황 8개 가운데 3 ~ 8번에서 2개 이상을 골라 원인과 고치는 방법을 내 말로 쓰기 |
+
+**응용 5-1은 여유가 되면 해 보세요.** 핵심 실습 두 개와 블로그 기록을 마치고 시간이 남을 때, 주간 보고서 생성에 쓰인 `log_summary.py` 를 빈칸이 있는 골격으로 바꿔 직접 씁니다. 응용을 하지 않아도 완성 코드로 주간 보고서를 만들 수 있고, Lab 2를 따라가는 데도 문제가 없습니다.
+
+**이번 Unit의 파일은 앞 Unit 파일을 불러오지 않습니다.** 필요한 데이터 세 개(점검할 데이터, 경고 기준, 일주일 치 샘플 로그)는 다음 페이지에서 붙여 넣습니다. 그래서 앞 Unit을 다 하지 못했어도 이번 Unit을 따라올 수 있습니다.
+
+- 로그는 서버가 요청을 받을 때마다 「언제 · 누가 · 무엇을 · 허용됐나」를 한 줄씩 적어 두는 기록입니다. 건물 출입 명부와 비슷합니다.
+- 샘플 로그 `week_log.jsonl` 은 응용 4-3의 판정 서버가 남기는 `server_log.jsonl` 과 **같은 모양**입니다. 응용 4-3을 하지 않았어도 괜찮습니다.
+  - 그 로그는 몇 줄뿐이라 일주일 치로 쓰기에 모자라서, 같은 모양으로 40줄을 만든 샘플을 씁니다.
   - 2026-10-26부터 2026-11-01까지 일주일 동안 서버가 받은 요청이라고 생각하고 읽습니다.
+- 깃허브에는 「고민하고 공유하기」 마지막 쪽 「공개 전 점검」에서 글을 올릴 때 함께 올립니다. `access_control` 폴더도 같은 저장소라 글을 올릴 때 코드도 함께 올라갑니다.
 
-## 폴더 열고 Module 3 파일 확인하기
+## 폴더 열고 데이터 파일 만들기
 
-1. **[VS Code]** 왼쪽 목록의 `access_control` 폴더를 오른쪽 클릭 › **Open in Integrated Terminal** 로 터미널을 엽니다.
-2. **[터미널]** 위치를 확인합니다. 결과가 `…/security-agent-toolkit/access_control` 로 끝나야 합니다.
+이번 Unit의 작업 폴더는 `network-study-notes/access_control` 입니다. VS Code 로 저장소 폴더 `network-study-notes` 를 열고, 이 페이지의 파일은 모두 그 안의 `access_control` 폴더(또는 그 안의 `config` 폴더)에 만듭니다.
+
+1. **[VS Code]** 왼쪽 목록의 `access_control` 폴더를 오른쪽 클릭 › **Open in Integrated Terminal** 로 터미널을 엽니다. 터미널 오른쪽 위 이름 칸이 **bash** 인지 봅니다. 아니면(예: powershell) `+` 옆의 **∨** 를 눌러 **Git Bash** 를 고르고, 새로 열린 터미널에서 `cd access_control` 을 칩니다(새 터미널은 저장소 맨 위 폴더 `network-study-notes` 에서 열립니다). 이번 Unit의 명령(`pwd` · `ls` · `grep`)은 모두 Git Bash 기준입니다.
+2. **[터미널]** 위치를 확인합니다. 결과가 `…/network-study-notes/access_control` 로 끝나야 합니다.
    ```bash
    pwd
    ls
    ls config
    python --version
    ```
-   - 맥북은 `python` 을 `python3` 로 바꿔 칩니다. `config` 폴더가 없어서 `ls config` 가 오류를 내도 괜찮습니다(이번 Unit에서 쓸 json 파일은 5번에서 만듭니다).
-3. **파일은 이렇게 만듭니다.** 파일 이름이 안내되면 VS Code에서 새 파일을 만들고, 아래 코드 상자 내용을 붙여 넣습니다:
+   - `config` 폴더가 없어서 `ls config` 가 오류를 내도 괜찮습니다(이번 Unit에서 쓸 json 파일은 5번에서 만듭니다).
+3. **파일은 이렇게 만듭니다.** 이번 Unit에서 쓸 각 파일은 안내된 폴더에 직접 만들고, 코드가 필요한 파일은 해당 코드 상자에서 내용을 복사해 넣습니다. 「`파일이름` 파일을 만들어 아래 내용을 붙여 넣습니다」라고 하면:
    1. **[VS Code]** 왼쪽 목록에서 알려 준 폴더를 오른쪽 클릭 › **New File** 을 누르고, 알려 준 **파일 이름을 그대로** 적고 Enter 를 칩니다.
-   2. 코드 상자의 복사 버튼으로 내용을 복사해 새 파일에 붙여 넣고, `Ctrl + S`(맥북은 `Cmd + S`)로 저장합니다.
-   - 실습 출력과 상황 분석 답은 핵심 실습 뒤 「실습 결과와 문제 해결 과정을 기록하기」 Lesson에서 `report_u5.md`에 모읍니다. 블로그 글은 같은 Lesson의 마지막 절에서 작성합니다.
-4. 문제는 **할 일 → 순서**대로 하고, `[창 이름]` 이 지금 쓸 창입니다. 코드를 채울 때는 주석이 말하는 일을 하면 몇 줄이든 맞고, 막히면 각 실습 바로 뒤의 「정답과 해설 보기」를 엽니다.
+   2. 코드 상자의 복사 버튼으로 내용을 복사해 방금 만든 그 파일에 붙여 넣고, `Ctrl + S` 로 저장합니다.
+   - 핵심 실습 전에 [블로그 초안 준비](__SITE__/exercises/module/3/unit/5/lesson/7/page/1)에서 이번 유닛의 글 파일을 엽니다.
+4. 문제는 **할 일 → 순서**대로 하고, `[창 이름]` 이 지금 쓸 창입니다. 코드는 `# ←` 가 있는 번호 빈칸(① · ② …)만 한 줄씩 채우고, 막히면 빈칸마다 있는 힌트를 본 뒤 이 Unit 뒤쪽의 각 실습 바로 하단 바의 ‘정답 보기’를 봅니다.
 5. **[VS Code]** 이번 Unit에서 쓸 데이터 파일 세 개를 만들어 아래 내용을 그대로 붙여 넣습니다. `access_control` 폴더를 오른쪽 클릭 › **New File** 을 누르고, 아래 굵은 글씨의 **파일 이름을 그대로** 적습니다. `config/week_state.json` 처럼 `config/` 가 붙은 이름을 적으면 `config` 폴더 안에 만들어집니다(`config` 폴더가 없으면 함께 만들어집니다).
 
 <h2><code>config/week_state.json</code></h2>
 
-점검할 데이터입니다. 사용자 여섯 명 · 역할별 부서 · 예외 네 개가 들어 있습니다.
+점검할 데이터입니다. 사용자 여섯 명 · 역할별 부서 · 예외 네 개가 들어 있습니다. `access_control` 폴더 안의 `config` 폴더에 `week_state.json` 으로 만들어집니다.
 
-```json
-{
+<pre class="copyable"><code>{
   "users": {
     "seoyeon": {"dept": "영업", "role": "sales", "employed": true},
     "junho": {"dept": "영업", "role": "finance", "employed": true},
@@ -73,22 +92,20 @@ M3 Unit 4까지 권한을 점검하고, 회수하고, 요청마다 조건을 확
     {"id": 8, "user": "gaeun", "permission": "SETTLE:QUERY", "expires": "2026-11-13 12:00"}
   ]
 }
-```
+</code></pre>
 
 <h2><code>config/alert.json</code></h2>
 
-경고 기준입니다. 거부율이 0.3(30%) 이상이면 경고이고, 사용자 한 명이 4번 이상 거부되면 눈여겨봅니다.
+경고 기준입니다. 거부율은 전체 요청 가운데 거부된 요청의 비율입니다. 거부율이 0.3(30%) 이상이면 경고이고, 사용자 한 명이 4번 이상 거부되면 눈여겨봅니다. `access_control` 폴더 안의 `config` 폴더에 `alert.json` 으로 만들어집니다.
 
-```json
-{"deny_rate_limit": 0.3, "user_denied_limit": 4}
-```
+<pre class="copyable"><code>{"deny_rate_limit": 0.3, "user_denied_limit": 4}
+</code></pre>
 
 <h2><code>week_log.jsonl</code></h2>
 
-일주일 치 샘플 로그입니다. 한 줄이 요청 한 개이고 JSON 한 줄입니다. `access_control` 폴더 바로 아래에 만듭니다.
+일주일 치 샘플 로그입니다. 한 줄이 요청 한 개이고 JSON 한 줄입니다. 이름 끝의 `.jsonl` 은 이렇게 한 줄에 JSON 한 건씩 적은 파일이라는 뜻입니다(JSON Lines · 제이슨 라인즈). `access_control` 폴더 바로 아래에 만듭니다.
 
-```
-{"time": "2026-10-26T09:10", "user": "seoyeon", "permission": "SALES:QUERY", "network": "office", "allowed": true, "reason": "역할 권한"}
+<pre class="copyable"><code>{"time": "2026-10-26T09:10", "user": "seoyeon", "permission": "SALES:QUERY", "network": "office", "allowed": true, "reason": "역할 권한"}
 {"time": "2026-10-26T09:40", "user": "seoyeon", "permission": "SALES:CHANGE", "network": "office", "allowed": true, "reason": "역할 권한"}
 {"time": "2026-10-26T10:05", "user": "junho", "permission": "SETTLE:QUERY", "network": "vpn", "allowed": true, "reason": "역할 권한"}
 {"time": "2026-10-26T10:30", "user": "gaeun", "permission": "ACCOUNT:CHANGE", "network": "office", "allowed": true, "reason": "역할 권한"}
@@ -128,30 +145,49 @@ M3 Unit 4까지 권한을 점검하고, 회수하고, 요청마다 조건을 확
 {"time": "2026-10-31T19:50", "user": "junho", "permission": "SETTLE:QUERY", "network": "vpn", "allowed": true, "reason": "역할 권한"}
 {"time": "2026-11-01T09:30", "user": "seoyeon", "permission": "SALES:QUERY", "network": "office", "allowed": true, "reason": "역할 권한"}
 {"time": "2026-11-01T10:10", "user": "gaeun", "permission": "ACCOUNT:CHANGE", "network": "vpn", "allowed": false, "reason": "허용되지 않은 접속 위치"}
-```
+</code></pre>
 
-7. **[터미널]** 세 파일이 정상인지 확인합니다. `pwd` 결과가 `access_control` 로 끝나야 합니다(맥북은 `python3`).
+<!-- checklist -->
+- [ ] `access_control` 폴더 안의 `config` 폴더에 `week_state.json` 을 만들고 내용을 붙여 넣은 뒤 저장했다
+- [ ] `access_control` 폴더 안의 `config` 폴더에 `alert.json` 을 만들고 내용을 붙여 넣은 뒤 저장했다
+- [ ] `access_control` 폴더 바로 아래에 `week_log.jsonl` 을 만들고 40줄을 붙여 넣은 뒤 저장했다
+<!-- /checklist -->
+
+6. **[터미널]** 세 파일이 정상인지 확인합니다. `pwd` 결과가 `access_control` 로 끝나야 합니다.
    ```bash
    python -m json.tool config/week_state.json
    python -m json.tool config/alert.json
-   python - <<'PYTHON'
+   python - <<'PY
 from pathlib import Path
 
-line_count = len(Path("week_log.jsonl").read_text(encoding="utf-8").splitlines())
-print(line_count)
-PYTHON
+lines = Path("week_log.jsonl").read_text(encoding="utf-8").splitlines()
+print(len(lines))
+PY
    ```
-   - 앞의 두 명령은 내용이 다시 출력되면 정상입니다(한글이 `\uc601…` 로 보여도 정상). 마지막은 `40` 이 나와야 합니다. 다르면 줄이 빠졌거나 빈 줄이 끼어든 것이니 위 내용과 비교해 다시 셉니다.
+   - 앞의 두 명령은 내용이 다시 출력되면 정상입니다(한글이 `\uc601…` 로 보여도 정상).
+   - 이 짧은 Python 블록은 `week_log.jsonl` 의 줄 수를 셉니다. 마지막은 `40` 이 나와야 합니다. 다르면 줄이 빠졌거나 빈 줄이 끼어든 것이니 위 내용과 비교해 다시 셉니다.
+
+**확인** — 앞의 두 명령이 내용을 다시 출력하고 마지막 명령이 `40` 을 내면 성공입니다. 안 나오면 다음 페이지 「오류가 나면」의 표에서 오류 이름을 찾습니다.
+
+<!-- checklist -->
+- [ ] `access_control` 폴더의 터미널에서 확인 명령 세 개를 실행해 마지막에 `40` 이 나왔다
+<!-- /checklist -->
 
 ## 오류가 나면
 
-- 먼저 `pwd` 가 `access_control` 로 끝나는지, `ls` 로 파일 이름이 문서와 같은지 봅니다.
-  - `ModuleNotFoundError` · `FileNotFoundError`: 위치나 파일 이름이 틀렸습니다.
-  - `JSONDecodeError`: 붙여 넣다가 쉼표나 괄호가 빠졌습니다. `python -m json.tool 파일이름` 으로 어느 줄인지 봅니다.
-  - `IndentationError` · `NameError`: 직접 쓴 줄의 들여쓰기가 틀렸거나 빠뜨린 줄이 있습니다.
-- AI 에게 물을 때는 운영체제와 터미널(예: Windows Git Bash), 친 명령 한 줄, 오류 전체를 함께 붙여 넣습니다. `.env` 내용이나 API 키가 보이면 지우고 붙여 넣습니다.
-- AI 가 알려 준 명령은 뜻을 읽고 치고, `rm` · `del` 처럼 지우는 명령은 뜻을 되물은 뒤에 칩니다. 풀리지 않으면 `report_u5.md`의 해당 질문에 「모름 — 막힌 곳: …」이라고 적고 넘어갑니다.
+먼저 `pwd` 가 `access_control` 로 끝나는지, `ls` 로 파일 이름이 문서와 같은지 봅니다.
 
-> 실행은 VS Code 의 ▶ 단추가 아니라 **터미널**에서 합니다(맥북은 `python3`). **M3 Unit 4까지 만든 파일은 고치지 않습니다.** 이번 Unit에서 필요한 데이터는 이 페이지에서 새로 만들고, 코드는 핵심 Lesson에서 작성합니다.
+| 오류 | 원인 | 확인할 곳 |
+|---|---|---|
+| `ModuleNotFoundError` · `FileNotFoundError` | 위치나 파일 이름이 틀림 | `pwd` · `ls` 결과 |
+| `JSONDecodeError` | 붙여 넣다가 쉼표나 괄호가 빠짐 | `python -m json.tool 파일이름` 으로 어느 줄인지 봄 |
+| `IndentationError` · `NameError` | 들여쓰기가 틀렸거나 빠뜨린 줄이 있음 | 직접 쓴 줄 |
+
+`week_log.jsonl` 은 JSON 이 여러 줄이라 `python -m json.tool` 이 늘 오류를 내니, 위 내용과 한 줄씩 비교합니다.
+
+- AI 에게 물을 때는 운영체제와 터미널(예: Windows Git Bash), 친 명령 한 줄, 오류 전체를 함께 붙여 넣습니다. `.env` 내용이나 API 키가 보이면 지우고 붙여 넣습니다.
+- AI 가 알려 준 명령은 뜻을 읽고 치고, `rm` · `del` 처럼 지우는 명령은 뜻을 되물은 뒤에 칩니다. 풀리지 않으면 초안에 「모름 — 막힌 곳: …」 이라고 쓰고 넘어갑니다.
+
+> 실행은 VS Code 의 ▶ 단추가 아니라 **터미널**에서 합니다. 앞 Unit에서 만든 파일은 고치지 않습니다. 이번 Unit에서 만드는 파일은 모두 새 파일입니다.
 
 ---

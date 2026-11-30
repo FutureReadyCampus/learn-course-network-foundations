@@ -256,16 +256,17 @@ JSON 을 쓸 때 지킬 규칙입니다.
    | 재직 | 재직 중 | `"employed": true` (퇴사면 `false`) |
 
    이 세 칸을 한 줄로 합치면 아래와 같습니다. `{` 는 파일 맨 위에 한 번 쓰는 시작 표시입니다. 이름 뒤의 `{"role": …, "employed": …}` 는 그 사람의 정보 두 가지를 묶은 것입니다.
-   ```json exercise
-   {
-     "seoyeon": {"role": "sales", "employed": true},
-   #|   "junho": {"role": "finance", "employed": true},
-   #|   "gaeun": {"role": "account_admin", "employed": true},
-   #|   "dami": {"role": "sales", "employed": false},
-   #|   "batch-night": {"role": "batch", "employed": true},
-   #|   "tester": {"role": "intern", "employed": true}
-   #| }
-   ```
+
+   <pre><code class="language-json">{
+     &quot;seoyeon&quot;: {&quot;role&quot;: &quot;sales&quot;, &quot;employed&quot;: true},<span data-answer-line="
+     &quot;junho&quot;: {&quot;role&quot;: &quot;finance&quot;, &quot;employed&quot;: true},
+     &quot;gaeun&quot;: {&quot;role&quot;: &quot;account_admin&quot;, &quot;employed&quot;: true},
+     &quot;dami&quot;: {&quot;role&quot;: &quot;sales&quot;, &quot;employed&quot;: false},
+     &quot;batch-night&quot;: {&quot;role&quot;: &quot;batch&quot;, &quot;employed&quot;: true},
+     &quot;tester&quot;: {&quot;role&quot;: &quot;intern&quot;, &quot;employed&quot;: true}
+   }"></span>
+   </code></pre>
+
    표의 두 번째 줄 `junho` 부터 여섯 번째 줄 `tester` 까지 **다섯 명**을 같은 방법으로 한 줄씩 **직접** 이어서 씁니다. 사용자 이름과 역할은 표의 글자를 그대로 옮기고, 재직 칸만 보고 `true` 와 `false` 를 고릅니다.
    - 줄 끝마다 쉼표를 쓰고, **마지막 사용자 줄 뒤에는 쉼표 없이** 다음 줄에 `}` 를 씁니다(파일 맨 아래 닫는 표시).
    - 표에서 `퇴사` 인 사람만 `"employed": false` 이고, `재직 중` 이면(서비스 계정 `batch-night` 도 포함) `true` 입니다.
@@ -282,16 +283,16 @@ JSON 을 쓸 때 지킬 규칙입니다.
    - `Expecting ',' delimiter: line 4` 처럼 나오면 그 줄 근처의 쉼표 · 따옴표를 봅니다.
 6. **[VS Code]** `access_control` 폴더 안의 `config` 폴더에 `roles.json` 파일을 만듭니다(경로 `config/roles.json`).
    - 같은 방법으로 `config` 폴더를 오른쪽 클릭 › **New File** 로 `roles.json` 을 만들고 아래 내용을 붙여 넣습니다.
-   ```json exercise
-   {
-     "sales": ["SALES:QUERY", "SALES:CHANGE"],
-     "account_admin": ["ACCOUNT:QUERY", "ACCOUNT:CHANGE"]
-   #|=   "account_admin": ["ACCOUNT:QUERY", "ACCOUNT:CHANGE"],
-   #|   "finance": ["SALES:QUERY", "SETTLE:QUERY"],
-   #|   "batch": ["SETTLE:QUERY"],
-   #|   "auditor": ["SALES:QUERY", "SETTLE:QUERY", "ACCOUNT:QUERY"]
+
+   <pre><code class="language-json">{
+     &quot;sales&quot;: [&quot;SALES:QUERY&quot;, &quot;SALES:CHANGE&quot;],
+     &quot;account_admin&quot;: [&quot;ACCOUNT:QUERY&quot;, &quot;ACCOUNT:CHANGE&quot;]<span data-answer-line=",
+     &quot;finance&quot;: [&quot;SALES:QUERY&quot;, &quot;SETTLE:QUERY&quot;],
+     &quot;batch&quot;: [&quot;SETTLE:QUERY&quot;],
+     &quot;auditor&quot;: [&quot;SALES:QUERY&quot;, &quot;SETTLE:QUERY&quot;, &quot;ACCOUNT:QUERY&quot;]"></span>
    }
-   ```
+   </code></pre>
+
    - 위 두 역할은 미리 적어 두었습니다. `"account_admin"` 줄 아래에 1.3 의 매트릭스를 보고 `finance` · `batch` · `auditor` 세 역할을 **직접** 씁니다. 권한은 매트릭스의 ○ 칸을 왼쪽부터 순서대로 씁니다.
    - `"account_admin"` 줄 끝에 쉼표를 추가하고, 새로 쓴 마지막 줄 뒤에는 쉼표를 쓰지 않습니다. 마지막 줄 뒤에 쉼표를 쓰면 JSON 오류가 나서 판정 코드가 파일을 아예 읽지 못합니다.
 
@@ -317,9 +318,29 @@ JSON 을 쓸 때 지킬 규칙입니다.
 
 > **확인** — `python -m json.tool` 로 `users.json` 은 여섯 명, `roles.json` 은 역할 다섯 개가 오류 없이 다시 출력되면 성공입니다. `Expecting …` · `Illegal trailing comma …` 같은 오류가 나오면 그 줄 번호 근처의 쉼표 · 따옴표 · `true` 를 고치고 다시 확인합니다.
 
+
+글감과 연결되는 입력이나 출력 한 줄을 골라 이번 유닛의 블로그 초안에 남깁니다.
+
 <!-- answer: 11|실습 1-1 정답 -->
 
 ## 실습 1-1 정리
+
+<section class="practice-debrief">
+
+영업 담당자 seoyeon은 로그인에 성공했습니다. 그렇다면 정산 내역까지 열어도 될까요? 로그인 정보만으로는 이 질문에 답할 수 없습니다.
+
+사람에게 역할을 연결한 뒤, 그 역할에 허용된 작업을 표에서 찾았습니다. seoyeon의 역할인 `sales`에는 영업 조회는 있지만 정산 조회는 없습니다. 두 JSON 파일이 문법 검사를 통과해도 이 차이가 표와 일치하는지까지 확인해야 합니다.
+
+**더 생각해 보기**
+
+내일 seoyeon이 재무팀으로 옮긴다면 어느 파일의 어느 값만 바꾸면 될까요?
+
+</section>
+
+<details>
+<summary>사용한 코드와 용어 찾아보기</summary>
+
+<!-- page-figure -->
 
 | 하려는 일 | 말 · 명령 |
 |---|---|
@@ -329,6 +350,7 @@ JSON 을 쓸 때 지킬 규칙입니다.
 | 누가 무엇을 해도 되나 한눈에 | 권한 매트릭스, ○ 가 없으면 기본 거부 |
 | JSON 파일 확인 | `python -m json.tool config/users.json` · `python -m json.tool config/roles.json` |
 
-> **확인** — 위 표의 왼쪽 칸만 보고 오른쪽 말을 떠올릴 수 있으면 성공입니다. 막히는 줄은 그 절(1.1 ~ 1.4)로 돌아가 봅니다.
+</details>
+
 
 ---

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img">
-<title>질문을 읽고 쓸 내용대로 답을 쓰며, 글 한 편은 다음 레슨 「오늘의 글 쓰기」에서 쓴다</title>
+<title>질문을 읽고 쓸 내용대로 답을 쓰며, 글 한 편은 다음 레슨 「고민하고 공유하기」에서 쓴다</title>
 <desc>위쪽은 질문 하나를 채우는 순서(질문 읽기, 쓸 내용 확인, 답: 뒤에 근거와 함께 쓰기)입니다. 아래쪽은 이유를 묻는 질문과 답을 못 찾은 질문을 적는 법이고, 글쓰기는 다음 레슨에서 합니다.</desc>
 <defs><marker id="a-p02" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666660"/></marker></defs>
 <g font-family="Pretendard, 'Noto Sans KR', -apple-system, 'Segoe UI', sans-serif" fill="#292929">
@@ -25,6 +25,6 @@
 <text x="382" y="244" font-size="14">비워 두지 않고</text>
 <text x="382" y="266" font-size="14">「모름 — 막힌 곳: …」 으로 적기</text>
 <rect x="24" y="300" width="672" height="44" rx="8" fill="#ffffff" stroke="#666660" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="360" y="328" font-size="15" text-anchor="middle">글 한 편은 다음 레슨 「오늘의 글 쓰기」에서 씁니다</text>
+<text x="360" y="328" font-size="15" text-anchor="middle">글 한 편은 다음 레슨 「고민하고 공유하기」에서 씁니다</text>
 </g>
 </svg>

@@ -259,6 +259,8 @@ button { color: inherit; }
 }
 .exercise-headings .exercise-answer:not([hidden]) { border-inline-start: 4px solid #167054; background: #edf8f3; color: #193e32; }
 .exercise-headings .exercise-answer > h2:first-child { color: #165d47; }
+.exercise-headings .writing-example:not([hidden]) { border-inline-start-color: #694193; background: #f5effa; color: #35253f; }
+.exercise-headings .writing-example > h2:first-child { color: #59347c; }
 .page-nav .page-answer-toggle[aria-expanded="true"] { background: #165d47; border-color: #165d47; color: white; }
 
 .exercise-headings:has(.page-answer-toggle[aria-expanded="true"]) [data-answer-line] {
