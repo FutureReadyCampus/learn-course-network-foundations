@@ -7,16 +7,16 @@ course:
 units:
 - id: m4-u01
   title: 로그를 같은 모양으로 맞추기
-  path: exercises/module/4/unit/01/unit.md
+  path: exercises/lab/2/unit/01/unit.md
 - id: m4-u02
   title: 판다스로 세고 기준 정하기
-  path: exercises/module/4/unit/02/unit.md
+  path: exercises/lab/2/unit/02/unit.md
 - id: m4-u03
   title: 요청 급증과 반복 거절 찾기
-  path: exercises/module/4/unit/03/unit.md
+  path: exercises/lab/2/unit/03/unit.md
 - id: m4-u04
   title: 위험 점수 매기고 오탐 줄이기
-  path: exercises/module/4/unit/04/unit.md
+  path: exercises/lab/2/unit/04/unit.md
 - id: m4-u05
   title: AI 요약과 총정리
-  path: exercises/module/4/unit/05/unit.md
+  path: exercises/lab/2/unit/05/unit.md

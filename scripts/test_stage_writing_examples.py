@@ -12,7 +12,7 @@ class StageWritingExampleTest(unittest.TestCase):
     def test_one_stage_only_example_per_unit(self):
         for module in (4, 5):
             with self.subTest(module=module):
-                folder = ROOT / "exercises/module" / str(module)
+                folder = ROOT / ("exercises/lab/2" if module == 4 else "exercises/module/5")
                 learner = build(course_file=folder / "course.yaml")
                 stage = copy.deepcopy(learner)
                 source = folder / "stage-writing-examples.yaml"
