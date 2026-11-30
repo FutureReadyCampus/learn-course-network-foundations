@@ -14,7 +14,7 @@ Security Automation Labs는 위 세 질문을 따라 보안 업무를 직접 구
 
 **예상 읽기 시간 약 10분**
 
-[네트워크 기초 시작하기](https://futurereadycampus.github.io/learn-course-network-foundations/) · [Lab 1 시작하기](https://futurereadycampus.github.io/learn-course-network-foundations/exercises/module/3/unit/1/lesson/1/page/1) · [Lab 2 시작하기](https://futurereadycampus.github.io/learn-course-network-foundations/exercises/module/4/unit/1/lesson/1/page/1) · [Lab 3 시작하기](https://futurereadycampus.github.io/learn-course-network-foundations/exercises/module/5/unit/1/lesson/1/page/1)
+[네트워크 기초 시작하기](https://futurereadycampus.github.io/learn-network-security/) · [Lab 1 시작하기](https://futurereadycampus.github.io/learn-network-security/exercises/module/3/unit/1/lesson/1/page/1) · [Lab 2 시작하기](https://futurereadycampus.github.io/learn-network-security/exercises/module/4/unit/1/lesson/1/page/1) · [Lab 3 시작하기](https://futurereadycampus.github.io/learn-network-security/exercises/module/5/unit/1/lesson/1/page/1)
 
 위 링크는 검토용 stage 교재입니다. 운영 중인 수업에서는 안내받은 Learn의 교재를 이용하세요.
 
