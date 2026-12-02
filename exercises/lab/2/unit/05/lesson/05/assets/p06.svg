@@ -47,7 +47,7 @@
 <rect x="496" y="305.15" width="212" height="90.7" rx="8" fill="#fbf0dc" stroke="#9a6200" stroke-width="1.5"/>
 <text x="602" y="334.27" font-size="16" text-anchor="middle" fill="#292929" font-weight="700">9. 출력 확인</text>
 <text x="602" y="356.4" font-size="15" text-anchor="middle" fill="#292929">포트와 로그 비교</text>
-<text x="602" y="378.15" font-size="15" text-anchor="middle" fill="#292929">(가) (나) (다)</text>
+<text x="602" y="378.15" font-size="15" text-anchor="middle" fill="#292929">(a) (b) (c)</text>
 <line x1="469" y1="350.5" x2="493" y2="350.5" stroke="#666660" stroke-width="2" marker-end="url(#a-p06)"/>
 </g>
 </svg>

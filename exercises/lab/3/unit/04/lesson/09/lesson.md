@@ -17,7 +17,7 @@ source:
 
 > **오늘 들어온 일**
 >
-> - **상황**: <mark style="background:#e0d4ff">이 Unit 에서 리포트 · 승인 게이트 · 오탐 복구를 따로 구현하고</mark> 하나씩 실행해 출력을 사람이 읽어 검증했습니다(수동 검증). 이 과정에서 정한 Unit 4 평가 기준은 <mark style="background:#ffdcb0">① 근무 데이터가 리포트에 빠짐없이 들어갔는가 ② 위험에 따라 자동 · 승인이 맞게 나뉘는가 ③ 오탐 복구가 신속하고 완전한가</mark>, 세 가지입니다. 오늘 점검 프로그램은 ①을 「티켓 번호와 티켓 없는 조치의 인시던트 번호가 리포트에 들어 있는가」로 판정합니다.
+> - **상황**: <mark style="background:#e0d4ff">이 Unit 에서 리포트 · 승인 게이트 · 오탐 복구를 따로 구현하고</mark> 하나씩 실행해 출력을 사람이 읽어 검증했습니다(수동 검증). 이 과정에서 정한 Unit 4 평가 기준은 <mark style="background:#ffdcb0">(1) 근무 데이터가 리포트에 빠짐없이 들어갔는가 (2) 위험에 따라 자동 · 승인이 맞게 나뉘는가 (3) 오탐 복구가 신속하고 완전한가</mark>, 세 가지입니다. 오늘 점검 프로그램은 (1)을 「티켓 번호와 티켓 없는 조치의 인시던트 번호가 리포트에 들어 있는가」로 판정합니다.
 > - **문제**: 출력을 사람이 읽는 수동 검증만으로는 승인 기준 숫자를 바꾸거나 리포트 틀을 고친 뒤에 <mark style="background:#ffc4d6">무엇이 달라졌는지 놓치기 쉽습니다.</mark> 예를 들어 <mark style="background:#ffdcb0">승인 기준을 3점에서 4점으로 올리면</mark> `REQ-5`(함께 쓰는 IP, 3점)의 결정이 승인 필요에서 「자동」으로 바뀌는데, 출력 8줄을 다시 읽어야 알 수 있습니다. 변경 뒤에는 같은 점검을 다시 실행해 결과를 비교하는 방법이 필요합니다.
 > - **부탁**: 세 기준을 한 번에 검증하는 점검 프로그램을 만들어 주세요. 승인 게이트는 <mark>기대한 결정(기대 결과)을 미리 적어 둔 시험 사례 7개로 검증해 주세요.</mark>
 > - **바뀌는 점**: 실행 한 번으로 점검 목록 `unit09_checklist.md` 5줄이 생성되고, 오늘 샘플에서는 <mark style="background:#bde3ff">세 기준이 모두 「통과」</mark>입니다. 기준을 지키지 못하면 <mark style="background:#ffc4d6">「확인 필요」와 문제 문장</mark>이 나옵니다. 상황과 숫자는 설명을 위한 예시입니다.
@@ -26,9 +26,9 @@ source:
 
 | 기준 | 기대한 결과(미리 적어 둔 것) | 실제 결과 | 불일치로 남기는 것(문제 목록) |
 |---|---|---|---|
-| ① 리포트 반영 | 티켓 번호 7개 + 티켓 없는 조치의 인시던트 번호 1개 | <mark style="background:#e0d4ff">응용 4-3 에서 만드는 `incident_report_20261112.md`</mark> 의 본문 | 리포트에 없는 번호 (1 · 2번) |
-| ② 자동 · 승인 분기 | `gate_cases.json` 의 사례마다 기대한 결정 | <mark style="background:#e0d4ff">실습 4-1 의 `decide_gate`</mark> 의 결정 | 기대와 다른 사례 (3 · 4번) |
-| ③ 오탐 복구 | <mark style="background:#ffdcb0">남은 대상 0개 · 30분 안</mark> · 정탐(진짜 공격) 계정 `dami` 는 잠김 유지 | <mark style="background:#e0d4ff">실습 4-2 의 `handle_false_positive`</mark> 의 결과와 처리 뒤 상태 | 복구 안 된 대상 · 시간 초과(5번) · 잠금이 풀린 정탐 계정(6 · 7번) |
+| (1) 리포트 반영 | 티켓 번호 7개 + 티켓 없는 조치의 인시던트 번호 1개 | <mark style="background:#e0d4ff">응용 4-3 에서 만드는 `incident_report_20261112.md`</mark> 의 본문 | 리포트에 없는 번호 (1 · 2번) |
+| (2) 자동 · 승인 분기 | `gate_cases.json` 의 사례마다 기대한 결정 | <mark style="background:#e0d4ff">실습 4-1 의 `decide_gate`</mark> 의 결정 | 기대와 다른 사례 (3 · 4번) |
+| (3) 오탐 복구 | <mark style="background:#ffdcb0">남은 대상 0개 · 30분 안</mark> · 정탐(진짜 공격) 계정 `dami` 는 잠김 유지 | <mark style="background:#e0d4ff">실습 4-2 의 `handle_false_positive`</mark> 의 결과와 처리 뒤 상태 | 복구 안 된 대상 · 시간 초과(5번) · 잠금이 풀린 정탐 계정(6 · 7번) |
 
 오늘 쓰는 시험 용어는 아래와 같습니다.
 
@@ -243,9 +243,9 @@ for report in load_json("fp_reports.json"):                                     
 #| recovery_problems = check_recovery(results, state, TRUE_POSITIVE_USERS)
 
 checks = [                                                                                  # 강의계획서 Unit 4 평가 기준마다 점검 결과
-    {"title": "① 근무 데이터가 리포트에 빠짐없이 들어갔다", "problems": report_problems},  # 리포트 점검
-    {"title": "② 위험 점수에 따라 자동 · 승인 필요 · 차단 금지가 맞게 나뉜다", "problems": gate_problems},  # 승인 게이트 점검
-    {"title": "③ 오탐 복구가 30분 안에 빠짐없이 끝났고 진짜 공격의 잠금은 그대로다", "problems": recovery_problems},  # 오탐 복구 점검
+    {"title": "(1) 근무 데이터가 리포트에 빠짐없이 들어갔다", "problems": report_problems},  # 리포트 점검
+    {"title": "(2) 위험 점수에 따라 자동 · 승인 필요 · 차단 금지가 맞게 나뉜다", "problems": gate_problems},  # 승인 게이트 점검
+    {"title": "(3) 오탐 복구가 30분 안에 빠짐없이 끝났고 진짜 공격의 잠금은 그대로다", "problems": recovery_problems},  # 오탐 복구 점검
 ]
 print("--- 단계 2: Unit 4 점검 목록")                                                        # 단계 2 시작을 알리는 줄
 lines = ["# Unit 4 마무리 점검 — 2026-11-13(금)", ""]                                        # 점검 문서의 제목과 빈 줄

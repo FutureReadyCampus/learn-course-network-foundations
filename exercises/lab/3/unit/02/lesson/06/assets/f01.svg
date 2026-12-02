@@ -7,9 +7,9 @@
 <rect x="24" y="58" width="180" height="70" rx="10" fill="#f1f1ef" stroke="#dededb" stroke-width="1.5"/>
 <text x="114.0" y="87.8" font-size="15" text-anchor="middle" fill="#292929"><tspan x="114.0" dy="0" font-weight="700">알림 5건</tspan><tspan x="114.0" dy="21">하나씩 꺼냄</tspan></text>
 <rect x="240" y="58" width="200" height="70" rx="10" fill="#e6eefb" stroke="#2f6fd0" stroke-width="1.5"/>
-<text x="340.0" y="87.8" font-size="15" text-anchor="middle" fill="#292929"><tspan x="340.0" dy="0" font-weight="700">① 맥락 붙이기</tspan><tspan x="340.0" dy="21">enrich_incident</tspan></text>
+<text x="340.0" y="87.8" font-size="15" text-anchor="middle" fill="#292929"><tspan x="340.0" dy="0" font-weight="700">(1) 맥락 붙이기</tspan><tspan x="340.0" dy="21">enrich_incident</tspan></text>
 <rect x="476" y="58" width="220" height="70" rx="10" fill="#e6eefb" stroke="#2f6fd0" stroke-width="1.5"/>
-<text x="586.0" y="87.8" font-size="15" text-anchor="middle" fill="#292929"><tspan x="586.0" dy="0" font-weight="700">② 경로 정하기</tspan><tspan x="586.0" dy="21">decide_route</tspan></text>
+<text x="586.0" y="87.8" font-size="15" text-anchor="middle" fill="#292929"><tspan x="586.0" dy="0" font-weight="700">(2) 경로 정하기</tspan><tspan x="586.0" dy="21">decide_route</tspan></text>
 <line x1="204" y1="93" x2="238" y2="93" stroke="#666660" stroke-width="1.8" marker-end="url(#a-f01)"/>
 <line x1="440" y1="93" x2="474" y2="93" stroke="#666660" stroke-width="1.8" marker-end="url(#a-f01)"/>
 <rect x="24" y="192" width="216" height="90" rx="10" fill="#f1f1ef" stroke="#dededb" stroke-width="1.5"/>

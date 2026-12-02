@@ -27,12 +27,12 @@ python exercise3-1_run.py
 
 <h2>채운 코드 (한 예)</h2>
 
-`rollback.py` 의 `should_undo` 에 쓴 ① · ② 입니다.
+`rollback.py` 의 `should_undo` 에 쓴 (1) · (2) 입니다.
 
 ```python
-    # ① record 의 "before" 와 "after" 가 같으면 (if, ==)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (1) record 의 "before" 와 "after" 가 같으면 (if, ==)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
     if record["before"] == record["after"]:             # 조치 전과 후가 같으면
-    # ② False 를 리턴한다 (바뀐 것이 없으니 되돌릴 것도 없다)   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
+    # (2) False 를 리턴한다 (바뀐 것이 없으니 되돌릴 것도 없다)   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
         return False                                    # 바뀐 것이 없으니 되돌리지 않는다
 ```
 
@@ -41,7 +41,7 @@ python exercise3-1_run.py
 <h3>이 실습에서 답할 질문</h3>
 
 - **질문:** 직접 쓰는 곳은 2.1 그림 맨 위 칸, 「`before` 와 `after` 가 같은가?」 검사입니다. 이 두 줄이 「원래 그랬던 것」과 「자동이 바꾼 것」을 가릅니다.
-- **질문:** 3. **[VS Code]** `rollback.py` 의 `# ←` 두 곳(① · ②)을 채웁니다. 2.1 의 그림에서 맨 위 「before 와 after 가 같은가?」 칸을 보고 씁니다. 막히면 아래 「실습 3-1 정리」를 봅니다.
+- **질문:** 3. **[VS Code]** `rollback.py` 의 `# ←` 두 곳((1) · (2))을 채웁니다. 2.1 의 그림에서 맨 위 「before 와 after 가 같은가?」 칸을 보고 씁니다. 막히면 아래 「실습 3-1 정리」를 봅니다.
 
 
 - 채우기 전 출력은 다음과 같습니다(단계 3 에 `junho` 의 `계정 해제` 가 나오고, 단계 5 의 잠긴 계정이 빈 리스트).
@@ -64,7 +64,7 @@ INC-005 198.51.100.90 · IP 해제 · 차단됨 → 차단되지 않음 · 되�
 차단한 IP: []
 ```
 
-- (가) 채운 뒤의 출력은 다음과 같습니다. 단계 5 의 잠긴 계정은 <mark style="background:#bde3ff">**`['junho']`**</mark>, 차단한 IP 는 <mark style="background:#bde3ff">**없음(`[]`)**</mark> 입니다.
+- (a) 채운 뒤의 출력은 다음과 같습니다. 단계 5 의 잠긴 계정은 <mark style="background:#bde3ff">**`['junho']`**</mark>, 차단한 IP 는 <mark style="background:#bde3ff">**없음(`[]`)**</mark> 입니다.
 
 ```
 --- 단계 1: 실습 2-2가 남긴 파일
@@ -83,10 +83,10 @@ INC-005 198.51.100.90 · IP 해제 · 차단됨 → 차단되지 않음 · 되�
 차단한 IP: []
 ```
 
-- (나) 실습 2-2 기록에서 `junho` 의 계정 잠금은 <mark style="background:#bde3ff">`잠김 → 잠김`</mark> 으로, 조치 전부터 잠겨 있던 것이라 `before` 와 `after` 가 같습니다. `before` 와 `after` 가 같으면 `should_undo` 의 ① · ② 가 `False` 를 리턴하므로 해제 대상에서 빠졌습니다.
-  - 채우기 전(① · ② 가 없을 때)에는 단계 3 에 `INC-006 junho · 계정 해제 · 잠김 → 잠기지 않음` 이 더 나오고, 단계 5 가 `잠긴 계정: []` 이었습니다. `junho` 의 잠금도 「계정 잠금」 기록이라 해제된 것입니다.
+- (b) 실습 2-2 기록에서 `junho` 의 계정 잠금은 <mark style="background:#bde3ff">`잠김 → 잠김`</mark> 으로, 조치 전부터 잠겨 있던 것이라 `before` 와 `after` 가 같습니다. `before` 와 `after` 가 같으면 `should_undo` 의 (1) · (2) 가 `False` 를 리턴하므로 해제 대상에서 빠졌습니다.
+  - 채우기 전((1) · (2) 가 없을 때)에는 단계 3 에 `INC-006 junho · 계정 해제 · 잠김 → 잠기지 않음` 이 더 나오고, 단계 5 가 `잠긴 계정: []` 이었습니다. `junho` 의 잠금도 「계정 잠금」 기록이라 해제된 것입니다.
   - 그러면 자동 대응과 상관없이 원래 잠겨 있던 계정이 풀려 버립니다.
-- (다) `되돌리기 불가` 줄은 세션 종료가 <mark style="background:#bde3ff">`before` 와 `after` 가 다르지만(`세션 2개 → 세션 0개`) `UNDOABLE_ACTIONS` 목록(해제 한 번으로 되돌릴 수 있는 계정 잠금 · IP 차단만 적어 둔 리스트)에 없는 조치라서</mark> 나옵니다. 끊긴 세션은 사용자가 다시 로그인해야 합니다.
+- (c) `되돌리기 불가` 줄은 세션 종료가 <mark style="background:#bde3ff">`before` 와 `after` 가 다르지만(`세션 2개 → 세션 0개`) `UNDOABLE_ACTIONS` 목록(해제 한 번으로 되돌릴 수 있는 계정 잠금 · IP 차단만 적어 둔 리스트)에 없는 조치라서</mark> 나옵니다. 끊긴 세션은 사용자가 다시 로그인해야 합니다.
   - 이 사실을 기록하지 않고 「모두 원래대로」라고만 보고하면 보고와 실제 상태가 다릅니다.
   - 사용자가 다시 로그인하라는 화면을 보고 문의해도, 세션을 끊었다는 기록이 없어 관제하는 사람이 원인을 찾지 못합니다.
 
@@ -94,20 +94,20 @@ INC-005 198.51.100.90 · IP 해제 · 차단됨 → 차단되지 않음 · 되�
 
 <h2>자주 틀리는 곳</h2>
 
-- ① 만 쓰고 ② 를 비워 두면 `if` 아래에 실행할 줄이 없어 실행하기 전에 멈춥니다. 파이썬은 바로 아래의 미리 채운 `if "확인 실패" …` 줄을 가리킵니다(줄 번호는 내 파일에 따라 다릅니다).
+- (1) 만 쓰고 (2) 를 비워 두면 `if` 아래에 실행할 줄이 없어 실행하기 전에 멈춥니다. 파이썬은 바로 아래의 미리 채운 `if "확인 실패" …` 줄을 가리킵니다(줄 번호는 내 파일에 따라 다릅니다).
 
 ```
 IndentationError: expected an indented block after 'if' statement on line 24
 ```
 
-- ② 를 `if` 와 같은 4칸에 쓰면 ② 가 `if` 안쪽 줄이 아니게 되어 같은 오류가 납니다. ② 는 8칸에서 시작합니다.
-- ① 에서 `==` 대신 `=` 하나를 쓰면 실행하기 전에 멈춥니다. `=` 는 저장, `==` 는 같은지 검사입니다.
+- (2) 를 `if` 와 같은 4칸에 쓰면 (2) 가 `if` 안쪽 줄이 아니게 되어 같은 오류가 납니다. (2) 는 8칸에서 시작합니다.
+- (1) 에서 `==` 대신 `=` 하나를 쓰면 실행하기 전에 멈춥니다. `=` 는 저장, `==` 는 같은지 검사입니다.
 
 ```
 SyntaxError: cannot assign to subscript here. Maybe you meant '==' instead of '='?
 ```
 
-- ② 에 `return True` 를 쓰면 오류는 나지 않지만 채우기 전과 같은 결과가 나옵니다. <mark>**조치 전부터 잠겨 있던 `junho` 까지 해제됩니다.**</mark> 단계 3 에 `계정 해제` 가 나오고 단계 5 의 잠긴 계정이 빈 리스트가 되면 ① · ② 를 다시 봅니다.
+- (2) 에 `return True` 를 쓰면 오류는 나지 않지만 채우기 전과 같은 결과가 나옵니다. <mark>**조치 전부터 잠겨 있던 `junho` 까지 해제됩니다.**</mark> 단계 3 에 `계정 해제` 가 나오고 단계 5 의 잠긴 계정이 빈 리스트가 되면 (1) · (2) 를 다시 봅니다.
 
 ```
 --- 단계 3: INC-006 도 오탐으로 확인됨 — 되돌리기
@@ -135,12 +135,12 @@ python exercise3-2_run.py
 
 <h2>채운 코드 (한 예)</h2>
 
-`ticketing.py` 의 `make_ticket` 에 쓴 ① · ② 입니다.
+`ticketing.py` 의 `make_ticket` 에 쓴 (1) · (2) 입니다.
 
 ```python
-    # ① sla_table[alert["grade"]] 를 sla_minutes 에 저장한다 (이 알림 등급의 응답 기한)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (1) sla_table[alert["grade"]] 를 sla_minutes 에 저장한다 (이 알림 등급의 응답 기한)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
     sla_minutes = sla_table[alert["grade"]]            # 이 알림 등급의 응답 기한(분)을 꺼낸다
-    # ② alert["minute"] + sla_minutes 를 sla_due 에 저장한다 (응답해야 하는 시각)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (2) alert["minute"] + sla_minutes 를 sla_due 에 저장한다 (응답해야 하는 시각)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
     sla_due = alert["minute"] + sla_minutes            # 알림이 온 시각 + 응답 기한 = 응답해야 하는 시각
 ```
 
@@ -157,7 +157,7 @@ python exercise3-2_run.py
 NameError: name 'sla_due' is not defined
 ```
 
-- (가) 채운 뒤의 출력은 다음과 같습니다. 직접 확인이 필요한 티켓은 <mark style="background:#bde3ff">**TCK-7**</mark> 한 장이고, 응답 기한 시각이 가장 이른 티켓은 <mark style="background:#bde3ff">**TCK-1**</mark>(15분)입니다.
+- (a) 채운 뒤의 출력은 다음과 같습니다. 직접 확인이 필요한 티켓은 <mark style="background:#bde3ff">**TCK-7**</mark> 한 장이고, 응답 기한 시각이 가장 이른 티켓은 <mark style="background:#bde3ff">**TCK-1**</mark>(15분)입니다.
 
 ```
 --- 단계 1: 불러온 알림 11 건 · 응답 기한을 정한 등급 3 개
@@ -184,10 +184,10 @@ TCK-11 [high] dami — 퇴사한 계정 · 만든 시각 160 분 · 기한 175 �
 TCK-7 [low] 203.0.113.250 — 경로 스캔 → 조치가 확인되지 않았다. 담당자가 직접 계정이나 IP 상태를 보고 조치한다
 ```
 
-- (나) `INC-207` 의 `done` 문장이 <mark style="background:#bde3ff">`IP 차단: 차단되지 않음 → 차단되지 않음 (확인 실패)`</mark> 입니다. `has_failed_action` 이 이 문장에서 「확인 실패」를 찾아 `True` 를 리턴합니다. 그래서 후속 조치(`next_step`)가 직접 확인을 지시하는 문장으로 교체됩니다.
+- (b) `INC-207` 의 `done` 문장이 <mark style="background:#bde3ff">`IP 차단: 차단되지 않음 → 차단되지 않음 (확인 실패)`</mark> 입니다. `has_failed_action` 이 이 문장에서 「확인 실패」를 찾아 `True` 를 리턴합니다. 그래서 후속 조치(`next_step`)가 직접 확인을 지시하는 문장으로 교체됩니다.
   - 이 표시가 없으면 `조치됨` 용 문장(「조치 결과가 맞는지 확인하고…」)만 보입니다.
   - 그러면 담당자는 IP 가 차단됐다고 판단할 수 있습니다. 그 결과 <mark style="background:#ffc4d6">차단되지 않은 공격 IP 의 접속이 계속되는 것을 놓칠 수 있습니다</mark>.
-- (다) 응답 기한 시각은 **알림 수신 시각 + 등급별 응답 기한**입니다. ① 이 등급으로 응답 기한(`sla_minutes`)을 꺼내고, ② 가 수신 시각(`alert["minute"]`)에 더합니다. TCK-1 은 high 라서 <mark style="background:#bde3ff">0 + 15 = 15분이고, TCK-2 는 low 라서 3 + 240 = 243분</mark>입니다.
+- (c) 응답 기한 시각은 **알림 수신 시각 + 등급별 응답 기한**입니다. (1) 이 등급으로 응답 기한(`sla_minutes`)을 꺼내고, (2) 가 수신 시각(`alert["minute"]`)에 더합니다. TCK-1 은 high 라서 <mark style="background:#bde3ff">0 + 15 = 15분이고, TCK-2 는 low 라서 3 + 240 = 243분</mark>입니다.
   - 모든 티켓의 응답 기한이 240분이면 긴급한 high 알림도 늦게 확인하게 됩니다. 모든 응답 기한이 15분이면 긴급하지 않은 low 알림까지 15분 안에 확인해야 합니다.
   - 그러면 심각도에 따라 처리 우선순위를 정하기 어렵습니다.
 
@@ -197,25 +197,25 @@ TCK-7 [low] 203.0.113.250 — 경로 스캔 → 조치가 확인되지 않았다
 
 <h2>자주 틀리는 곳</h2>
 
-- ① 이나 ② 를 비워 두면 티켓을 만드는 줄에서 멈춥니다. ① 만 비우면 ② 에서 `sla_minutes` 를, ② 를 비우면 티켓의 `"sla_due": sla_due` 줄에서 `sla_due` 를 찾지 못합니다. <mark style="background:#ffc4d6">**② 에서 쓰기 전에 ① 에서 만들어야 합니다.**</mark>
+- (1) 이나 (2) 를 비워 두면 티켓을 만드는 줄에서 멈춥니다. (1) 만 비우면 (2) 에서 `sla_minutes` 를, (2) 를 비우면 티켓의 `"sla_due": sla_due` 줄에서 `sla_due` 를 찾지 못합니다. <mark style="background:#ffc4d6">**(2) 에서 쓰기 전에 (1) 에서 만들어야 합니다.**</mark>
 
 ```
 NameError: name 'sla_minutes' is not defined
 ```
 
-- ① 에서 `sla_table["grade"]` 처럼 따옴표 안에 `grade` 라는 글자를 쓰면, 등급 값(`"high"` 등)이 아니라 `"grade"` 라는 키를 찾아서 오류가 납니다. 대괄호 안에 `alert["grade"]` 를 넣어야 합니다.
+- (1) 에서 `sla_table["grade"]` 처럼 따옴표 안에 `grade` 라는 글자를 쓰면, 등급 값(`"high"` 등)이 아니라 `"grade"` 라는 키를 찾아서 오류가 납니다. 대괄호 안에 `alert["grade"]` 를 넣어야 합니다.
 
 ```
 KeyError: 'grade'
 ```
 
-- ① 에서 `sla_table` 없이 `sla_minutes = alert["grade"]` 로 쓰면 `sla_minutes` 가 숫자가 아니라 `"high"` 같은 글자가 되어, ② 의 더하기에서 오류가 납니다.
+- (1) 에서 `sla_table` 없이 `sla_minutes = alert["grade"]` 로 쓰면 `sla_minutes` 가 숫자가 아니라 `"high"` 같은 글자가 되어, (2) 의 더하기에서 오류가 납니다.
 
 ```
 TypeError: unsupported operand type(s) for +: 'int' and 'str'
 ```
 
-- ① 을 8칸에 쓰면 위 줄(4칸)보다 더 들어가 있어서 실행하기 전에 멈춥니다. ① · ② 는 모두 4칸입니다.
+- (1) 을 8칸에 쓰면 위 줄(4칸)보다 더 들어가 있어서 실행하기 전에 멈춥니다. (1) · (2) 는 모두 4칸입니다.
 
 ```
 IndentationError: unexpected indent
@@ -273,7 +273,7 @@ IndentationError: unexpected indent
 - **질문:** 승인을 기다리는 건과 조치 자체가 실패한 건을 같은 대기열에 두면 어느 쪽이 먼저 밀릴까요?
 
 
-- (가) 출력은 다음과 같습니다. 단계 3 의 요약은 <mark style="background:#bde3ff">**변경됨 2 · 변경 없음 2 · 확인 실패 1**</mark>이고, 단계 4 는 <mark style="background:#bde3ff">**4건**</mark>입니다.
+- (a) 출력은 다음과 같습니다. 단계 3 의 요약은 <mark style="background:#bde3ff">**변경됨 2 · 변경 없음 2 · 확인 실패 1**</mark>이고, 단계 4 는 <mark style="background:#bde3ff">**4건**</mark>입니다.
 
 ```
 --- 단계 1: 알림 8건 처리
@@ -302,9 +302,9 @@ INC-005 198.51.100.90 : 조치 후 확인 실패 — 방화벽 연결 실패
 INC-008 192.0.2.41 : 여러 계정이 함께 쓰는 IP 라서 담당자 승인 필요
 ```
 
-- (나) INC-005 는 `FIREWALL_DOWN_FOR` 에 들어 있어 방화벽 연결이 끊긴 상황으로 처리됩니다. 단계 2 의 줄이 <mark style="background:#bde3ff">`차단되지 않음 → 차단되지 않음 (확인 실패) · 방화벽 연결 실패`</mark> 라서 `is_failure` 가 참이 되어 `확인 실패` 로 셉니다.
+- (b) INC-005 는 `FIREWALL_DOWN_FOR` 에 들어 있어 방화벽 연결이 끊긴 상황으로 처리됩니다. 단계 2 의 줄이 <mark style="background:#bde3ff">`차단되지 않음 → 차단되지 않음 (확인 실패) · 방화벽 연결 실패`</mark> 라서 `is_failure` 가 참이 되어 `확인 실패` 로 셉니다.
   - 6번이 없으면 `is_failure` 는 값을 리턴하지 않습니다(`None`, 조건에서는 거짓으로 취급됩니다). 그러면 조치 전과 후의 글자가 달라서 「변경됨」으로 세어집니다. 그래서 <mark style="background:#bde3ff">차단되지 않은 건이 조치된 것처럼 보고에 들어갑니다.</mark>
-- (다) INC-008 은 `ip_users.json` 을 보면 `junho` 와 `hana` 가 같은 IP 를 함께 씁니다. 그래서 `여러 계정이 함께 쓰는 IP 라서 담당자 승인 필요` 이유로 <mark style="background:#bde3ff">승인 대기</mark> 입니다. INC-009 는 허용 목록의 점검 서버라서 `허용 목록 IP 라서 차단하지 않음` 이유로 <mark style="background:#bde3ff">조치하지 않음</mark> 입니다.
+- (c) INC-008 은 `ip_users.json` 을 보면 `junho` 와 `hana` 가 같은 IP 를 함께 씁니다. 그래서 `여러 계정이 함께 쓰는 IP 라서 담당자 승인 필요` 이유로 <mark style="background:#bde3ff">승인 대기</mark> 입니다. INC-009 는 허용 목록의 점검 서버라서 `허용 목록 IP 라서 차단하지 않음` 이유로 <mark style="background:#bde3ff">조치하지 않음</mark> 입니다.
   - INC-003 과 INC-010 은 `gaeun` 이 VIP 라서 경로가 `승인 필요` 가 되고 4 · 5번에서 `승인 대기` 가 됩니다.
   - 그대로 자동 처리했다면 이런 영향이 생길 수 있었습니다.
     - INC-008 은 `junho` 와 `hana` 가 접속하지 못합니다.
@@ -450,7 +450,7 @@ def handle_alert(alert, tickets, rules):                           # 알림 · �
 - **질문:** 같은 대상이라도 이미 종결된 사건 뒤에 새 알림이 왔다면 기존 티켓을 다시 열지 어떻게 정할까요?
 
 
-- (가) 출력은 다음과 같습니다. 티켓은 <mark style="background:#bde3ff">**7장**</mark>이고, TCK-1 에 병합된 알림은 <mark style="background:#bde3ff">**INC-201 · INC-205 · INC-209 · INC-210**</mark> 입니다.
+- (a) 출력은 다음과 같습니다. 티켓은 <mark style="background:#bde3ff">**7장**</mark>이고, TCK-1 에 병합된 알림은 <mark style="background:#bde3ff">**INC-201 · INC-205 · INC-209 · INC-210**</mark> 입니다.
 
 ```
 --- 단계 1: 알림 11 건 처리 (합치는 시간 60 분)
@@ -482,11 +482,11 @@ TCK-1 → 열림 · 거절됨 · 해결에서는 갈 수 없음
  - kim.sec · 65분 · 확인 중 → 해결
 ```
 
-- (나) TCK-1 의 마지막 갱신 시각은 `INC-209` 가 병합된 40분입니다.
+- (b) TCK-1 의 마지막 갱신 시각은 `INC-209` 가 병합된 40분입니다.
   - `INC-210` 은 95분에 수신됐으니 95 − 40 = 55분이라 60분 이하여서 <mark style="background:#bde3ff">병합됐습니다.</mark>
   - 병합되면서 마지막 갱신 시각이 95분이 되고, `INC-211` 은 160분에 수신되어 160 − 95 = 65분이 되어 <mark style="background:#bde3ff">새 티켓(TCK-7)</mark> 이 됐습니다.
   - 티켓 생성 시각(0분)부터 계산하면 `INC-209`(40분)는 병합되지만 `INC-210`(95분)은 60분을 넘어 새 티켓이 됩니다. 그러면 티켓이 8장이 되고 TCK-1 의 알림은 3건뿐입니다.
-- (다) 상태를 `해결`에서 `열림`으로 되돌리는 것을 허용하면 기록이 서로 어긋납니다. 댓글(상태가 바뀐 이력)에는 누가 언제 「해결」했다고 기록되어 있는데, <mark style="background:#ffc4d6">현재 상태는 「열림」이 됩니다</mark>. 또한 해결한 사건이 재발한 것인지, 새 사건인지 구별할 수 없습니다.
+- (c) 상태를 `해결`에서 `열림`으로 되돌리는 것을 허용하면 기록이 서로 어긋납니다. 댓글(상태가 바뀐 이력)에는 누가 언제 「해결」했다고 기록되어 있는데, <mark style="background:#ffc4d6">현재 상태는 「열림」이 됩니다</mark>. 또한 해결한 사건이 재발한 것인지, 새 사건인지 구별할 수 없습니다.
   - `해결` 여부를 확인하지 않으면 해결 후에 수신된 같은 알림이 해결된 티켓에 병합됩니다.
   - 상태가 `해결` 그대로여서 아무도 새 알림이 수신된 것을 확인하지 못합니다.
 
@@ -621,7 +621,7 @@ python apply3-3_run.py
 - **질문:** 마지막 재시도까지 실패하면 누구에게 어떤 다른 경로로 알려야 할까요?
 
 
-- (가) 출력은 다음과 같습니다. 단계 2 의 전송은 <mark style="background:#bde3ff">**9건**</mark>, 건너뜀은 <mark style="background:#bde3ff">**2건**</mark>입니다.
+- (a) 출력은 다음과 같습니다. 단계 2 의 전송은 <mark style="background:#bde3ff">**9건**</mark>, 건너뜀은 <mark style="background:#bde3ff">**2건**</mark>입니다.
 
 ```
 --- 단계 1: 알림 11 건 처리와 담당자 알리기
@@ -666,7 +666,7 @@ TCK-7 담당자에게 알린 횟수 1 번 · 마지막으로 알린 시각 160 �
 [알림 받음] [high] dami — 퇴사한 계정 · TCK-7 · 알림 1건 · 기한 175분 · 수신: kim.sec, lee.soc, team.lead
 ```
 
-- (나) 전송을 생략할지 전송할지는 <mark style="background:#ffdcb0">마지막 전송 시각과 최소 간격(30분)</mark>으로 결정됩니다.
+- (b) 전송을 생략할지 전송할지는 <mark style="background:#ffdcb0">마지막 전송 시각과 최소 간격(30분)</mark>으로 결정됩니다.
   - 전송을 생략하지 않으면 `dami` 의 같은 알림 4건이 모두 담당자에게 전달되어, 알림 피로로 담당자가 알림을 무시하게 됩니다.
 
 | 알림(수신 시각) | 티켓 · 마지막 전송 | 지난 시간 | 결과 |
@@ -676,7 +676,7 @@ TCK-7 담당자에게 알린 횟수 1 번 · 마지막으로 알린 시각 160 �
 | `INC-209`(40분) | TCK-1 · 0분 | 40분, 30분 이상 | <mark style="background:#bde3ff">전송합니다.</mark> |
 | `INC-210`(95분) | TCK-1 · 40분 | 55분, 30분 이상 | 전송합니다. |
 
-- (다) 꺼진 주소(5999번 포트)에는 알림 서버가 없습니다. 그래서 전송할 때마다 연결 오류(`ConnectionError`)가 발생합니다. `notify` 는 `[알림 실패]` 를 출력한 뒤 `False` 를 리턴합니다. `send_with_retry` 가 최대 3번 시도했으므로 이 줄이 3번 출력됩니다. 3번 모두 실패했으므로 `send_with_retry` 는 0 을 리턴했습니다.
+- (c) 꺼진 주소(5999번 포트)에는 알림 서버가 없습니다. 그래서 전송할 때마다 연결 오류(`ConnectionError`)가 발생합니다. `notify` 는 `[알림 실패]` 를 출력한 뒤 `False` 를 리턴합니다. `send_with_retry` 가 최대 3번 시도했으므로 이 줄이 3번 출력됩니다. 3번 모두 실패했으므로 `send_with_retry` 는 0 을 리턴했습니다.
   - <mark style="background:#ffc4d6">이 코드는 3번 모두 실패한 알림을 저장하지 않습니다</mark>. 실제 관제에서는 전송에 실패한 알림의 목록을 별도로 보관합니다.
   - 전화나 메일 같은 대체 채널(fallback channel, 폴백 채널: 기본 수단이 실패했을 때 쓰는 다른 전달 수단)로도 통지해야 합니다. 또한 다음 근무자에게 인수인계(handover)해야 합니다.
   - 이 수업 코드에는 없는 운영 절차입니다.

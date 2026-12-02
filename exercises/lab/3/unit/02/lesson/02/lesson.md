@@ -56,19 +56,19 @@ print("gaeun" in locked)         # False · 리스트 안에 없음
 
 | 코드 | 뜻 |
 |---|---|
-| `리스트.append(값)` | 리스트 끝에 값을 더한다 (① · ③) |
-| `return 값 in 리스트` | 안에 있으면 `True`, 없으면 `False` 를 리턴 (②) |
+| `리스트.append(값)` | 리스트 끝에 값을 더한다 ((1) · (3)) |
+| `return 값 in 리스트` | 안에 있으면 `True`, 없으면 `False` 를 리턴 (2) |
 
 - 미리 채운 `unlock_account` 에는 `리스트.remove(값)` 이 나옵니다. 리스트에서 그 값을 빼는 모양이고, 리스트에 없는 값이면 `ValueError`(밸류 에러: 값이 맞지 않아 나는 오류)가 납니다. 그래서 바로 위 줄에서 잠겨 있는지 먼저 확인합니다.
 
-함수는 두 파일에 나뉘어 있고 실행 파일이 하나 더 있습니다. 대부분은 미리 채워 두었고, 직접 쓰는 곳은 1.1 의 세 단계와 짝을 이루는 **세 곳**(① · ② · ③)입니다. 빈칸 번호는 파일에 나오는 순서라서 단계 순서와 다릅니다. ① 은 감사 기록, ② 는 사후 검증, ③ 은 실행(잠그는 줄)입니다.
+함수는 두 파일에 나뉘어 있고 실행 파일이 하나 더 있습니다. 대부분은 미리 채워 두었고, 직접 쓰는 곳은 1.1 의 세 단계와 짝을 이루는 **세 곳**((1) · (2) · (3))입니다. 빈칸 번호는 파일에 나오는 순서라서 단계 순서와 다릅니다. (1) 은 감사 기록, (2) 는 사후 검증, (3) 은 실행(잠그는 줄)입니다.
 
 ```
 containment_store.py  make_record       : 위 표의 여섯 키를 가진 조치 기록 한 건을 만든다 (미리 채움)
-                      append_log        : 기록을 기록 파일에 한 건 더한다 (① 감사 기록)
+                      append_log        : 기록을 기록 파일에 한 건 더한다 ((1) 감사 기록)
 account_actions.py    check_policy      : VIP 계정이면 자동 조치를 막는 이유를 리턴한다 (미리 채움)
-                      verify_locked     : 실제로 잠긴 계정 리스트에 있는지 확인한다 (② 사후 검증)
-                      lock_account      : 잠그고, 확인하고, 기록을 만든다 (③ 실행 · 잠그는 줄)
+                      verify_locked     : 실제로 잠긴 계정 리스트에 있는지 확인한다 ((2) 사후 검증)
+                      lock_account      : 잠그고, 확인하고, 기록을 만든다 ((3) 실행 · 잠그는 줄)
                       unlock_account    : 해제하고, 확인하고, 기록을 만든다 (미리 채움)
 실행 파일             exercise2-1_run.py  : 잠금 요청마다 잠그고 기록을 남긴다 (미리 채움)
 ```
@@ -83,12 +83,12 @@ account_actions.py    check_policy      : VIP 계정이면 자동 조치를 막�
 
 <h2>할 일</h2>
 
-1. 작업 폴더 `network-study-notes/soar_response` 에 아래 코드로 `containment_store.py` · `account_actions.py` · `exercise2-1_run.py` 세 파일을 만들고, `# ←` 가 있는 <mark>세 곳</mark>(① · ② · ③)을 한 줄씩 채웁니다.
+1. 작업 폴더 `network-study-notes/soar_response` 에 아래 코드로 `containment_store.py` · `account_actions.py` · `exercise2-1_run.py` 세 파일을 만들고, `# ←` 가 있는 <mark>세 곳</mark>((1) · (2) · (3))을 한 줄씩 채웁니다.
 2. 채우기 <mark>전과 후</mark>에 한 번씩 실행해 단계 2 ~ 4 를 비교합니다.
 
 <h3><code>containment_store.py</code></h3>
 
-연습용 시스템의 상태와 조치 기록 파일을 관리합니다. 실습 2-2 와 처리 함수 준비 레슨의 `ip_actions.py`, Unit 3 실습 3-1 도 이 파일의 함수를 불러와 사용합니다. 직접 쓰는 곳은 ① 입니다. `INITIAL_STATE` 의 `junho` 는 수업 전부터 잠겨 있는 계정입니다.
+연습용 시스템의 상태와 조치 기록 파일을 관리합니다. 실습 2-2 와 처리 함수 준비 레슨의 `ip_actions.py`, Unit 3 실습 3-1 도 이 파일의 함수를 불러와 사용합니다. 직접 쓰는 곳은 (1) 입니다. `INITIAL_STATE` 의 `junho` 는 수업 전부터 잠겨 있는 계정입니다.
 
 - `new_state` 의 `copy.deepcopy(값)` 은 딕셔너리를 안쪽 리스트까지 통째로 새로 복사합니다. `INITIAL_STATE` 를 복사하지 않고 그대로 쓰면 잠금 · 해제가 처음 상태 자체를 바꿔 버려서, 실행할 때마다 같은 처음 상태에서 시작할 수 없기 때문입니다.
 - `append_log` 의 `try:` · `except FileNotFoundError:` 는 Lab 2 Unit 5 에서 본 「해 보고, 이 오류가 나면 멈추지 않고 아래 줄을 실행한다」는 모양입니다. 기록 파일이 아직 없을 때 프로그램이 멈추지 않고 빈 리스트로 시작하게 합니다(읽기만 합니다).
@@ -152,14 +152,14 @@ def append_log(record):                                               # 기록 �
         log = load_json(LOG_PATH)                                     # 기록 파일을 읽는다
     except FileNotFoundError:                                         # 파일이 없으면
         log = []                                                      # 빈 리스트로 시작한다
-    # ① log 리스트에 record 를 더한다 (append)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (1) log 리스트에 record 를 더한다 (append)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     log.append(record)
     save_json(log, LOG_PATH)                                          # 기록 파일로 다시 저장한다
 ```
 
 <h3><code>account_actions.py</code></h3>
 
-계정 잠금과 해제를 구현합니다. 실습 2-2 와 Unit 3 실습 3-1 도 이 파일의 함수를 불러와 사용합니다. 직접 쓰는 곳은 ② · ③ 입니다.
+계정 잠금과 해제를 구현합니다. 실습 2-2 와 Unit 3 실습 3-1 도 이 파일의 함수를 불러와 사용합니다. 직접 쓰는 곳은 (2) · (3) 입니다.
 
 ```python exercise
 from containment_store import make_record                                             # 기록 한 건을 만드는 함수를 불러온다
@@ -178,7 +178,7 @@ def verify_locked(user, state):                                                 
     """계정이 잠긴 계정 리스트에 들어 있으면 True, 없으면 False 를 리턴한다.
     잠그라고 호출한 것과 실제로 잠긴 것이 같은지 조치 뒤에 확인할 때 쓴다.
     """
-    # ② user 가 state["locked_users"] 안에 있는지(in)의 결과를 리턴한다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (2) user 가 state["locked_users"] 안에 있는지(in)의 결과를 리턴한다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     return user in state["locked_users"]
 
 
@@ -191,7 +191,7 @@ def lock_account(user, state, vip_accounts, incident_id, reason):               
         return make_record("계정 잠금", user, incident_id, "변경 없음", "변경 없음", blocked)  # 바꾸지 않고 이유를 기록한다
     if user in state["locked_users"]:                                                 # 이미 잠겨 있으면
         return make_record("계정 잠금", user, incident_id, "잠김", "잠김", "이미 잠겨 있어 변경 없음")  # 바꾸지 않고 기록한다
-    # ③ state["locked_users"] 리스트에 user 를 더한다 (append · 잠그는 줄)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (3) state["locked_users"] 리스트에 user 를 더한다 (append · 잠그는 줄)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     state["locked_users"].append(user)
     after = "잠김"                                                                    # 조치 뒤 상태 : 일단 잠겼다고 적고
     if not verify_locked(user, state):                                                # 실제로 확인해 잠기지 않았으면
@@ -258,14 +258,14 @@ print("조치 기록:", len(saved_log), "건")                                  
 
 | 빈칸 | 파일 · 함수 | 쓰는 줄 | 들여쓰기 |
 |---|---|---|---|
-| ① | `containment_store.py` · `append_log` | `log` 에 `record` 더하기 (`append`) | 4칸 |
-| ② | `account_actions.py` · `verify_locked` | 잠긴 리스트 안에 있는지 리턴 (`return … in`) | 4칸 |
-| ③ | `account_actions.py` · `lock_account` | 잠긴 리스트에 `user` 더하기 (`append`) | 4칸 |
+| (1) | `containment_store.py` · `append_log` | `log` 에 `record` 더하기 (`append`) | 4칸 |
+| (2) | `account_actions.py` · `verify_locked` | 잠긴 리스트 안에 있는지 리턴 (`return … in`) | 4칸 |
+| (3) | `account_actions.py` · `lock_account` | 잠긴 리스트에 `user` 더하기 (`append`) | 4칸 |
 
 - **채우기 전에 실행하면**: 오류 없이 돌아갑니다. 그러나 단계 2 의 `dami` 가 `잠기지 않음 → 잠기지 않음 (확인 실패)`, 단계 3 의 `dami` 가 `잠기지 않음 → 잠기지 않음 · 잠겨 있지 않아 변경 없음` 으로 나오고, 단계 4 는 `조치 기록: 0 건` 입니다. 잠그는 줄도, 확인하는 줄도, 기록하는 줄도 없다는 뜻입니다.
-- ① 확인: ① 을 채우고 실행하면 단계 4 가 `조치 기록: 4 건` 으로 바뀌어야 합니다. 그대로 `0 건` 이면 `log.append(…)` 의 괄호 안이 `record` 인지 봅니다. 막히면: 문법 상자의 `locked.append("dami")` 에서 `locked` 자리에 `log`, `"dami"` 자리에 `record` 를 넣습니다.
-- ② 확인: ② 까지 채워도 단계 2 의 `dami` 는 아직 `확인 실패` 입니다. ③ 잠그는 줄이 아직 없어서 실제로 안 잠긴 것을, 방금 쓴 사후 검증이 잡아낸 것이니 정상입니다. 막히면: 문법 상자의 `"dami" in locked` 에서 `"dami"` 자리에 `user`, `locked` 자리에 `state["locked_users"]` 를 넣고 앞에 `return` 을 붙입니다.
-- ③ 확인: ③ 까지 채우고 실행하면 단계 2 가 `INC-001 dami · 잠기지 않음 → 잠김 · 퇴사한 계정의 서버 요청` 으로 나와야 합니다. 그래도 `확인 실패` 면 ② 의 줄 맨 앞에 `return` 이 있는지 봅니다. 막히면: ① 과 같은 `append` 모양이고, 리스트가 `state["locked_users"]`, 넣을 값이 `user` 입니다.
+- (1) 확인: (1) 을 채우고 실행하면 단계 4 가 `조치 기록: 4 건` 으로 바뀌어야 합니다. 그대로 `0 건` 이면 `log.append(…)` 의 괄호 안이 `record` 인지 봅니다. 막히면: 문법 상자의 `locked.append("dami")` 에서 `locked` 자리에 `log`, `"dami"` 자리에 `record` 를 넣습니다.
+- (2) 확인: (2) 까지 채워도 단계 2 의 `dami` 는 아직 `확인 실패` 입니다. (3) 잠그는 줄이 아직 없어서 실제로 안 잠긴 것을, 방금 쓴 사후 검증이 잡아낸 것이니 정상입니다. 막히면: 문법 상자의 `"dami" in locked` 에서 `"dami"` 자리에 `user`, `locked` 자리에 `state["locked_users"]` 를 넣고 앞에 `return` 을 붙입니다.
+- (3) 확인: (3) 까지 채우고 실행하면 단계 2 가 `INC-001 dami · 잠기지 않음 → 잠김 · 퇴사한 계정의 서버 요청` 으로 나와야 합니다. 그래도 `확인 실패` 면 (2) 의 줄 맨 앞에 `return` 이 있는지 봅니다. 막히면: (1) 과 같은 `append` 모양이고, 리스트가 `state["locked_users"]`, 넣을 값이 `user` 입니다.
 
 <h2>순서</h2>
 
@@ -279,11 +279,11 @@ print("조치 기록:", len(saved_log), "건")                                  
    ```bash
    python exercise2-1_run.py
    ```
-3. **[VS Code]** `containment_store.py` 의 ①, `account_actions.py` 의 ② · ③ 을 씁니다. 하나 쓸 때마다 다시 실행해 위 「직접 쓰는 곳」의 확인과 맞춰 봅니다.
+3. **[VS Code]** `containment_store.py` 의 (1), `account_actions.py` 의 (2) · (3) 을 씁니다. 하나 쓸 때마다 다시 실행해 위 「직접 쓰는 곳」의 확인과 맞춰 봅니다.
 
 <!-- checklist -->
-- [ ] `containment_store.py` 의 ① 을 채운 뒤 저장했다
-- [ ] `account_actions.py` 의 ② · ③ 을 채운 뒤 저장했다
+- [ ] `containment_store.py` 의 (1) 을 채운 뒤 저장했다
+- [ ] `account_actions.py` 의 (2) · (3) 을 채운 뒤 저장했다
 <!-- /checklist -->
 
 4. **[터미널]** 다시 실행합니다. 출력은 네 단계입니다. 제목 줄은 줄 수에 넣지 않습니다. 단계 1 은 1줄, 단계 2 는 3줄, 단계 3 은 1줄, 단계 4 는 2줄입니다. `soar_response` 폴더의 `containment_state.json` 과 `containment_log.json` 은 2번에서 처음 실행할 때 이미 생겼고, 실행할 때마다 새 결과로 덮어씁니다.
@@ -319,9 +319,9 @@ print("조치 기록:", len(saved_log), "건")                                  
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 딕셔너리를 만들어 변수에 저장하기 | `record = {"action": action, ..., "reason": reason}` |
-| 리스트에 추가 (① · ③) | `log.append(record)` |
+| 리스트에 추가 ((1) · (3)) | `log.append(record)` |
 | 리스트 안에 있으면 | `if user in vip_accounts:` |
-| 있는지 확인한 결과 리턴 (②) | `return user in state["locked_users"]` |
+| 있는지 확인한 결과 리턴 (2) | `return user in state["locked_users"]` |
 | 리스트에서 제거 | `state["locked_users"].remove(user)` |
 | 함수 결과를 변수에 저장하기 | `record = lock_account(user, state, vip_accounts, incident_id, reason)` |
 

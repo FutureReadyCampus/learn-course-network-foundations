@@ -8,10 +8,10 @@
 <text x="85" y="183.475" font-size="15" fill="#292929" text-anchor="middle">맥락이 붙은</text>
 <text x="85" y="205.225" font-size="15" fill="#292929" text-anchor="middle">알림</text>
 <rect x="190" y="60" width="250" height="70" rx="8" fill="#fbf0dc" stroke="#9a6200" stroke-width="1.5"/>
-<text x="315" y="88.475" font-size="15" fill="#292929" text-anchor="middle">① context["vip"] 가</text>
+<text x="315" y="88.475" font-size="15" fill="#292929" text-anchor="middle">(1) context["vip"] 가</text>
 <text x="315" y="110.225" font-size="15" fill="#292929" text-anchor="middle">참인가?</text>
 <rect x="190" y="210" width="250" height="90" rx="8" fill="#fbf0dc" stroke="#9a6200" stroke-width="1.5"/>
-<text x="315" y="237.6" font-size="15" fill="#292929" text-anchor="middle">② ip_trusted 가 참이고</text>
+<text x="315" y="237.6" font-size="15" fill="#292929" text-anchor="middle">(2) ip_trusted 가 참이고</text>
 <text x="315" y="259.35" font-size="15" fill="#292929" text-anchor="middle">reasons 가 모두</text>
 <text x="315" y="281.1" font-size="15" fill="#292929" text-anchor="middle">IP 관련 규칙인가?</text>
 <rect x="500" y="60" width="200" height="70" rx="8" fill="#f8e8e3" stroke="#e0442e" stroke-width="1.5"/>

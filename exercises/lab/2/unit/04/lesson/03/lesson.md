@@ -20,8 +20,8 @@ source:
 >
 > 탐지된 규칙마다 점수를 정하고 대상(사용자 또는 IP)마다 더해서 high · mid · low 로 나눠 주세요. 담당자가 왜 그 등급인지 알 수 있게, 탐지된 규칙 이름도 같이 파일에 적어 주세요.」
 > - **왜 중요한가**: <mark>점수만 있고 이유가 없으면 담당자가 근거를 확인하기 어려워서, 탐지된 규칙 이름을 이유로 함께 저장합니다.</mark>
-> - **직접 쓰는 것**: 대부분은 미리 채워 두었고, 점수를 매기고 더하는 두 줄(① · ②)만 직접 씁니다.
-> - **끝나면 쓰는 것**: 자기 점검 질문 (가) · (나) 답. (다)는 여유가 되면 하는 응용입니다.
+> - **직접 쓰는 것**: 대부분은 미리 채워 두었고, 점수를 매기고 더하는 두 줄((1) · (2))만 직접 씁니다.
+> - **끝나면 쓰는 것**: 자기 점검 질문 (a) · (b) 답. (c)는 여유가 되면 하는 응용입니다.
 
 ## 왜 점수를 더하고 이유를 남기는가
 
@@ -106,7 +106,7 @@ Name: points, dtype: int64
 | `make_records` | 대상별 점수 · 이유 | 점수 · 등급 · 이유 기록 리스트(미리 채움) |
 
 - `make_records` 의 `totals.items()` 는 점수 집계 결과(시리즈)에서 「대상, 점수」를 한 쌍씩 꺼냅니다. 딕셔너리의 `.items()` 와 같은 모양입니다.
-- **직접 쓰는 곳은 두 곳**(① · ②)이고, 모두 `score_findings` 안에 있습니다. 위 문법 상자의 `map` 한 줄과 `sum` 한 줄입니다.
+- **직접 쓰는 곳은 두 곳**((1) · (2))이고, 모두 `score_findings` 안에 있습니다. 위 문법 상자의 `map` 한 줄과 `sum` 한 줄입니다.
 
 > **확인** — 문법 상자의 두 코드를 이어 실행했을 때 `seoyeon 45` 와 `dami 60` 이 나오면 성공입니다. 안 나오면 두 번째 코드를 첫 번째 코드 바로 아래에 이어 붙였는지 봅니다.
 >
@@ -126,7 +126,7 @@ Name: points, dtype: int64
 
 <h2>할 일</h2>
 
-1. `risk_scores.py` · `exercise4-1_run.py` 두 파일을 만들고, `risk_scores.py` 의 `score_findings` 에서 `# ←` 가 있는 <mark>두 곳</mark>(① · ②)을 한 줄씩 채웁니다. 나머지 함수는 모두 미리 채워 두었습니다.
+1. `risk_scores.py` · `exercise4-1_run.py` 두 파일을 만들고, `risk_scores.py` 의 `score_findings` 에서 `# ←` 가 있는 <mark>두 곳</mark>((1) · (2))을 한 줄씩 채웁니다. 나머지 함수는 모두 미리 채워 두었습니다.
 2. 실행해서 <mark>탐지된 규칙 수</mark>(단계 1), <mark>대상별 점수</mark>(단계 2), <mark>저장한 건수</mark>(단계 3), <mark>저장된 기록</mark>(단계 4)를 읽고, 새로 생긴 `unit05_risk_scores.json` 을 VS Code 에서 열어 봅니다.
 
 `score_findings` 의 두 곳 말고는 모두 읽기만 하는 미리 채운 줄입니다. 가장 긴 `collect_findings` 는 Lab 2 Unit 3 핵심 서버 탐지와 `risk_inputs.json` 의 고정 시나리오 입력을 (대상, 규칙) 쌍으로 모읍니다.
@@ -179,11 +179,11 @@ def score_findings(findings):                          # 탐지된 규칙 리스
     어느 대상부터 볼지 순서를 정할 때 쓴다.
     """
     findings_table = pd.DataFrame(findings)            # 딕셔너리 리스트를 표로 만든다
-    # ① findings_table 의 "rule" 열에 .map(WEIGHTS) 를 붙여 규칙마다 점수를 구해 points 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (1) findings_table 의 "rule" 열에 .map(WEIGHTS) 를 붙여 규칙마다 점수를 구해 points 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     points = findings_table["rule"].map(WEIGHTS)
     findings_table["points"] = points                  # 표에 points 열을 붙인다
     grouped = findings_table.groupby("entity")         # entity 가 같은 행끼리 그룹으로 만든다
-    # ② grouped 에서 "points" 열을 골라 .sum() 을 붙여 그룹마다 합계를 구해 totals 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (2) grouped 에서 "points" 열을 골라 .sum() 을 붙여 그룹마다 합계를 구해 totals 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     totals = grouped["points"].sum()
     totals = totals.sort_values(ascending=False)       # 점수가 높은 순으로 정렬한다
     return totals                                      # 대상별 점수를 리턴한다
@@ -235,18 +235,18 @@ def save_records(records, path):                       # 기록 리스트와 파
     return saved_count                                 # 저장한 건수를 리턴한다
 ```
 
-- 주석 줄은 그대로 두고, **각 주석 바로 아래 줄**에 씁니다. ① · ② 모두 함수 안이라 앞에 공백 4칸입니다.
+- 주석 줄은 그대로 두고, **각 주석 바로 아래 줄**에 씁니다. (1) · (2) 모두 함수 안이라 앞에 공백 4칸입니다.
 
 <h3>직접 쓰는 곳</h3>
 
 | 빈칸 | 쓰는 줄 | 들여쓰기 |
 |---|---|---|
-| ① | 규칙마다 점수 `points` (`map`) | 4칸 |
-| ② | 대상마다 합계 `totals` (`sum`) | 4칸 |
+| (1) | 규칙마다 점수 `points` (`map`) | 4칸 |
+| (2) | 대상마다 합계 `totals` (`sum`) | 4칸 |
 
-- 채우기 전 확인: 그대로 실행하면 단계 1 줄(`--- 단계 1: 탐지된 규칙 8 건`) 다음에 `NameError: name 'points' is not defined` 가 나옵니다. ① 을 아직 안 써서 나는 오류이니 정상입니다. 오류 끝에 `. Did you mean: 'print'?` 처럼 꼬리가 더 붙어도 같은 오류입니다.
-- ① 확인: ① 만 쓰고 실행하면 `UnboundLocalError: cannot access local variable 'totals' …` 가 나옵니다. ② 를 아직 안 써서 나는 오류이니 정상입니다. 막히면: 문법 상자의 `df["rule"].map(weights)` 에서 `df` 를 `findings_table`, `weights` 를 `WEIGHTS` 로 바꿉니다.
-- ② 확인: ② 까지 쓰고 실행하면 단계 2에 `dami 60` 부터 `198.51.100.90 30` 까지 다섯 줄이 나오면 성공입니다. 막히면: 문법 상자의 `grouped["points"].sum()` 과 같은 모양이고, 끝의 괄호 `()` 까지 씁니다.
+- 채우기 전 확인: 그대로 실행하면 단계 1 줄(`--- 단계 1: 탐지된 규칙 8 건`) 다음에 `NameError: name 'points' is not defined` 가 나옵니다. (1) 을 아직 안 써서 나는 오류이니 정상입니다. 오류 끝에 `. Did you mean: 'print'?` 처럼 꼬리가 더 붙어도 같은 오류입니다.
+- (1) 확인: (1) 만 쓰고 실행하면 `UnboundLocalError: cannot access local variable 'totals' …` 가 나옵니다. (2) 를 아직 안 써서 나는 오류이니 정상입니다. 막히면: 문법 상자의 `df["rule"].map(weights)` 에서 `df` 를 `findings_table`, `weights` 를 `WEIGHTS` 로 바꿉니다.
+- (2) 확인: (2) 까지 쓰고 실행하면 단계 2에 `dami 60` 부터 `198.51.100.90 30` 까지 다섯 줄이 나오면 성공입니다. 막히면: 문법 상자의 `grouped["points"].sum()` 과 같은 모양이고, 끝의 괄호 `()` 까지 씁니다.
 
 <h2>미리 채운 줄 읽기</h2>
 
@@ -287,10 +287,10 @@ for record in records:                                 # 기록을 하나씩 꺼
 <h2>순서</h2>
 
 1. **[VS Code]** `anomaly_detection` 폴더를 오른쪽 클릭 › **New File** 로 `risk_scores.py` 와 `exercise4-1_run.py` 를 만들어 위 코드를 각각 붙여 넣고 저장합니다.
-2. **[VS Code]** `risk_scores.py` 의 <mark>`# ←` 두 곳(① · ②)을 채웁니다</mark>. 문법 상자의 `map` 줄과 `sum` 줄을 보고 씁니다.
+2. **[VS Code]** `risk_scores.py` 의 <mark>`# ←` 두 곳((1) · (2))을 채웁니다</mark>. 문법 상자의 `map` 줄과 `sum` 줄을 보고 씁니다.
 
 <!-- checklist -->
-- [ ] `anomaly_detection` 폴더에 `risk_scores.py` 를 만들어 붙여 넣고, 빈칸 ① · ② 를 채워 저장했다
+- [ ] `anomaly_detection` 폴더에 `risk_scores.py` 를 만들어 붙여 넣고, 빈칸 (1) · (2) 를 채워 저장했다
 - [ ] `anomaly_detection` 폴더에 `exercise4-1_run.py` 를 만들어 붙여 넣고 저장했다
 <!-- /checklist -->
 
@@ -313,9 +313,9 @@ for record in records:                                 # 기록을 하나씩 꺼
 <!-- /checklist -->
 
 6. 다음 질문으로 실습 결과를 점검합니다.
-   - (가) [핵심 질문] 실행한 출력을 보고, high · mid · low 에 각각 어떤 대상이 들어갔는지 적어 주세요.
-   - (나) [핵심 질문] seoyeon 의 점수가 어떤 규칙의 점수를 더해 나왔는지 적고, 점수만 저장하지 않고 이유(`reasons`)를 함께 저장하는 까닭을 적어 주세요.
-   - (다) [응용] 198.51.100.90 은 경로 스캔 하나에 해당하지만 low 입니다. low 는 점수 기준상 낮은 등급이라는 뜻입니다. low 인 이유를 점수와 기준으로 설명하고, 이 IP 의 기록을 무시해도 되는지 샘플의 값(그 IP 의 요청 3개의 `result`)으로 판단해 적어 주세요.
+   - (a) [핵심 질문] 실행한 출력을 보고, high · mid · low 에 각각 어떤 대상이 들어갔는지 적어 주세요.
+   - (b) [핵심 질문] seoyeon 의 점수가 어떤 규칙의 점수를 더해 나왔는지 적고, 점수만 저장하지 않고 이유(`reasons`)를 함께 저장하는 까닭을 적어 주세요.
+   - (c) [응용] 198.51.100.90 은 경로 스캔 하나에 해당하지만 low 입니다. low 는 점수 기준상 낮은 등급이라는 뜻입니다. low 인 이유를 점수와 기준으로 설명하고, 이 IP 의 기록을 무시해도 되는지 샘플의 값(그 IP 의 요청 3개의 `result`)으로 판단해 적어 주세요.
      - 요청 3개는 VS Code 로 `normalized_events.json` 을 열고 `Ctrl + F` 로 `198.51.100.90` 을 검색해 찾습니다.
 
 **확인** — 단계 4가 `high dami 60 ['퇴사한 계정']` 으로 시작하는 다섯 줄이고 맨 아래가 `low 198.51.100.90 30 ['경로 스캔']` 이면 성공입니다. 안 나오면 실습 4-1 하단 바의 ‘정답 보기’로 연 해설의 출력과 한 줄씩 맞춰 보고, 오류가 나면 위 「직접 쓰는 곳」의 확인을 다시 봅니다.
@@ -341,8 +341,8 @@ for record in records:                                 # 기록을 하나씩 꺼
 
 | 하려는 일 | 코드 · 말 |
 |---|---|
-| ① 규칙마다 점수 채우기 | `points = findings_table["rule"].map(WEIGHTS)` |
-| ② 대상마다 점수 더하기 | `totals = grouped["points"].sum()` |
+| (1) 규칙마다 점수 채우기 | `points = findings_table["rule"].map(WEIGHTS)` |
+| (2) 대상마다 점수 더하기 | `totals = grouped["points"].sum()` |
 | 등급 정하기(미리 채움) | `if score >= HIGH_LIMIT:` → `return "high"` |
 | 기록 만들기(미리 채움) | `record = {"entity": entity, "score": int(score), …}` |
 

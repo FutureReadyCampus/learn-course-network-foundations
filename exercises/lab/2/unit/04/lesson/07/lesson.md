@@ -42,7 +42,19 @@ source:
 ```
 
 - **[VS Code]** `anomaly_detection` 폴더를 오른쪽 클릭 › **New File** 로 `login_alerts.json` 을 만들어 위 내용을 붙여 넣고 저장합니다.
-- **[터미널]** `python -c "import pandas as pd; print(len(pd.read_json('login_alerts.json')), len(pd.read_json('problems.json')))"` 로 확인해 `1 5` 가 나오면 됩니다.
+- **[터미널]** 아래 명령 전체를 Git Bash에 붙여 넣습니다.
+
+  ```bash
+  python - <<'PY'
+  import pandas as pd
+
+  alerts = pd.read_json("login_alerts.json")
+  problems = pd.read_json("problems.json")
+  print(len(alerts), len(problems))
+  PY
+  ```
+
+  출력이 `1 5`이면 준비한 파일의 행 수가 맞습니다.
 
 <!-- checklist optional -->
 - [ ] `anomaly_detection` 폴더에 `login_alerts.json` 을 만들고 코드 상자 내용을 붙여 넣은 뒤 저장했다
@@ -60,7 +72,7 @@ source:
 - 오탐은 `problem` 열이 비어 있어서, 빈 값을 지우면 알림이 가리키는 문제 번호만 남습니다.
 - A8 을 합치면 P4 가 잡혀서 놓친 문제가 2개에서 1개(P5)로 줄어듭니다.
 - 오탐은 A8 이 진짜 문제(`real` 이 `True`)라서 늘지 않습니다. 오탐은 실습 4-2에서 줄인 2개(A2 · A3) 그대로입니다.
-- <mark>P5 는 이번 실습의 규칙으로는 찾을 수 없습니다.</mark> 자기 점검 질문 (다)에서 어떤 규칙이 필요한지 생각해 봅니다.
+- <mark>P5 는 이번 실습의 규칙으로는 찾을 수 없습니다.</mark> 자기 점검 질문 (c)에서 어떤 규칙이 필요한지 생각해 봅니다.
 
 <h2>판다스 문법 상자 — 표 두 개를 이어 붙이기 <code>pd.concat</code></h2>
 
@@ -344,9 +356,9 @@ print(summary)                                        # 요약 문장을 출력�
 <!-- /checklist -->
 
 5. 다음 질문으로 실습 결과를 점검합니다.
-   - (가) 실행한 출력을 보고, 한 문장 요약을 적어 주세요.
-   - (나) [핵심 질문] 로그인 규칙의 알림을 합치자 놓친 문제가 몇 개에서 몇 개로 줄었나요? P4 가 잡힌 이유와, 오탐이 늘지 않은 이유를 함께 적어 주세요.
-   - (다) [핵심 질문] 아직 놓친 P5(seoyeon 의 권한 없는 정산 조회 시도)를 찾으려면 어떤 규칙이 필요하고, 그 규칙을 더하면 오탐이 늘 수 있는 이유는 무엇인지 적어 주세요.
+   - (a) 실행한 출력을 보고, 한 문장 요약을 적어 주세요.
+   - (b) [핵심 질문] 로그인 규칙의 알림을 합치자 놓친 문제가 몇 개에서 몇 개로 줄었나요? P4 가 잡힌 이유와, 오탐이 늘지 않은 이유를 함께 적어 주세요.
+   - (c) [핵심 질문] 아직 놓친 P5(seoyeon 의 권한 없는 정산 조회 시도)를 찾으려면 어떤 규칙이 필요하고, 그 규칙을 더하면 오탐이 늘 수 있는 이유는 무엇인지 적어 주세요.
 
 ## 응용 4-3 정리
 

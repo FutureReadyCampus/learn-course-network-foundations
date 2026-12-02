@@ -20,7 +20,7 @@ source:
 >
 > 같은 사람이 여러 번 거절당한 기록부터 확인하고 싶습니다. Lab 1에서 만든 권한 규칙으로 거절 이유도 붙여 주세요. 퇴사한 사람의 계정이면 가장 먼저 알려 주세요. 거절이 전부 문제는 아니니 공격이라고 단정하지는 말아 주세요.」
 > - **왜 중요한가**: <mark>거절 이유를 알아야 퇴사한 계정을 정리할지, 서버 설정을 확인할지 정할 수 있습니다.</mark>
-> - **이 실습에서 하는 일**: 대부분은 미리 채워 두었고, 직접 쓰는 곳은 세 줄(① ~ ③)입니다.
+> - **이 실습에서 하는 일**: 대부분은 미리 채워 두었고, 직접 쓰는 곳은 세 줄((1) ~ (3))입니다.
 
 ## 왜 거절 이유로 순서를 정하는가
 
@@ -202,12 +202,12 @@ print(names)                # 이름 리스트를 출력한다
 | `pick_suspicious` | 서버 실패 표 | 실패가 반복된 사용자의 이벤트 표 |
 | `judge_failure` | 사용자 · 행동 | 판정 이유와 우선순위 |
 
-**직접 쓰는 곳은 세 줄**(① ~ ③)이고, 함수 두 개 안에 나뉘어 있습니다. 나머지 줄은 미리 채워 두었고, 주석에 하는 일을 적었습니다.
+**직접 쓰는 곳은 세 줄**((1) ~ (3))이고, 함수 두 개 안에 나뉘어 있습니다. 나머지 줄은 미리 채워 두었고, 주석에 하는 일을 적었습니다.
 
 | 함수 | 빈칸 | 직접 쓰는 일 | 미리 채운 줄 |
 |---|---|---|---|
-| `pick_suspicious` | ① · ② | `.index` 로 이름 꺼내기, `isin` | 횟수 세기 · 행 고르기 |
-| `judge_failure` | ③ | `check_permission` 으로 판정 | `split` · 우선순위 꺼내기 |
+| `pick_suspicious` | (1) · (2) | `.index` 로 이름 꺼내기, `isin` | 횟수 세기 · 행 고르기 |
+| `judge_failure` | (3) | `check_permission` 으로 판정 | `split` · 우선순위 꺼내기 |
 
 ## 실습 3-2 · 반복 거절 찾고 이유별 순서 정하기
 
@@ -223,7 +223,7 @@ print(names)                # 이름 리스트를 출력한다
 
 <h2>할 일</h2>
 
-1. 작업 폴더 `network-study-notes/anomaly_detection` 에 `access_detection.py` · `exercise3-2_run.py` 두 파일을 만들고, `access_detection.py` 의 `# ←` 가 있는 <mark>세 곳</mark>(① ~ ③)을 한 줄씩 채웁니다.
+1. 작업 폴더 `network-study-notes/anomaly_detection` 에 `access_detection.py` · `exercise3-2_run.py` 두 파일을 만들고, `access_detection.py` 의 `# ←` 가 있는 <mark>세 곳</mark>((1) ~ (3))을 한 줄씩 채웁니다.
 2. 실행해서 <mark>서버 실패 수</mark>(단계 1), <mark>먼저 확인할 이벤트 수</mark>(단계 2), <mark>이유별 순서</mark>(단계 3)를 읽습니다.
 
 <h3><code>access_detection.py</code></h3>
@@ -267,10 +267,10 @@ def pick_suspicious(server_failures):                 # 서버 실패 표를 받
     is_many = user_counts >= REPEAT_LIMIT             # 사용자마다 실패 횟수가 REPEAT_LIMIT 이상인지 비교해 True 또는 False 를 만든다
     repeated_users = user_counts[is_many]             # 반복된 사용자와 횟수만 남긴다
 
-    # ① repeated_users 의 .index(사용자 이름들)를 repeated_names 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (1) repeated_users 의 .index(사용자 이름들)를 repeated_names 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     repeated_names = repeated_users.index
 
-    # ② users 가 repeated_names 안에 있는지 isin 으로 구해 is_repeated_user 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (2) users 가 repeated_names 안에 있는지 isin 으로 구해 is_repeated_user 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     is_repeated_user = users.isin(repeated_names)
 
     suspicious = server_failures[is_repeated_user]    # True 인 행만 골라 새 표로 만든다
@@ -285,18 +285,18 @@ def judge_failure(user, action):                      # 사용자와 행동을 �
     resource = parts[0]                               # 첫 번째 조각이 자원이다
     permission_action = parts[1]                      # 두 번째 조각이 행위이다
 
-    # ③ check_permission 에 user, resource, permission_action 을 넣고, 결과를 is_allowed 와 reason 에 나눠 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (3) check_permission 에 user, resource, permission_action 을 넣고, 결과를 is_allowed 와 reason 에 나눠 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     is_allowed, reason = check_permission(user, resource, permission_action)
 
     priority = PRIORITY.get(reason, 4)                # 이유의 우선순위를 꺼낸다(딕셔너리에 없는 이유이면 4)
     return reason, priority                           # 판정 이유와 우선순위를 리턴한다
 ```
 
-- 주석 줄은 그대로 두고, **각 주석 바로 아래의 빈 줄**에 씁니다. ① ~ ③ 은 모두 함수 안이라 앞에 공백 4개(4칸)입니다.
+- 주석 줄은 그대로 두고, **각 주석 바로 아래의 빈 줄**에 씁니다. (1) ~ (3) 은 모두 함수 안이라 앞에 공백 4개(4칸)입니다.
 - 뒤 조각을 `action` 이 아니라 `permission_action` 에 담는 것은 `action` 이라는 이름이 이미 `"SALES:QUERY"` 전체를 담고 있기 때문입니다.
 - `PRIORITY.get(reason, 4)` 는 키가 딕셔너리에 없으면 기본값 4 를 돌려줍니다(Lab 1 실습 1-3 의 `counts.get(키, 0)` 과 같은 모양).
 
-<h2>문법 상자 · ③ 의 모양 (예시 값 · 읽기만 합니다)</h2>
+<h2>문법 상자 · (3) 의 모양 (예시 값 · 읽기만 합니다)</h2>
 
 `check_permission` 은 값 두 개를 함께 돌려주므로, `=` 왼쪽에 이름 두 개를 쉼표로 적어 나눠 받습니다(Lab 1 실습 1-2).
 
@@ -309,14 +309,14 @@ print(is_allowed, reason)                                         # False 퇴사
 
 | 빈칸 | 쓰는 줄 | 들여쓰기 |
 |---|---|---|
-| ① | 센 결과의 `.index` 를 `repeated_names` 에 담음 | 4칸 |
-| ② | `users.isin(…)` 결과를 `is_repeated_user` 에 담음 | 4칸 |
-| ③ | `check_permission(…)` 결과를 둘로 나눠 받음 | 4칸 |
+| (1) | 센 결과의 `.index` 를 `repeated_names` 에 담음 | 4칸 |
+| (2) | `users.isin(…)` 결과를 `is_repeated_user` 에 담음 | 4칸 |
+| (3) | `check_permission(…)` 결과를 둘로 나눠 받음 | 4칸 |
 
-- 채우기 전에 실행하면 단계 1 줄이 나온 뒤 `NameError: name 'is_repeated_user' is not defined` 오류가 납니다. ② 를 아직 안 써서 `is_repeated_user` 가 없기 때문이니 정상입니다. 뒤에 `Did you mean: …` 이 붙어 나와도 같은 오류입니다.
-- ① 확인: ① 만 쓰고 실행해도 같은 `NameError: name 'is_repeated_user' is not defined` 가 나와야 합니다. 다른 오류(`TypeError` 등)가 나오면 ① 줄을 봅니다. 막히면: 위 `.index` 문법 상자의 `names = list(many.index)` 에서 `list( )` 를 빼고 이름만 바꿉니다.
-- ② 확인: ② 까지 쓰고 실행하면 `--- 단계 2: 먼저 확인할 실패 이벤트 7 개` 가 나온 뒤 `NameError: name 'reason' is not defined` 가 나와야 합니다. ③ 을 아직 안 써서 나는 오류입니다. 7 이 아니라 0 이면 ① 에 `.index` 가 빠졌습니다. 막히면: `isin` 문법 상자의 `df["user"].isin(blocked_users)` 에서 `df["user"]` 자리에 `users`, `blocked_users` 자리에 `repeated_names` 를 넣습니다.
-- ③ 확인: ③ 까지 쓰고 실행하면 단계 3 에 일곱 줄이 나오고 첫 줄이 `1 퇴사한 계정 dami SALES:QUERY 2026-11-02 11:02:00` 이면 성공입니다. 막히면: 위 ③ 문법 상자에서 `"dami", "SALES", "QUERY"` 자리에 `user, resource, permission_action` 을 넣습니다.
+- 채우기 전에 실행하면 단계 1 줄이 나온 뒤 `NameError: name 'is_repeated_user' is not defined` 오류가 납니다. (2) 를 아직 안 써서 `is_repeated_user` 가 없기 때문이니 정상입니다. 뒤에 `Did you mean: …` 이 붙어 나와도 같은 오류입니다.
+- (1) 확인: (1) 만 쓰고 실행해도 같은 `NameError: name 'is_repeated_user' is not defined` 가 나와야 합니다. 다른 오류(`TypeError` 등)가 나오면 (1) 줄을 봅니다. 막히면: 위 `.index` 문법 상자의 `names = list(many.index)` 에서 `list( )` 를 빼고 이름만 바꿉니다.
+- (2) 확인: (2) 까지 쓰고 실행하면 `--- 단계 2: 먼저 확인할 실패 이벤트 7 개` 가 나온 뒤 `NameError: name 'reason' is not defined` 가 나와야 합니다. (3) 을 아직 안 써서 나는 오류입니다. 7 이 아니라 0 이면 (1) 에 `.index` 가 빠졌습니다. 막히면: `isin` 문법 상자의 `df["user"].isin(blocked_users)` 에서 `df["user"]` 자리에 `users`, `blocked_users` 자리에 `repeated_names` 를 넣습니다.
+- (3) 확인: (3) 까지 쓰고 실행하면 단계 3 에 일곱 줄이 나오고 첫 줄이 `1 퇴사한 계정 dami SALES:QUERY 2026-11-02 11:02:00` 이면 성공입니다. 막히면: 위 (3) 문법 상자에서 `"dami", "SALES", "QUERY"` 자리에 `user, resource, permission_action` 을 넣습니다.
 
 <h3><code>exercise3-2_run.py</code></h3>
 
@@ -365,10 +365,10 @@ for priority in [1, 2, 3]:                                   # 우선순위대�
 <h2>순서</h2>
 
 1. **[VS Code]** 왼쪽 목록에서 `anomaly_detection` 폴더를 오른쪽 클릭 › **New File** 로 `access_detection.py` 와 `exercise3-2_run.py` 를 만들고, 위의 같은 이름 코드 상자를 각각 붙여 넣어 저장합니다. `access_detection.py` 의 `from rbac import check_permission` 은 시작하기에서 새로 만든 `anomaly_detection/rbac.py` 를 불러옵니다(`access_control/rbac.py` 가 아닙니다). 그래서 `anomaly_detection` 폴더에 `rbac.py` 와 `config/users.json` · `config/roles.json` 이 있어야 합니다.
-2. **[VS Code]** `access_detection.py` 의 `# ←` <mark>세 곳(① ~ ③)을 채웁니다</mark>. 위 판다스 문법 상자와 ③ 문법 상자를 참고해 씁니다. 막히면 아래 「실습 3-2 정리」를 봅니다.
+2. **[VS Code]** `access_detection.py` 의 `# ←` <mark>세 곳((1) ~ (3))을 채웁니다</mark>. 위 판다스 문법 상자와 (3) 문법 상자를 참고해 씁니다. 막히면 아래 「실습 3-2 정리」를 봅니다.
 
 <!-- checklist -->
-- [ ] `anomaly_detection` 폴더에 `access_detection.py` 를 만들어 붙여 넣고 빈칸 ① ~ ③ 을 채워 저장했다
+- [ ] `anomaly_detection` 폴더에 `access_detection.py` 를 만들어 붙여 넣고 빈칸 (1) ~ (3) 을 채워 저장했다
 - [ ] `anomaly_detection` 폴더에 `exercise3-2_run.py` 를 만들어 붙여 넣고 저장했다
 <!-- /checklist -->
 
@@ -386,7 +386,7 @@ for priority in [1, 2, 3]:                                   # 우선순위대�
 
 5. 다음 질문으로 실습 결과를 점검합니다.
    - [핵심 질문] 실행한 출력을 보고, 서버 실패 수와 먼저 확인할 이벤트 수, 1순위 사용자를 적어 주세요.
-   - [핵심 판단 근거] ① dami 의 실패 4개는 Lab 1 규칙으로 어떤 이유로 판정됐고, 왜 1순위일까요? ② gaeun 의 실패 3개는 규칙으로는 「허용」인데 서버가 거절했습니다. 공격이라고 확정할 수 있는지 적고, 먼저 무엇을 확인해야 하는지 적어 주세요.
+   - [핵심 판단 근거] (1) dami 의 실패 4개는 Lab 1 규칙으로 어떤 이유로 판정됐고, 왜 1순위일까요? (2) gaeun 의 실패 3개는 규칙으로는 「허용」인데 서버가 거절했습니다. 공격이라고 확정할 수 있는지 적고, 먼저 무엇을 확인해야 하는지 적어 주세요.
 
 **확인** — 단계 1 이 `9 개`, 단계 2 가 `7 개` 이고, 단계 3 의 일곱 줄 중 앞의 네 줄이 `1 퇴사한 계정 dami …`, 뒤의 세 줄이 `3 규칙은 허용인데 서버가 거절 gaeun …` 이면 성공입니다. 안 나오면 하단 바의 ‘정답 보기’로 연 해설의 출력과 맞춰 봅니다.
 

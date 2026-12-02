@@ -46,16 +46,16 @@ print(after == "잠김")                    # True  · 두 값이 같음 (= 하�
 
 | 코드 | 뜻 |
 |---|---|
-| `딕셔너리[키] = []` | 그 키의 값을 빈 리스트로 바꾼다 (①) |
-| `if 값 == "잠김":` | 두 값이 같으면 아래 줄을 실행한다 (②) |
-| `리스트.append(함수(…))` | 함수가 리턴한 값을 리스트에 더한다 (③) |
+| `딕셔너리[키] = []` | 그 키의 값을 빈 리스트로 바꾼다 (1) |
+| `if 값 == "잠김":` | 두 값이 같으면 아래 줄을 실행한다 (2) |
+| `리스트.append(함수(…))` | 함수가 리턴한 값을 리스트에 더한다 (3) |
 
-함수는 두 파일에 나뉘어 있고 실행 파일이 하나 더 있습니다. 대부분은 미리 채워 두었고, 직접 쓰는 곳은 **세 곳**(① · ② · ③)입니다.
+함수는 두 파일에 나뉘어 있고 실행 파일이 하나 더 있습니다. 대부분은 미리 채워 두었고, 직접 쓰는 곳은 **세 곳**((1) · (2) · (3))입니다.
 
 ```
-session_actions.py  terminate_sessions  : 계정의 세션 리스트를 비운다 (① 세션 종료)
+session_actions.py  terminate_sessions  : 계정의 세션 리스트를 비운다 ((1) 세션 종료)
                     find_open_sessions  : 잠긴 계정 중 열린 세션이 남은 계정을 모은다 (미리 채움)
-containment.py      contain_account     : 계정을 잠그고, 잠금이 확인되면 (②) 세션을 종료한다 (③)
+containment.py      contain_account     : 계정을 잠그고, 잠금이 확인되면 (2) 세션을 종료한다 (3)
 실행 파일           exercise2-2_run.py    : 요청마다 contain_account 를 호출하고, 다시 점검하고, 상태를 저장한다 (미리 채움)
 ```
 
@@ -69,12 +69,12 @@ containment.py      contain_account     : 계정을 잠그고, 잠금이 확인�
 
 <h2>할 일</h2>
 
-1. 작업 폴더 `network-study-notes/soar_response` 에 아래 코드로 `session_actions.py` · `containment.py` · `exercise2-2_run.py` 세 파일을 만들고, `# ←` 가 있는 <mark>세 곳</mark>(① · ② · ③)을 한 줄씩 채웁니다.
+1. 작업 폴더 `network-study-notes/soar_response` 에 아래 코드로 `session_actions.py` · `containment.py` · `exercise2-2_run.py` 세 파일을 만들고, `# ←` 가 있는 <mark>세 곳</mark>((1) · (2) · (3))을 한 줄씩 채웁니다.
 2. 채우기 <mark>전과 후</mark>에 한 번씩 실행해 단계 2 · 3 을 비교합니다.
 
 <h3><code>session_actions.py</code></h3>
 
-세션 종료와 점검입니다. 직접 쓰는 곳은 ① 입니다.
+세션 종료와 점검입니다. 직접 쓰는 곳은 (1) 입니다.
 
 - `state["sessions"].get(user, [])` 는 그 계정의 세션 리스트를 꺼내고, 세션 기록이 없는 계정이면 빈 리스트 `[]` 를 꺼냅니다. 그래서 `len(…)` 이 오류 없이 0 이 됩니다. `str(before_count)` 는 「응용과 Unit 3에 필요한 처리 함수 준비」 레슨에서 본 대로 숫자를 글자로 바꿉니다.
 
@@ -87,7 +87,7 @@ def terminate_sessions(user, state, incident_id, reason):  # 계정 · 상태 ·
     계정을 잠가도 이미 로그인한 세션은 남기 때문에, 잠근 뒤에 이어서 쓴다.
     """
     before_count = len(state["sessions"].get(user, []))    # 조치 전 세션 수
-    # ① state["sessions"][user] 에 빈 리스트를 저장한다 (세션을 모두 종료한다)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (1) state["sessions"][user] 에 빈 리스트를 저장한다 (세션을 모두 종료한다)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     state["sessions"][user] = []
     after_count = len(state["sessions"].get(user, []))     # 조치 뒤 세션 수를 다시 구한다
     return make_record("세션 종료", user, incident_id, "세션 " + str(before_count) + "개", "세션 " + str(after_count) + "개", reason)  # 조치 전 · 후 세션 수와 함께 기록한다
@@ -107,7 +107,7 @@ def find_open_sessions(state):                             # 연습용 시스템
 
 <h3><code>containment.py</code></h3>
 
-잠금과 세션 종료를 한 함수에서 순서대로 수행합니다. Unit 3 응용 3-1 도 이 파일의 함수를 불러와 사용합니다. 직접 쓰는 곳은 ② · ③ 입니다.
+잠금과 세션 종료를 한 함수에서 순서대로 수행합니다. Unit 3 응용 3-1 도 이 파일의 함수를 불러와 사용합니다. 직접 쓰는 곳은 (2) · (3) 입니다.
 
 ```python exercise
 from account_actions import lock_account                              # 실습 2-1에 만든 계정 잠금 함수를 불러온다
@@ -121,9 +121,9 @@ def contain_account(user, state, vip_accounts, incident_id, reason):  # 계정 �
     records = []                                                      # 조치 기록을 저장할 빈 리스트
     lock_record = lock_account(user, state, vip_accounts, incident_id, reason)  # 계정을 먼저 잠그고 기록을 받는다
     records.append(lock_record)                                       # 잠금 기록을 리스트에 추가한다
-    # ② lock_record 의 "after" 가 "잠김" 이면 (if, ==)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (2) lock_record 의 "after" 가 "잠김" 이면 (if, ==)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     if lock_record["after"] == "잠김":
-    # ③ terminate_sessions(user, state, incident_id, reason) 의 결과를 records 에 추가한다 (append)   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
+    # (3) terminate_sessions(user, state, incident_id, reason) 의 결과를 records 에 추가한다 (append)   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
 #|         records.append(terminate_sessions(user, state, incident_id, reason))
     return records                                                    # 조치 기록 리스트를 리턴한다
 ```
@@ -164,20 +164,20 @@ print("잠긴 계정:", load_state()["locked_users"])                           
 print("조치 기록:", len(load_json("containment_log.json")), "건")                       # 저장된 기록 수를 출력한다
 ```
 
-- 주석 줄은 그대로 두고, **각 주석 바로 아래 줄**에 씁니다. ① · ② 는 4칸, ③ 은 ② 의 `if` 안쪽 줄이라 8칸에서 시작합니다.
+- 주석 줄은 그대로 두고, **각 주석 바로 아래 줄**에 씁니다. (1) · (2) 는 4칸, (3) 은 (2) 의 `if` 안쪽 줄이라 8칸에서 시작합니다.
 
 <h3>직접 쓰는 곳</h3>
 
 | 빈칸 | 파일 · 함수 | 쓰는 줄 | 들여쓰기 |
 |---|---|---|---|
-| ① | `session_actions.py` · `terminate_sessions` | 세션 리스트를 빈 리스트로 (`= []`) | 4칸 |
-| ② | `containment.py` · `contain_account` | 잠금이 확인됐으면 (`if … ==`) | 4칸 |
-| ③ | `containment.py` · `contain_account` | 세션 종료 기록을 더하기 (`append`) | 8칸 |
+| (1) | `session_actions.py` · `terminate_sessions` | 세션 리스트를 빈 리스트로 (`= []`) | 4칸 |
+| (2) | `containment.py` · `contain_account` | 잠금이 확인됐으면 (`if … ==`) | 4칸 |
+| (3) | `containment.py` · `contain_account` | 세션 종료 기록을 더하기 (`append`) | 8칸 |
 
 - **채우기 전에 실행하면**: 오류 없이 돌아가지만 단계 2 에 잠금 세 줄만 나오고 「세션 종료」 줄이 없습니다. 단계 3 은 `빈틈이 남은 계정: ['junho', 'dami']`, 단계 4 는 `조치 기록: 3 건` 입니다. 잠금만 하면 빈틈이 오히려 늘어난다는 것을 보여 주는 결과입니다.
-- ① 확인: ① 만 채우고 실행하면 출력이 채우기 전과 **같습니다**. ① 이 들어 있는 `terminate_sessions` 를 ③ 에서 부르기 때문이니 정상입니다. 막히면: 문법 상자의 `sessions["dami"] = []` 에서 `sessions` 자리에 `state["sessions"]`, `"dami"` 자리에 `user` 를 넣습니다.
-- ② 확인: ② 만 쓰고 실행하면 `IndentationError: expected an indented block after 'if' statement` 가 나옵니다. ③ 을 아직 안 써서 나는 오류이니 정상입니다. 막히면: 문법 상자의 `after == "잠김"` 에서 `after` 자리에 `lock_record["after"]` 를 넣고, 앞에 `if`, 끝에 `:` 를 붙입니다.
-- ③ 확인: ③ 까지 쓰고 실행하면 단계 2 에 `INC-001 dami · 세션 2개 → 세션 0개 · 퇴사한 계정의 서버 요청` 이 나와야 합니다. `세션 2개 → 세션 2개` 면 ① 을, `gaeun` 의 세션 종료 줄이 나오면 ② 의 조건을 봅니다. 막히면: 바로 위 미리 채운 `records.append(lock_record)` 와 같은 모양이고, 괄호 안이 `terminate_sessions(user, state, incident_id, reason)` 입니다.
+- (1) 확인: (1) 만 채우고 실행하면 출력이 채우기 전과 **같습니다**. (1) 이 들어 있는 `terminate_sessions` 를 (3) 에서 부르기 때문이니 정상입니다. 막히면: 문법 상자의 `sessions["dami"] = []` 에서 `sessions` 자리에 `state["sessions"]`, `"dami"` 자리에 `user` 를 넣습니다.
+- (2) 확인: (2) 만 쓰고 실행하면 `IndentationError: expected an indented block after 'if' statement` 가 나옵니다. (3) 을 아직 안 써서 나는 오류이니 정상입니다. 막히면: 문법 상자의 `after == "잠김"` 에서 `after` 자리에 `lock_record["after"]` 를 넣고, 앞에 `if`, 끝에 `:` 를 붙입니다.
+- (3) 확인: (3) 까지 쓰고 실행하면 단계 2 에 `INC-001 dami · 세션 2개 → 세션 0개 · 퇴사한 계정의 서버 요청` 이 나와야 합니다. `세션 2개 → 세션 2개` 면 (1) 을, `gaeun` 의 세션 종료 줄이 나오면 (2) 의 조건을 봅니다. 막히면: 바로 위 미리 채운 `records.append(lock_record)` 와 같은 모양이고, 괄호 안이 `terminate_sessions(user, state, incident_id, reason)` 입니다.
 
 <h2>순서</h2>
 
@@ -191,11 +191,11 @@ print("조치 기록:", len(load_json("containment_log.json")), "건")          
    ```bash
    python exercise2-2_run.py
    ```
-3. **[VS Code]** `session_actions.py` 의 ①, `containment.py` 의 ② · ③ 을 씁니다. 위 「직접 쓰는 곳」의 확인과 맞춰 봅니다.
+3. **[VS Code]** `session_actions.py` 의 (1), `containment.py` 의 (2) · (3) 을 씁니다. 위 「직접 쓰는 곳」의 확인과 맞춰 봅니다.
 
 <!-- checklist -->
-- [ ] `session_actions.py` 의 ① 을 채운 뒤 저장했다
-- [ ] `containment.py` 의 ② · ③ 을 채운 뒤 저장했다
+- [ ] `session_actions.py` 의 (1) 을 채운 뒤 저장했다
+- [ ] `containment.py` 의 (2) · (3) 을 채운 뒤 저장했다
 <!-- /checklist -->
 
 4. **[터미널]** 다시 실행합니다. 출력은 네 단계입니다. 제목 줄은 줄 수에 넣지 않습니다. 단계 1 은 1줄, 단계 2 는 5줄, 단계 3 은 2줄, 단계 4 는 2줄입니다. 실행하면 `containment_state.json` 과 `containment_log.json` 이 이번 실행의 결과로 바뀝니다. <mark>Unit 3 실습 3-1 이 이 두 파일을 읽으니 지우지 않습니다.</mark>
@@ -232,11 +232,11 @@ print("조치 기록:", len(load_json("containment_log.json")), "건")          
 
 | 하려는 일 | 코드 · 말 |
 |---|---|
-| 딕셔너리에 값 저장하기 (①) | `state["sessions"][user] = []` |
+| 딕셔너리에 값 저장하기 (1) | `state["sessions"][user] = []` |
 | 보다 크면 | `if open_count > 0:` |
-| 리스트에 추가 (③) | `records.append(terminate_sessions(...))` |
+| 리스트에 추가 (3) | `records.append(terminate_sessions(...))` |
 | 함수 결과를 변수에 저장하기 | `lock_record = lock_account(...)` |
-| 같으면 (②) | `if lock_record["after"] == "잠김":` |
+| 같으면 (2) | `if lock_record["after"] == "잠김":` |
 | 함수 호출만 하기 | `save_state(state)` |
 
 </details>

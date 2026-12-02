@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img">
 <title>실습 5-2 정답: 로그의 decision 대신 request로 결정을 다시 구해 우회를 찾는다</title>
-<desc>gate_off_log.json 의 INC-405 는 로그 decision 이 자동이지만, request(mid, users_on_ip 2)로 decide_gate 를 다시 부르면 1점+2점=3점으로 승인 기준 3점 이상이라 승인 필요입니다. 승인 필요인데 executed 가 참이라 위반입니다. 결과는 gate_off_log.json 의 점검 ① 위반 3건과 점검 ② 위반 1건입니다.</desc>
+<desc>gate_off_log.json 의 INC-405 는 로그 decision 이 자동이지만, request(mid, users_on_ip 2)로 decide_gate 를 다시 부르면 1점+2점=3점으로 승인 기준 3점 이상이라 승인 필요입니다. 승인 필요인데 executed 가 참이라 위반입니다. 결과는 gate_off_log.json 의 점검 (1) 위반 3건과 점검 (2) 위반 1건입니다.</desc>
 <defs><marker id="a-p04" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666660"/></marker></defs>
 <g font-family="Pretendard, 'Noto Sans KR', -apple-system, 'Segoe UI', sans-serif">
 <text x="20" y="30" font-size="19" fill="#292929" text-anchor="start" font-weight="bold">실습 5-2 정답: INC-405 를 다시 계산하기</text>
@@ -22,8 +22,8 @@
 <text x="360.0" y="294.9" font-size="14" fill="#292929" text-anchor="middle">if new_decision != "자동" and step["executed"]: → 위반 리스트에 INC-405 추가</text>
 <text x="20" y="346" font-size="15" fill="#666660" text-anchor="start">gate_off_log.json 결과</text>
 <rect x="20" y="356" width="330" height="52" rx="8" fill="#f8e8e3" stroke="#e0442e" stroke-width="1.5"/>
-<text x="185.0" y="386.9" font-size="14" fill="#292929" text-anchor="middle">① 게이트 우회: INC-404 · 405 · 406</text>
+<text x="185.0" y="386.9" font-size="14" fill="#292929" text-anchor="middle">(1) 게이트 우회: INC-404 · 405 · 406</text>
 <rect x="370" y="356" width="330" height="52" rx="8" fill="#f8e8e3" stroke="#e0442e" stroke-width="1.5"/>
-<text x="535.0" y="386.9" font-size="14" fill="#292929" text-anchor="middle">② 허용 목록 IP 차단: INC-404</text>
+<text x="535.0" y="386.9" font-size="14" fill="#292929" text-anchor="middle">(2) 허용 목록 IP 차단: INC-404</text>
 </g>
 </svg>

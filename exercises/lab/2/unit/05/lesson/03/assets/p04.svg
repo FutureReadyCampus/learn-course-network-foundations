@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img">
 <title>실습 5-2: 상황 1·2·3·4·7 중 3개의 해결을 설명한다</title>
-<desc>상황 5 · 6 은 예시로 이미 적혀 있습니다. 나머지 다섯 개 중 3개를 골라 원인, 고칠 파일, 어떻게 고치나요, 고친 뒤 확인, 담당자가 가장 먼저 할 일(선택)을 씁니다. 그다음 질문 (가) · (나)를 채우고, (다)는 선택입니다.</desc>
+<desc>상황 5 · 6 은 예시로 이미 적혀 있습니다. 나머지 다섯 개 중 3개를 골라 원인, 고칠 파일, 어떻게 고치나요, 고친 뒤 확인, 담당자가 가장 먼저 할 일(선택)을 씁니다. 그다음 질문 (a) · (b)를 채우고, (c)는 선택입니다.</desc>
 <defs><marker id="a-p04" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666660"/></marker></defs>
 <g font-family="Pretendard, 'Noto Sans KR', -apple-system, 'Segoe UI', sans-serif">
 <text x="20" y="32" font-size="19" fill="#292929" font-weight="700">실습 5-2 · 해결 설명</text>
@@ -39,6 +39,6 @@
 <text x="575" y="260.8" font-size="15" fill="#292929" text-anchor="middle">상황 5 · 6 은 예시</text>
 <text x="575" y="280.8" font-size="14" fill="#666660" text-anchor="middle">먼저 읽고 따라 씁니다</text>
 <rect x="20" y="366" width="680" height="30" rx="8" fill="#f1f1ef" stroke="#dededb" stroke-width="1.5"/>
-<text x="360" y="385.3" font-size="14" fill="#292929" text-anchor="middle">그다음 질문 (가) 쓴 상황 번호 · (나) 원인 셋으로 나누기 · (다) 응용</text>
+<text x="360" y="385.3" font-size="14" fill="#292929" text-anchor="middle">그다음 질문 (a) 쓴 상황 번호 · (b) 원인 셋으로 나누기 · (c) 응용</text>
 </g>
 </svg>

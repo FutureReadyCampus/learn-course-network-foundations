@@ -30,13 +30,13 @@ python exercise4-1_run.py
 
 `score_findings` 안의 두 곳입니다.
 
-① 은 `# ①` 주석 바로 아래(4칸)에 씁니다.
+(1) 은 `# (1)` 주석 바로 아래(4칸)에 씁니다.
 
 ```python
     points = findings_table["rule"].map(WEIGHTS)       # rule 열을 꺼내 바로 규칙마다 점수를 채운다(map)
 ```
 
-② 는 미리 채운 `findings_table["points"] = points` 와 `grouped = …` 두 줄 뒤, `# ②` 주석 바로 아래(4칸)에 씁니다. ① 과 ② 는 떨어져 있으니 한 상자처럼 이어 붙이지 않습니다.
+(2) 는 미리 채운 `findings_table["points"] = points` 와 `grouped = …` 두 줄 뒤, `# (2)` 주석 바로 아래(4칸)에 씁니다. (1) 과 (2) 는 떨어져 있으니 한 상자처럼 이어 붙이지 않습니다.
 
 ```python
     totals = grouped["points"].sum()                   # 그룹에서 points 열을 골라 바로 합계를 구한다(sum)
@@ -48,12 +48,12 @@ python exercise4-1_run.py
 
 <h3>이 실습에서 답할 질문</h3>
 
-- **(가) 질문:** 실행한 출력을 보고, high · mid · low 에 각각 어떤 대상이 들어갔는지 적어 주세요.
-- **(나) 질문:** seoyeon 의 점수가 어떤 규칙의 점수를 더해 나왔는지 적고, 점수만 저장하지 않고 이유(`reasons`)를 함께 저장하는 까닭을 적어 주세요.
-- **(다) 질문:** 198.51.100.90 은 경로 스캔 하나에 해당하지만 low 입니다. low 는 점수 기준상 낮은 등급이라는 뜻입니다. low 인 이유를 점수와 기준으로 설명하고, 이 IP 의 기록을 무시해도 되는지 샘플의 값(그 IP 의 요청 3개의 `result`)으로 판단해 적어 주세요.
+- **(a) 질문:** 실행한 출력을 보고, high · mid · low 에 각각 어떤 대상이 들어갔는지 적어 주세요.
+- **(b) 질문:** seoyeon 의 점수가 어떤 규칙의 점수를 더해 나왔는지 적고, 점수만 저장하지 않고 이유(`reasons`)를 함께 저장하는 까닭을 적어 주세요.
+- **(c) 질문:** 198.51.100.90 은 경로 스캔 하나에 해당하지만 low 입니다. low 는 점수 기준상 낮은 등급이라는 뜻입니다. low 인 이유를 점수와 기준으로 설명하고, 이 IP 의 기록을 무시해도 되는지 샘플의 값(그 IP 의 요청 3개의 `result`)으로 판단해 적어 주세요.
 
 
-- (가) 출력은 다음과 같고, high 는 <mark style="background:#bde3ff">**dami**</mark>, mid 는 <mark style="background:#bde3ff">**seoyeon · gaeun · jiwoo**</mark>, low 는 <mark style="background:#bde3ff">**198.51.100.90**</mark> 입니다.
+- (a) 출력은 다음과 같고, high 는 <mark style="background:#bde3ff">**dami**</mark>, mid 는 <mark style="background:#bde3ff">**seoyeon · gaeun · jiwoo**</mark>, low 는 <mark style="background:#bde3ff">**198.51.100.90**</mark> 입니다.
 
 ```
 --- 단계 1: 탐지된 규칙 8 건
@@ -74,9 +74,9 @@ mid jiwoo 35 ['업무 시간 밖 로그인', '평소와 다른 IP']
 low 198.51.100.90 30 ['경로 스캔']
 ```
 
-- (나) seoyeon 의 45점은 <mark>평소와 다른 IP 20 + 대량 다운로드 25</mark> 를 더한 값입니다.
+- (b) seoyeon 의 45점은 <mark>평소와 다른 IP 20 + 대량 다운로드 25</mark> 를 더한 값입니다.
   - 이유를 함께 저장하는 까닭은 담당자가 점수만으로는 왜 올라왔는지 알 수 없기 때문입니다. 규칙 이름이 있으면 「평소와 다른 IP · 대량 다운로드(SaaS)」로 근거를 바로 설명하고, 기준을 바꿀 때 어떤 규칙이 영향을 주는지도 따질 수 있습니다.
-- (다) 198.51.100.90 은 경로 스캔 30점뿐이라 <mark>mid 기준 35에 못 미쳐 low</mark> 입니다.
+- (c) 198.51.100.90 은 경로 스캔 30점뿐이라 <mark>mid 기준 35에 못 미쳐 low</mark> 입니다.
   - <mark>low 는 점수 기준상 낮은 등급이라는 뜻이고, 기록을 무시해도 된다는 뜻은 아닙니다.</mark> 샘플에서 이 IP 는 09:20:10 ~ 09:20:12 에 스캐너 경로 3종류를 요청했고 모두 실패했습니다. IP 에 적용되는 규칙은 경로 스캔(30점) 하나뿐이라 mid 기준 35 에 닿을 수 없어서 항상 low 입니다. 그래도 이 IP 의 이벤트는 다시 확인할 수 있게 남깁니다.
 
 <h2>왜</h2>
@@ -85,8 +85,8 @@ low 198.51.100.90 30 ['경로 스캔']
 
 <h2>자주 틀리는 곳</h2>
 
-- ① 에서 `WEIGHTS` 를 따옴표로 묶어 `.map("WEIGHTS")` 로 쓰면 `TypeError: 'str' object is not callable` 오류가 납니다. **`WEIGHTS` 는 딕셔너리 변수 이름이라 따옴표 없이 씁니다.**
-- ② `.sum()` 에서 괄호를 빼면 오류가 납니다. 괄호 없는 `grouped["points"].sum` 은 합계 값이 아니라 아직 실행하지 않은 메서드(method · 메서드, 점 뒤에 붙여 쓰는 함수)라서 다음 줄의 `totals.sort_values` 에서 `AttributeError` 가 납니다.
+- (1) 에서 `WEIGHTS` 를 따옴표로 묶어 `.map("WEIGHTS")` 로 쓰면 `TypeError: 'str' object is not callable` 오류가 납니다. **`WEIGHTS` 는 딕셔너리 변수 이름이라 따옴표 없이 씁니다.**
+- (2) `.sum()` 에서 괄호를 빼면 오류가 납니다. 괄호 없는 `grouped["points"].sum` 은 합계 값이 아니라 아직 실행하지 않은 메서드(method · 메서드, 점 뒤에 붙여 쓰는 함수)라서 다음 줄의 `totals.sort_values` 에서 `AttributeError` 가 납니다.
   - 실행하면 다음 오류가 납니다(<mark style="background:#ffc4d6">`'function' object has no attribute 'sort_values'`</mark> 또는 비슷한 문구가 나오면 이 실수입니다).
 
 ```
@@ -124,16 +124,16 @@ python exercise4-2_run.py
 `apply_exception` 안
 
 ```python
-    # ① alerts 의 "ip" 열이 TRUSTED_IPS 안에 있는지 isin 으로 구해 is_trusted 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (1) alerts 의 "ip" 열이 TRUSTED_IPS 안에 있는지 isin 으로 구해 is_trusted 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
     is_trusted = alerts["ip"].isin(TRUSTED_IPS)       # 각 알림의 IP 가 믿는 IP 리스트에 있는지 구한다
-    # ② is_ip_rule 과 is_trusted 가 모두 True 인 행을 & 로 구해 is_removed 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (2) is_ip_rule 과 is_trusted 가 모두 True 인 행을 & 로 구해 is_removed 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
     is_removed = is_ip_rule & is_trusted              # IP 규칙의 알림이면서 믿는 IP 에서 온 것만 True 로 만든다
 ```
 
 `find_removed_users` 안
 
 ```python
-    # ③ removed_alerts 의 "user" 열에서 같은 값은 한 번씩만 .unique() 로 꺼내 removed_users 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (3) removed_alerts 의 "user" 열에서 같은 값은 한 번씩만 .unique() 로 꺼내 removed_users 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
     removed_users = removed_alerts["user"].unique()   # 같은 사용자는 한 번씩만 꺼낸다
 ```
 
@@ -143,12 +143,12 @@ python exercise4-2_run.py
 
 <h3>이 실습에서 답할 질문</h3>
 
-- **(가) 질문:** 실행한 출력을 보고, 적용 전후의 오탐 수와 빠진 알림을 적어 주세요.
-- **(나) 질문:** 예외 규칙을 적용한 뒤 오탐이 몇 개에서 몇 개로 줄었나요? A3(jiwoo 의 업무 시간 밖 로그인)은 같은 IP 인데 왜 줄어들지 않았는지도 적어 주세요.
-- **(다) 질문:** `SaaS 평소와 다른 IP` 규칙에서 `203.0.113.80` 을 믿는 IP 로 두면, 이 IP 에서 오는 진짜 공격을 그 규칙으로는 놓칠 수 있습니다. 어떤 경우인지 한 가지 적어 주세요.
+- **(a) 질문:** 실행한 출력을 보고, 적용 전후의 오탐 수와 빠진 알림을 적어 주세요.
+- **(b) 질문:** 예외 규칙을 적용한 뒤 오탐이 몇 개에서 몇 개로 줄었나요? A3(jiwoo 의 업무 시간 밖 로그인)은 같은 IP 인데 왜 줄어들지 않았는지도 적어 주세요.
+- **(c) 질문:** `SaaS 평소와 다른 IP` 규칙에서 `203.0.113.80` 을 믿는 IP 로 두면, 이 IP 에서 오는 진짜 공격을 그 규칙으로는 놓칠 수 있습니다. 어떤 경우인지 한 가지 적어 주세요.
 
 
-- (가) 출력은 다음과 같고, 오탐은 <mark style="background:#bde3ff">**4개에서 2개**</mark>로 줄었고 빠진 알림은 <mark style="background:#bde3ff">**A4 · A5**</mark>(사용자 jiwoo · seoyeon), 빠진 진짜 문제 알림은 <mark style="background:#bde3ff">**0개**</mark>입니다.
+- (a) 출력은 다음과 같고, 오탐은 <mark style="background:#bde3ff">**4개에서 2개**</mark>로 줄었고 빠진 알림은 <mark style="background:#bde3ff">**A4 · A5**</mark>(사용자 jiwoo · seoyeon), 빠진 진짜 문제 알림은 <mark style="background:#bde3ff">**0개**</mark>입니다.
 
 ```
 --- 단계 1: 예외 규칙을 적용하기 전 ---
@@ -166,9 +166,9 @@ python exercise4-2_run.py
 진짜 문제였던 알림 수: 0
 ```
 
-- (나) 오탐이 <mark style="background:#bde3ff">4개에서 2개로 줄었습니다.</mark> A3 은 같은 IP `203.0.113.80` 에서 왔지만 규칙이 `SaaS 업무 시간 밖 로그인` 이라서, <mark style="background:#bde3ff">예외 규칙이 `IP_RULE` 의 알림만 빼도록 정했기 때문에</mark> 그대로 남았습니다.
+- (b) 오탐이 <mark style="background:#bde3ff">4개에서 2개로 줄었습니다.</mark> A3 은 같은 IP `203.0.113.80` 에서 왔지만 규칙이 `SaaS 업무 시간 밖 로그인` 이라서, <mark style="background:#bde3ff">예외 규칙이 `IP_RULE` 의 알림만 빼도록 정했기 때문에</mark> 그대로 남았습니다.
   - A3 까지 빼려면 그 규칙에도 예외를 따로 정해야 하고, 그때도 빠진 진짜 문제가 없는지 다시 확인합니다.
-- (다) 믿는 IP 에서 <mark style="background:#bde3ff">계정이 도용되어 로그인해도</mark> 이 규칙은 알림을 내지 않습니다. 예를 들어 협력사 사무실에 있는 누군가가 다른 직원의 계정으로 접속해도 「평소와 다른 IP」 알림은 나지 않습니다.
+- (c) 믿는 IP 에서 <mark style="background:#bde3ff">계정이 도용되어 로그인해도</mark> 이 규칙은 알림을 내지 않습니다. 예를 들어 협력사 사무실에 있는 누군가가 다른 직원의 계정으로 접속해도 「평소와 다른 IP」 알림은 나지 않습니다.
   - 그래서 다른 규칙(대량 다운로드 등)은 예외에서 빼고 그대로 둡니다. 예외는 근거와 함께 기록하고 주기적으로 다시 검토합니다.
 
 <h2>왜</h2>
@@ -177,7 +177,7 @@ python exercise4-2_run.py
 
 <h2>자주 틀리는 곳</h2>
 
-- ② `is_removed = is_ip_rule & is_trusted` 에서 `is_ip_rule &` 를 빼고 `is_removed = is_trusted` 로 쓰면 오류는 나지 않지만 <mark>**단계 4의 `진짜 문제였던 알림 수:` 가 0이 아니라 1로 나옵니다.**</mark> 같은 IP 에서 온 A3 · A6 까지 빠지고, 빠진 A6 은 진짜 문제입니다.
+- (2) `is_removed = is_ip_rule & is_trusted` 에서 `is_ip_rule &` 를 빼고 `is_removed = is_trusted` 로 쓰면 오류는 나지 않지만 <mark>**단계 4의 `진짜 문제였던 알림 수:` 가 0이 아니라 1로 나옵니다.**</mark> 같은 IP 에서 온 A3 · A6 까지 빠지고, 빠진 A6 은 진짜 문제입니다.
   - 이때 출력은 다음과 같습니다(<mark style="background:#ffc4d6">`빠진 알림 수: 4`</mark> 와 <mark style="background:#ffc4d6">`진짜 문제였던 알림 수: 1`</mark> 이 나오면 이 실수입니다).
 
 ```
@@ -202,11 +202,11 @@ python exercise4-2_run.py
 
 | 잘못 쓴 코드 | 나오는 오류 |
 |---|---|
-| ① `alerts["ip"] == TRUSTED_IPS` | `ValueError: ('Lengths must match to compare', …)` |
-| ② `is_ip_rule and is_trusted` | `ValueError: The truth value of a Series is ambiguous. …` |
-| ③ `.unique` (괄호 빠짐) | `TypeError: 'method' object is not iterable` |
+| (1) `alerts["ip"] == TRUSTED_IPS` | `ValueError: ('Lengths must match to compare', …)` |
+| (2) `is_ip_rule and is_trusted` | `ValueError: The truth value of a Series is ambiguous. …` |
+| (3) `.unique` (괄호 빠짐) | `TypeError: 'method' object is not iterable` |
 
-- ① 리스트 안에 있는지는 `==` 가 아니라 `.isin(리스트)` 로 구합니다. ② 표의 열 두 개를 합칠 때는 `and` 가 아니라 `&` 를 씁니다. ③ `.unique()` 는 괄호까지 써야 값이 나옵니다.
+- (1) 리스트 안에 있는지는 `==` 가 아니라 `.isin(리스트)` 로 구합니다. (2) 표의 열 두 개를 합칠 때는 `and` 가 아니라 `&` 를 씁니다. (3) `.unique()` 는 괄호까지 써야 값이 나옵니다.
 
 <h2>관제에서는</h2>
 
@@ -230,20 +230,20 @@ python apply4-1_run.py
 
 직접 쓰는 곳은 세 함수입니다.
 
-① `attach_user_to_web` 안
+(1) `attach_user_to_web` 안
 
 ```python
     users = web_part["ip"].map(ip_user)                # ip 열을 꺼내 바로 IP 마다 사용자를 찾아 채운다(map)
 ```
 
-② `build_timeline` 안
+(2) `build_timeline` 안
 
 ```python
     timeline = pd.concat([server_part, saas_part, web_part])  # 세 표를 위아래로 연결해 표 하나로 만든다
     timeline = timeline.sort_values(["user", "time"])  # user 순으로, 같은 user 는 time 순으로 정렬한다
 ```
 
-③ `find_chains` 안 — 4번 주석 위의 `if has_many_sources and is_close:` 줄은 이미 있으니 붙이지 않습니다. 두 줄 모두 그 `if` 안쪽입니다.
+(3) `find_chains` 안 — 4번 주석 위의 `if has_many_sources and is_close:` 줄은 이미 있으니 붙이지 않습니다. 두 줄 모두 그 `if` 안쪽입니다.
 
 4번 주석 아래
 
@@ -263,12 +263,12 @@ python apply4-1_run.py
 
 <h3>이 실습에서 답할 질문</h3>
 
-- **(가) 질문:** 실행한 출력을 보고, 연결된 사건의 사용자와 이유를 적어 주세요.
-- **(나) 질문:** 단계 2에 나온 gaeun 의 이벤트 5개는 어느 로그(`source`)에서 왔고, 왜 한 사건으로 연결됐나요? 이 사건만으로 공격이라고 확정할 수 있는지도 적어 주세요.
-- **(다) 질문:** seoyeon 은 서로 다른 로그에 나오지만 연결되지 않았습니다. 단계 4 의 두 숫자(로그 종류 수와 처음부터 마지막까지의 분)로 두 조건을 비교해 연결되지 않은 이유를 설명하고, 하나의 사건으로 연결하지 않아서 탐지하지 못할 수 있는 것을 실습 4-1 출력의 seoyeon 이유(규칙)와 연결해 적어 주세요.
+- **(a) 질문:** 실행한 출력을 보고, 연결된 사건의 사용자와 이유를 적어 주세요.
+- **(b) 질문:** 단계 2에 나온 gaeun 의 이벤트 5개는 어느 로그(`source`)에서 왔고, 왜 한 사건으로 연결됐나요? 이 사건만으로 공격이라고 확정할 수 있는지도 적어 주세요.
+- **(c) 질문:** seoyeon 은 서로 다른 로그에 나오지만 연결되지 않았습니다. 단계 4 의 두 숫자(로그 종류 수와 처음부터 마지막까지의 분)로 두 조건을 비교해 연결되지 않은 이유를 설명하고, 하나의 사건으로 연결하지 않아서 탐지하지 못할 수 있는 것을 실습 4-1 출력의 seoyeon 이유(규칙)와 연결해 적어 주세요.
 
 
-- (가) 출력은 다음과 같고, 연결된 사건은 <mark style="background:#bde3ff">**gaeun**</mark> 한 명이며 이유는 「서로 다른 로그 3종류 · 41분 안」입니다.
+- (a) 출력은 다음과 같고, 연결된 사건은 <mark style="background:#bde3ff">**gaeun**</mark> 한 명이며 이유는 「서로 다른 로그 3종류 · 41분 안」입니다.
 
 ```
 --- 단계 1: IP 로 사용자를 알 수 있는 웹 실패 이벤트 1 개
@@ -285,9 +285,9 @@ gaeun 의 이벤트 (시각 · 로그 · 행동 · 결과)
 {'user': 'seoyeon', 'source_count': 2, 'span_minutes': 555}
 ```
 
-- (나) gaeun 의 이벤트 5개는 <mark>웹(`web`) 1개 · 판정 서버(`server`) 3개 · SaaS(`saas`) 1개</mark>이고, 서로 다른 로그가 3종류이며 09:33 부터 10:14 까지 41분 안에 모여 있어서 연결됐습니다.
+- (b) gaeun 의 이벤트 5개는 <mark>웹(`web`) 1개 · 판정 서버(`server`) 3개 · SaaS(`saas`) 1개</mark>이고, 서로 다른 로그가 3종류이며 09:33 부터 10:14 까지 41분 안에 모여 있어서 연결됐습니다.
   - <mark>공격이라고 확정할 수 없습니다.</mark> 서버의 거절 3개는 Lab 1(접근통제) 규칙으로는 「허용」이었고, 웹의 `/admin` 실패는 1건이며, SaaS 로그인은 성공했습니다. 같은 시간대에 여러 로그가 확인될 뿐, 원인은 이 기록만으로 알 수 없습니다.
-- (다) seoyeon 은 단계 4 에서 <mark>로그 종류 2</mark>(서버 · SaaS)로 조건 ①(2 이상)을 만족하지만, 처음부터 마지막까지가 <mark>555분</mark>(09:05 ~ 18:20)으로 조건 ②(60분 이내)를 만족하지 못해 연결되지 않았습니다.
+- (c) seoyeon 은 단계 4 에서 <mark>로그 종류 2</mark>(서버 · SaaS)로 조건 (1)(2 이상)을 만족하지만, 처음부터 마지막까지가 <mark>555분</mark>(09:05 ~ 18:20)으로 조건 (2)(60분 이내)를 만족하지 못해 연결되지 않았습니다.
   - 하나의 사건으로 연결하지 않으면 서버의 `SETTLE:QUERY` 거절(권한 없음)과 실습 4-1에서 본 seoyeon 의 이유(평소와 다른 IP · 대량 다운로드)가 같은 사용자의 기록이라는 점을 <mark>탐지 결과에서 확인하기 어렵습니다.</mark>
 
 <h2>왜</h2>
@@ -331,7 +331,7 @@ python apply4-2_run.py
 
 직접 쓰는 곳은 세 함수입니다.
 
-① `find_false_alarms` 안
+(1) `find_false_alarms` 안
 
 ```python
     is_false = ~is_real                               # True 와 False 를 뒤집어 문제가 아니었던 알림을 True 로 만든다
@@ -339,7 +339,7 @@ python apply4-2_run.py
     false_alarm_rule_counts = false_alarms["rule"].value_counts()  # 오탐이 규칙마다 몇 개인지 센다
 ```
 
-② `find_missed` 안 — 4번과 5번 주석 사이에 미리 채운 `is_caught = …` 줄이 있습니다. 세 줄을 한 번에 붙이지 말고, 아래 상자를 하나씩 해당 번호 주석 바로 아래에 붙입니다.
+(2) `find_missed` 안 — 4번과 5번 주석 사이에 미리 채운 `is_caught = …` 줄이 있습니다. 세 줄을 한 번에 붙이지 말고, 아래 상자를 하나씩 해당 번호 주석 바로 아래에 붙입니다.
 
 4번 주석 아래(미리 채운 `is_caught = …` 줄보다 위)
 
@@ -359,7 +359,7 @@ python apply4-2_run.py
     missed_problems = problems[is_missed]             # True 인 행만 골라 새 표로 만든다
 ```
 
-③ `count_real_alerts` 안
+(3) `count_real_alerts` 안
 
 ```python
     real_alert_count = is_real.sum()                  # True 가 몇 개인지 더해서 센다 (True 는 1, False 는 0)
@@ -371,12 +371,12 @@ python apply4-2_run.py
 
 <h3>이 실습에서 답할 질문</h3>
 
-- **(가) 질문:** 실행한 출력을 보고, 알림 수와 오탐 수와 미탐 수를 적어 주세요.
-- **(나) 질문:** A2(gaeun)는 조사해 보니 서버 설정 오류여서 오탐으로 셌습니다. 이 알림이 오탐인 이유와, 그래도 한 번은 확인해야 했던 이유를 적어 주세요.
-- **(다) 질문:** 미탐인 P5(seoyeon 의 권한 없는 정산 조회 시도)는 왜 알림이 나지 않았을까요? 그 문제를 찾으려면 어떤 규칙이 필요한지도 적어 주세요.
+- **(a) 질문:** 실행한 출력을 보고, 알림 수와 오탐 수와 미탐 수를 적어 주세요.
+- **(b) 질문:** A2(gaeun)는 조사해 보니 서버 설정 오류여서 오탐으로 셌습니다. 이 알림이 오탐인 이유와, 그래도 한 번은 확인해야 했던 이유를 적어 주세요.
+- **(c) 질문:** 미탐인 P5(seoyeon 의 권한 없는 정산 조회 시도)는 왜 알림이 나지 않았을까요? 그 문제를 찾으려면 어떤 규칙이 필요한지도 적어 주세요.
 
 
-- (가) 출력은 다음과 같고, 알림은 <mark style="background:#bde3ff">**7개**</mark>, 오탐은 <mark style="background:#bde3ff">**4개**</mark>, 미탐은 <mark style="background:#bde3ff">**2개**</mark>입니다.
+- (a) 출력은 다음과 같고, 알림은 <mark style="background:#bde3ff">**7개**</mark>, 오탐은 <mark style="background:#bde3ff">**4개**</mark>, 미탐은 <mark style="background:#bde3ff">**2개**</mark>입니다.
 
 ```
 --- 단계 1: 알림 전체 ---
@@ -397,10 +397,10 @@ Name: count, dtype: int64
 놓친 문제: P5 seoyeon 권한 없는 정산 조회를 시도함
 ```
 
-- (나) A2(gaeun)는 규칙이 정한 조건(서버 거절 3번 이상)에는 맞았지만, 조사해 보니 <mark style="background:#bde3ff">서버 설정 오류였고 공격이나 권한 문제가 아니었습니다.</mark> 그래서 오탐입니다.
+- (b) A2(gaeun)는 규칙이 정한 조건(서버 거절 3번 이상)에는 맞았지만, 조사해 보니 <mark style="background:#bde3ff">서버 설정 오류였고 공격이나 권한 문제가 아니었습니다.</mark> 그래서 오탐입니다.
   - 그래도 한 번은 확인해야 했던 이유: 조사하기 전에는 설정 오류인지 공격인지 알 수 없기 때문입니다. <mark style="background:#bde3ff">오탐인지는 확인한 뒤에야 알 수 있습니다.</mark>
   - 오탐을 세는 것은 확인한 알림 중 문제가 아니었던 것의 개수를 세는 일입니다.
-- (다) P5(seoyeon 의 `SETTLE:QUERY`)는 서버가 한 번 거절했을 뿐이라 「3번 이상 거절」 규칙에 걸리지 않았습니다. 그래서 <mark style="background:#bde3ff">알림이 나지 않았습니다.</mark>
+- (c) P5(seoyeon 의 `SETTLE:QUERY`)는 서버가 한 번 거절했을 뿐이라 「3번 이상 거절」 규칙에 걸리지 않았습니다. 그래서 <mark style="background:#bde3ff">알림이 나지 않았습니다.</mark>
   - 필요한 규칙의 예: 정산처럼 중요한 자원에 권한 없이 접근을 시도하면 한 번만 거절돼도 알리는 규칙입니다.
   - 이런 규칙은 횟수가 아니라 대상의 중요도를 보기 때문에 오탐이 늘 수 있습니다.
 
@@ -451,13 +451,13 @@ python apply4-3_run.py
 
 직접 쓰는 곳은 세 함수입니다.
 
-① `merge_alerts` 안
+(1) `merge_alerts` 안
 
 ```python
     all_alerts = pd.concat([alerts, login_alerts])    # 두 알림 표를 위아래로 이어 붙인다
 ```
 
-② `evaluate` 안
+(2) `evaluate` 안
 
 ```python
     caught_ids = all_alerts["problem"].dropna()       # 문제 번호가 비어 있는 알림(오탐)을 빼고 번호만 남긴다
@@ -466,7 +466,7 @@ python apply4-3_run.py
     missed_problems = problems[is_missed]             # True 인 행만 골라 새 표로 만든다
 ```
 
-③ `make_summary` 안
+(3) `make_summary` 안
 
 ```python
     summary = "알림 " + str(alert_count) + "개 중 오탐 " + str(false_alarm_count) + "개 · 놓친 문제 " + str(missed_count) + "개"  # 문자열과 숫자를 이어 한 문장으로 만든다
@@ -478,12 +478,12 @@ python apply4-3_run.py
 
 <h3>이 실습에서 답할 질문</h3>
 
-- **(가) 질문:** 실행한 출력을 보고, 한 문장 요약을 적어 주세요.
-- **(나) 질문:** 로그인 규칙의 알림을 합치자 놓친 문제가 몇 개에서 몇 개로 줄었나요? P4 가 잡힌 이유와, 오탐이 늘지 않은 이유를 함께 적어 주세요.
-- **(다) 질문:** 아직 놓친 P5(seoyeon 의 권한 없는 정산 조회 시도)를 찾으려면 어떤 규칙이 필요하고, 그 규칙을 더하면 오탐이 늘 수 있는 이유는 무엇인지 적어 주세요.
+- **(a) 질문:** 실행한 출력을 보고, 한 문장 요약을 적어 주세요.
+- **(b) 질문:** 로그인 규칙의 알림을 합치자 놓친 문제가 몇 개에서 몇 개로 줄었나요? P4 가 잡힌 이유와, 오탐이 늘지 않은 이유를 함께 적어 주세요.
+- **(c) 질문:** 아직 놓친 P5(seoyeon 의 권한 없는 정산 조회 시도)를 찾으려면 어떤 규칙이 필요하고, 그 규칙을 더하면 오탐이 늘 수 있는 이유는 무엇인지 적어 주세요.
 
 
-- (가) 출력은 다음과 같고, 한 문장 요약은 <mark style="background:#bde3ff">**「알림 6개 중 오탐 2개 · 놓친 문제 1개」**</mark>입니다.
+- (a) 출력은 다음과 같고, 한 문장 요약은 <mark style="background:#bde3ff">**「알림 6개 중 오탐 2개 · 놓친 문제 1개」**</mark>입니다.
 
 ```
 --- 단계 1: 믿는 IP 예외 규칙 적용 ---
@@ -500,10 +500,10 @@ python apply4-3_run.py
 알림 6개 중 오탐 2개 · 놓친 문제 1개
 ```
 
-- (나) 놓친 문제가 <mark style="background:#bde3ff">2개(P4 · P5)에서 1개(P5)로 줄었습니다.</mark>
+- (b) 놓친 문제가 <mark style="background:#bde3ff">2개(P4 · P5)에서 1개(P5)로 줄었습니다.</mark>
   - P4 가 잡힌 이유: 로그인 규칙의 알림 A8 이 `problem` 열에 `P4` 를 가리키기 때문에 「알림이 난 문제」에 들어갑니다.
   - 오탐이 늘지 않은 이유: A8 은 조사해 보니 진짜 문제(`real` 이 `True`)였기 때문에, 오탐은 실습 4-2에서 줄인 2개(A2 · A3) 그대로입니다.
-- (다) P5 를 찾으려면 <mark style="background:#bde3ff">정산처럼 중요한 자원에 권한 없이 접근하면 한 번만 거절돼도 알리는 규칙</mark>이 필요합니다.
+- (c) P5 를 찾으려면 <mark style="background:#bde3ff">정산처럼 중요한 자원에 권한 없이 접근하면 한 번만 거절돼도 알리는 규칙</mark>이 필요합니다.
   - 그 규칙을 더하면 업무상 실수로 권한 없는 곳을 한 번 건드린 사용자까지 알림이 나서 <mark style="background:#bde3ff">오탐이 늘 수 있습니다.</mark>
   - 그래서 규칙을 더한 뒤에는 응용 4-2에서 한 것처럼 오탐과 미탐을 다시 세어 봅니다.
 

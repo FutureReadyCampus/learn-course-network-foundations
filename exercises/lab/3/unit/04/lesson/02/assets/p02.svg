@@ -8,7 +8,7 @@
 <text x="190.0" y="80.8" font-size="15" text-anchor="middle" fill="#292929"><tspan x="190.0">조치 요청 한 건</tspan></text>
 <line x1="190" y1="100" x2="190" y2="126" stroke="#666660" stroke-width="2" marker-end="url(#a-p02)"/>
 <rect x="40" y="128" width="300" height="56" rx="8" fill="#fbf0dc" stroke="#9a6200" stroke-width="1.5"/>
-<text x="190.0" y="160.8" font-size="15" text-anchor="middle" fill="#292929"><tspan x="190.0" font-weight="bold">① 대상이 허용 목록에 있나?</tspan></text>
+<text x="190.0" y="160.8" font-size="15" text-anchor="middle" fill="#292929"><tspan x="190.0" font-weight="bold">(1) 대상이 허용 목록에 있나?</tspan></text>
 <line x1="342" y1="156" x2="398" y2="156" stroke="#666660" stroke-width="2" marker-end="url(#a-p02)"/>
 <text x="370" y="148" font-size="14" text-anchor="middle" fill="#666660"><tspan x="370">예</tspan></text>
 <rect x="400" y="128" width="180" height="56" rx="8" fill="#f8e8e3" stroke="#e0442e" stroke-width="1.5"/>
@@ -16,13 +16,13 @@
 <line x1="190" y1="186" x2="190" y2="216" stroke="#666660" stroke-width="2" marker-end="url(#a-p02)"/>
 <text x="200" y="206" font-size="14" text-anchor="start" fill="#666660"><tspan x="200">아니오</tspan></text>
 <rect x="40" y="218" width="300" height="52" rx="8" fill="#ffffff" stroke="#dededb" stroke-width="1.5"/>
-<text x="190.0" y="248.8" font-size="15" text-anchor="middle" fill="#292929"><tspan x="190.0" font-weight="bold">② 위험 점수를 합산한다</tspan></text>
+<text x="190.0" y="248.8" font-size="15" text-anchor="middle" fill="#292929"><tspan x="190.0" font-weight="bold">(2) 위험 점수를 합산한다</tspan></text>
 <rect x="400" y="204" width="300" height="140" rx="8" fill="#f1f1ef" stroke="#dededb" stroke-width="1.5"/>
 <text x="418" y="236.8" font-size="15" text-anchor="start" fill="#292929"><tspan x="418" font-weight="bold">더하는 점수</tspan><tspan x="418" dy="21.0">high 2 · mid 1 · low 0</tspan><tspan x="418" dy="21.0">VIP 계정 +3</tspan><tspan x="418" dy="21.0">공유 IP(2개 이상) +2</tspan><tspan x="418" dy="21.0">대상 4개 이상 +2</tspan></text>
 <line x1="398" y1="244" x2="342" y2="244" stroke="#666660" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a-p02)"/>
 <line x1="190" y1="272" x2="190" y2="302" stroke="#666660" stroke-width="2" marker-end="url(#a-p02)"/>
 <rect x="40" y="304" width="300" height="52" rx="8" fill="#fbf0dc" stroke="#9a6200" stroke-width="1.5"/>
-<text x="190.0" y="334.8" font-size="15" text-anchor="middle" fill="#292929"><tspan x="190.0" font-weight="bold">③ 합계가 3점 이상인가?</tspan></text>
+<text x="190.0" y="334.8" font-size="15" text-anchor="middle" fill="#292929"><tspan x="190.0" font-weight="bold">(3) 합계가 3점 이상인가?</tspan></text>
 <line x1="110" y1="358" x2="110" y2="394" stroke="#666660" stroke-width="2" marker-end="url(#a-p02)"/>
 <text x="120" y="382" font-size="14" text-anchor="start" fill="#666660"><tspan x="120">예</tspan></text>
 <line x1="270" y1="358" x2="270" y2="394" stroke="#666660" stroke-width="2" marker-end="url(#a-p02)"/>

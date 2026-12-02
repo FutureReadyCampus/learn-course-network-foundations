@@ -96,19 +96,19 @@ python -c "import json; s = json.load(open('system_state.json', encoding='utf-8'
 - **질문:** 2. 오늘 질문은 하나입니다. **알림이 오면 무엇을 어떤 순서로 하고, 어떤 일은 사람의 허락을 받아야 하는가?** 이 답을 적은 문서가 플레이북입니다.
 
 
-- (가) PB-003 의 액션은 <mark style="background:#bde3ff">**IP 차단 · 티켓 생성**</mark>, 승인은 <mark style="background:#bde3ff">**담당자 승인 필요**</mark>입니다. 두 확인 명령의 출력은 다음과 같습니다.
+- (a) PB-003 의 액션은 <mark style="background:#bde3ff">**IP 차단 · 티켓 생성**</mark>, 승인은 <mark style="background:#bde3ff">**담당자 승인 필요**</mark>입니다. 두 확인 명령의 출력은 다음과 같습니다.
 
 ```
 ['PB-001', 'PB-002', 'PB-003']
 ['dami'] ['198.51.100.90'] 2
 ```
 
-- (나) 위 예에서 고친 곳은 <mark style="background:#bde3ff">**모두 4군데**</mark>입니다.
+- (b) 위 예에서 고친 곳은 <mark style="background:#bde3ff">**모두 4군데**</mark>입니다.
   - `locked_users` 에 `"dami"` 1군데, `blocked_ips` 에 IP 1군데, `tickets` 에 티켓 2군데입니다.
   - 알림 두 건에 이 정도이니, 알림이 100건이면 수백 군데를 고쳐야 합니다.
   - 같은 모양의 줄을 반복해 쓰다 보면 쉼표나 대괄호를 빠뜨려 파일을 읽을 때 오류가 나기 쉽습니다. 또 어떤 알림을 처리했는지 빠뜨려도 아무도 알지 못합니다.
   - 티켓 번호(`TCK-1` · `TCK-2`)를 사람이 직접 세어야 하는 것도 틀리기 쉬운 부분입니다.
-- (다) 승인을 <mark style="background:#bde3ff">`담당자 승인 필요`</mark> 로 정한 이유는 대상이 IP 이기 때문입니다.
+- (c) 승인을 <mark style="background:#bde3ff">`담당자 승인 필요`</mark> 로 정한 이유는 대상이 IP 이기 때문입니다.
   - 사용자 계정은 한 사람의 것이지만, IP 하나는 여러 사람이 함께 쓸 수 있습니다. 그 IP 를 차단하면 경로 스캔과 상관없는 사람도 접속하지 못합니다.
   - 오늘 샘플에서 `198.51.100.90` 은 점수 30점으로 등급이 `low` 입니다. 급하게 막지 않아도 되는 등급이라, 담당자가 확인할 시간을 두는 쪽이 안전합니다.
   - 한 예로 `자동` 을 고르려면 「차단을 바로 풀 수 있다」는 전제가 있어야 합니다. 그 경우에도 `reason` 에 전제를 적어 둡니다.
@@ -153,13 +153,13 @@ python exercise1-2_run.py
 
 <h2>채운 코드 (한 예)</h2>
 
-직접 쓰는 곳은 `playbook_runner.py` 의 `run_playbook` 안 ① · ② 두 줄입니다. 각 줄을 같은 번호 주석 바로 아래에 씁니다. ① 과 ② 사이의 `action_log.append(…)` 줄은 미리 채운 줄이라 그대로 둡니다.
+직접 쓰는 곳은 `playbook_runner.py` 의 `run_playbook` 안 (1) · (2) 두 줄입니다. 각 줄을 같은 번호 주석 바로 아래에 씁니다. (1) 과 (2) 사이의 `action_log.append(…)` 줄은 미리 채운 줄이라 그대로 둡니다.
 
 ```python
-    # ① playbook 의 "approval" 값이 "자동" 이 아니면 (if, !=)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (1) playbook 의 "approval" 값이 "자동" 이 아니면 (if, !=)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
     if playbook["approval"] != "자동":                                              # 승인 값이 자동이 아니면
         action_log.append(make_log_entry(incident, playbook, "전체", "승인 대기"))  # 승인 대기로 기록한다 (미리 채운 줄)
-        # ② False 를 리턴해 여기서 끝낸다 (액션을 실행하지 않는다)   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
+        # (2) False 를 리턴해 여기서 끝낸다 (액션을 실행하지 않는다)   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
         return False                                                                # 실행하지 않고 끝낸다
 ```
 
@@ -170,9 +170,9 @@ python exercise1-2_run.py
 ```python
 def run_playbook(incident, playbook, state, action_log):                            # 인시던트 · 플레이북 · 시스템 상태 · 감사 기록 리스트를 받는 함수
     change_status(incident, "분류됨")                                               # 대응을 시작하기 전에 분류됨 상태로 옮긴다
-    if playbook["approval"] != "자동":                                              # 승인 값이 자동이 아니면 — ① 직접 쓴 줄
+    if playbook["approval"] != "자동":                                              # 승인 값이 자동이 아니면 — (1) 직접 쓴 줄
         action_log.append(make_log_entry(incident, playbook, "전체", "승인 대기"))  # 승인 대기로 기록하고
-        return False                                                                # 실행하지 않고 끝낸다 — ② 직접 쓴 줄
+        return False                                                                # 실행하지 않고 끝낸다 — (2) 직접 쓴 줄
     for action in playbook["actions"]:                                              # 액션을 하나씩 꺼낸다
         result = run_action(action, incident, state)                                # 액션을 실행하고 결과 문장을 받는다
         action_log.append(make_log_entry(incident, playbook, action, result))       # 결과를 감사 기록에 추가한다
@@ -180,7 +180,7 @@ def run_playbook(incident, playbook, state, action_log):                        
     return True                                                                     # 모두 실행했으니 True 를 리턴한다
 ```
 
-위 코드는 한 예입니다. <mark>주석이 말한 일을 하면 맞습니다.</mark> ① · ② 말고는 모두 미리 채운 줄입니다.
+위 코드는 한 예입니다. <mark>주석이 말한 일을 하면 맞습니다.</mark> (1) · (2) 말고는 모두 미리 채운 줄입니다.
 
 <h2>결과</h2>
 
@@ -189,7 +189,7 @@ def run_playbook(incident, playbook, state, action_log):                        
 - **질문:** 승인이 뒤늦게 도착하면 어떤 기록을 보고 같은 조치를 두 번 실행하지 않았는지 확인할까요?
 
 
-- (가) 출력은 다음과 같습니다(PB-003 이 `담당자 승인 필요` 인 경우). 실행 후 잠긴 계정은 <mark style="background:#bde3ff">**`dami` 1개**</mark>, 차단한 IP는 <mark style="background:#bde3ff">**0개**</mark>, 티켓은 <mark style="background:#bde3ff">**1건**</mark>, 승인 대기는 <mark style="background:#bde3ff">**2건**</mark>(INC-002 · INC-005)입니다.
+- (a) 출력은 다음과 같습니다(PB-003 이 `담당자 승인 필요` 인 경우). 실행 후 잠긴 계정은 <mark style="background:#bde3ff">**`dami` 1개**</mark>, 차단한 IP는 <mark style="background:#bde3ff">**0개**</mark>, 티켓은 <mark style="background:#bde3ff">**1건**</mark>, 승인 대기는 <mark style="background:#bde3ff">**2건**</mark>(INC-002 · INC-005)입니다.
 
 ```
 --- 단계 1: 불러온 인시던트 5 건 · 등록된 플레이북 3 개
@@ -217,11 +217,11 @@ INC-002 PB-002 전체 : 승인 대기
 INC-005 PB-003 전체 : 승인 대기
 ```
 
-- (나) 실습 1-1에서는 INC-005 를 처리한다고 가정하고 `198.51.100.90` 을 차단했지만, <mark style="background:#bde3ff">실행기는 INC-005 를 처리하지 않고 승인 대기로 멈췄습니다.</mark>
+- (b) 실습 1-1에서는 INC-005 를 처리한다고 가정하고 `198.51.100.90` 을 차단했지만, <mark style="background:#bde3ff">실행기는 INC-005 를 처리하지 않고 승인 대기로 멈췄습니다.</mark>
   - 근거: 단계 3 에 `INC-005 … -> PB-003 승인 대기 (상태: 분류됨)`, 단계 4 에 `차단한 IP: []`, 단계 5 에 `INC-005 … PB-003 · 담당자 승인 필요` 가 나옵니다.
   - 이유: `run_playbook` 이 플레이북의 `approval` 이 `자동` 이 아니면 액션을 실행하지 않기 때문입니다. 수동 처리할 때는 이 확인을 사람이 기억해야 했지만, 실행기는 매번 확인합니다.
   - PB-003 의 승인 값을 `자동` 으로 쓴 경우에는 단계 4 의 `차단한 IP` 에 `198.51.100.90` 이 들어갑니다. 또 INC-005 가 `실행 완료 (상태: 조치됨)` 로 나옵니다. 승인 값 하나가 실제 결과를 바꿉니다.
-- (다) INC-002 의 기록 한 줄은 `INC-002 PB-002 전체 : 승인 대기` 입니다.
+- (c) INC-002 의 기록 한 줄은 `INC-002 PB-002 전체 : 승인 대기` 입니다.
   - 일어난 일: 플레이북 PB-002 가 인시던트 INC-002 에 맞아서 시작됐고, 승인이 필요해 승인 대기로 기록됐습니다.
   - 일어나지 않은 일: 담당자 알림도 티켓 생성도 실행하지 않았습니다. 이 인시던트의 상태는 `분류됨` 입니다.
   - 필요한 이유: 사고가 난 뒤 「그때 왜 조치하지 않았나」를 물으면 이 기록으로 「승인을 기다리고 있었다」고 설명할 수 있습니다. 기록이 없으면 실행하지 않은 일은 아무 흔적도 남지 않습니다.
@@ -273,7 +273,7 @@ INC-005 PB-003 티켓 생성 : 티켓 TCK-2 생성
 
 <h2>자주 틀리는 곳</h2>
 
-- ② 를 빠뜨리면(① 만 쓰면) 오류는 나지 않지만 <mark>**승인이 필요한 플레이북도 바로 실행됩니다.**</mark> 승인 대기 기록은 남기고도 멈추지 않고 `for` 로 내려가기 때문입니다. 단계 3 에 `INC-002 … -> PB-002 실행 완료 (상태: 조치됨)` 가 나오고, 단계 4 에 차단한 IP 가 들어 있고, 단계 5 의 승인 대기가 0건으로 나오는 것이 이 실수의 결과입니다. 아래 출력은 PB-003 이 `IP 차단` · `티켓 생성` · `담당자 승인 필요` 인 경우입니다.
+- (2) 를 빠뜨리면((1) 만 쓰면) 오류는 나지 않지만 <mark>**승인이 필요한 플레이북도 바로 실행됩니다.**</mark> 승인 대기 기록은 남기고도 멈추지 않고 `for` 로 내려가기 때문입니다. 단계 3 에 `INC-002 … -> PB-002 실행 완료 (상태: 조치됨)` 가 나오고, 단계 4 에 차단한 IP 가 들어 있고, 단계 5 의 승인 대기가 0건으로 나오는 것이 이 실수의 결과입니다. 아래 출력은 PB-003 이 `IP 차단` · `티켓 생성` · `담당자 승인 필요` 인 경우입니다.
 
 ```
 --- 단계 4: 실행 후 연습용 시스템 상태
@@ -283,14 +283,14 @@ INC-005 PB-003 티켓 생성 : 티켓 TCK-2 생성
 --- 단계 5: 승인 대기 0 건
 ```
 
-- ① 을 `!=` 대신 `==` 로 쓰면 반대로 동작합니다. <mark>**자동이어야 하는 PB-001 이 승인 대기로 멈추고, 승인이 필요한 플레이북이 실행됩니다.**</mark> 단계 5 에 `INC-001 dami PB-001 · 자동` 이 나오는 것이 이 실수의 결과입니다.
+- (1) 을 `!=` 대신 `==` 로 쓰면 반대로 동작합니다. <mark>**자동이어야 하는 PB-001 이 승인 대기로 멈추고, 승인이 필요한 플레이북이 실행됩니다.**</mark> 단계 5 에 `INC-001 dami PB-001 · 자동` 이 나오는 것이 이 실수의 결과입니다.
 
 ```
 --- 단계 5: 승인 대기 1 건
 INC-001 dami PB-001 · 자동
 ```
 
-- ② 를 8칸이 아니라 4칸으로 쓰면 `return False` 가 `if` 밖으로 나가 <mark>**모든 플레이북이 멈춥니다.**</mark> 자동인 PB-001 도 승인 대기로 나오고, 액션은 하나도 실행되지 않습니다.
+- (2) 를 8칸이 아니라 4칸으로 쓰면 `return False` 가 `if` 밖으로 나가 <mark>**모든 플레이북이 멈춥니다.**</mark> 자동인 PB-001 도 승인 대기로 나오고, 액션은 하나도 실행되지 않습니다.
 
 ```
 --- 단계 5: 승인 대기 3 건
@@ -299,7 +299,7 @@ INC-002 seoyeon PB-002 · 담당자 승인 필요
 INC-005 198.51.100.90 PB-003 · 담당자 승인 필요
 ```
 
-- ① 끝의 `:` 를 빠뜨리면 실행하자마자 오류가 납니다(<mark style="background:#ffc4d6">`expected ':'`</mark>). <mark>**`if` 줄은 `:` 로 끝납니다.**</mark>
+- (1) 끝의 `:` 를 빠뜨리면 실행하자마자 오류가 납니다(<mark style="background:#ffc4d6">`expected ':'`</mark>). <mark>**`if` 줄은 `:` 로 끝납니다.**</mark>
 
 ```
 SyntaxError: expected ':'
@@ -323,22 +323,22 @@ python exercise1-3_run.py
 
 <h2>채운 코드 (한 예)</h2>
 
-`enrichment.py` 의 ① · ② 입니다. 각 줄을 같은 번호 주석 바로 아래에 씁니다.
+`enrichment.py` 의 (1) · (2) 입니다. 각 줄을 같은 번호 주석 바로 아래에 씁니다.
 
 ```python
-    # ① entity 가 users_info 안에 있으면 (if, in)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (1) entity 가 users_info 안에 있으면 (if, in)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
     if entity in users_info:                                         # 계정 정보에 있는 대상이면
 ```
 
 ```python
-        # ② ip_info 의 "ip_trusted" 에 source_ips[entity] 가 trusted_ips 안에 있는지(in)의 결과를 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
+        # (2) ip_info 의 "ip_trusted" 에 source_ips[entity] 가 trusted_ips 안에 있는지(in)의 결과를 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
         ip_info["ip_trusted"] = source_ips[entity] in trusted_ips    # 신뢰 IP 안에 있는지 확인한 결과를 담는다
 ```
 
-`exercise1-3_run.py` 의 ③ 입니다.
+`exercise1-3_run.py` 의 (3) 입니다.
 
 ```python
-    # ③ enrich_incident(incident, users_info, source_ips, trusted_ips) 를 호출한다 (인시던트에 맥락이 붙는다)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (3) enrich_incident(incident, users_info, source_ips, trusted_ips) 를 호출한다 (인시던트에 맥락이 붙는다)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
     enrich_incident(incident, users_info, source_ips, trusted_ips)  # 맥락을 붙인다
 ```
 
@@ -349,7 +349,7 @@ python exercise1-3_run.py
 - **질문:** 조회 자료에서 사용자를 찾지 못했을 때 ‘일반 계정’과 ‘아직 모름’을 어떻게 구별해 남길까요?
 
 
-- (가) 출력은 다음과 같습니다. 재직 여부가 「퇴사」인 알림은 <mark style="background:#bde3ff">**INC-001**</mark>, VIP 가 「예」인 알림은 <mark style="background:#bde3ff">**INC-003**</mark> 이고, 단계 3 의 VIP 계정 알림 수는 <mark style="background:#bde3ff">**1건**</mark>입니다.
+- (a) 출력은 다음과 같습니다. 재직 여부가 「퇴사」인 알림은 <mark style="background:#bde3ff">**INC-001**</mark>, VIP 가 「예」인 알림은 <mark style="background:#bde3ff">**INC-003**</mark> 이고, 단계 3 의 VIP 계정 알림 수는 <mark style="background:#bde3ff">**1건**</mark>입니다.
 
 ```
 --- 단계 1: 불러온 알림 5 건 · 계정 정보 6 명 · 신뢰 IP 1 개
@@ -363,10 +363,10 @@ INC-005 198.51.100.90 · 재직: 계정 아님 · VIP: 아니오 · 접속 IP: �
 VIP 계정 알림 1 건
 ```
 
-- (나) INC-005 의 대상 `198.51.100.90` 은 <mark style="background:#bde3ff">`users_info` 에도 `source_ips` 에도 키로 없습니다.</mark>
-  - 근거: `lookup_account` 의 `if entity in users_info:`(①)와 `lookup_source_ip` 의 `if entity in source_ips:` 가 모두 거짓이라 두 `if` 안의 줄이 실행되지 않고, 초기값(`False` · `None`)이 그대로 남습니다.
+- (b) INC-005 의 대상 `198.51.100.90` 은 <mark style="background:#bde3ff">`users_info` 에도 `source_ips` 에도 키로 없습니다.</mark>
+  - 근거: `lookup_account` 의 `if entity in users_info:`(1)와 `lookup_source_ip` 의 `if entity in source_ips:` 가 모두 거짓이라 두 `if` 안의 줄이 실행되지 않고, 초기값(`False` · `None`)이 그대로 남습니다.
   - 문제: 확인되지 않은 대상의 `employed` 가 `True`(재직)로 판정되면 사용자 계정이 아닌 IP 를 「재직 중인 정상 사용자」로 오인하게 되어, 이후 경로 판단이 잘못됩니다. 확인되지 않은 대상은 「확인되지 않음」을 뜻하는 `False` 로 유지해야 안전합니다.
-- (다) 두 알림의 `reasons` 는 다릅니다.
+- (c) 두 알림의 `reasons` 는 다릅니다.
   - INC-002: `평소와 다른 IP` · <mark style="background:#bde3ff">**`대량 다운로드`**</mark>. INC-004: `업무 시간 밖 로그인` · `평소와 다른 IP`.
   - 신뢰 IP 라는 사실은 「IP 때문에 발생한 알림」이 정상이라는 근거가 되지만, `대량 다운로드` 는 IP 와 무관한 행위라서 신뢰 IP 가 정상이라는 근거가 되지 못합니다. IP 맥락이 같아도 <mark>동일하게 처리하면 안 됩니다.</mark> 이 차이는 응용 1-1의 조건 분기에서 반영합니다.
 
@@ -376,14 +376,14 @@ VIP 계정 알림 1 건
 
 <h2>자주 틀리는 곳</h2>
 
-- ① 의 `if` 를 쓰지 않고 그 아래 두 줄을 4칸으로 당기면 계정 정보에 없는 대상에서 오류가 납니다. <mark>**딕셔너리에서 꺼내기 전에 `in` 으로 키가 있는지 먼저 확인합니다.**</mark>
+- (1) 의 `if` 를 쓰지 않고 그 아래 두 줄을 4칸으로 당기면 계정 정보에 없는 대상에서 오류가 납니다. <mark>**딕셔너리에서 꺼내기 전에 `in` 으로 키가 있는지 먼저 확인합니다.**</mark>
   - 실행하면 INC-004 까지 네 줄이 나온 뒤 다음 오류가 납니다(<mark style="background:#ffc4d6">`KeyError: '198.51.100.90'`</mark>, 키 에러: 딕셔너리에 없는 키를 꺼내려 할 때 나는 오류). `198.51.100.90` 은 `users_info.json` 에 없는 키입니다.
 
 ```
 KeyError: '198.51.100.90'
 ```
 
-- ② 를 빠뜨리면 오류는 나지 않지만 <mark>**신뢰 IP 가 모두 「아니오」로 나옵니다.**</mark> INC-002 와 INC-004 의 접속 IP 는 `203.0.113.80` 인데 신뢰 IP 가 「아니오」인 것이 이 실수의 결과입니다.
+- (2) 를 빠뜨리면 오류는 나지 않지만 <mark>**신뢰 IP 가 모두 「아니오」로 나옵니다.**</mark> INC-002 와 INC-004 의 접속 IP 는 `203.0.113.80` 인데 신뢰 IP 가 「아니오」인 것이 이 실수의 결과입니다.
 
 ```
 INC-001 dami · 재직: 퇴사 · VIP: 아니오 · 접속 IP: 없음 · 신뢰 IP: 아니오
@@ -391,13 +391,13 @@ INC-002 seoyeon · 재직: 재직 · VIP: 아니오 · 접속 IP: 203.0.113.80 �
 INC-003 gaeun · 재직: 재직 · VIP: 예 · 접속 IP: 198.51.100.77 · 신뢰 IP: 아니오
 ```
 
-- ② 에서 `in trusted_ips` 를 빼고 `source_ips[entity]` 만 담으면 오류는 나지 않지만 <mark>**접속 IP 가 있는 알림이 모두 「신뢰 IP: 예」로 나옵니다.**</mark> IP 글자가 들어 있는 값은 `if` 에서 참으로 보기 때문입니다. 신뢰 IP 목록에 없는 `198.51.100.77` 의 INC-003 이 「예」인 것이 이 실수의 결과입니다.
+- (2) 에서 `in trusted_ips` 를 빼고 `source_ips[entity]` 만 담으면 오류는 나지 않지만 <mark>**접속 IP 가 있는 알림이 모두 「신뢰 IP: 예」로 나옵니다.**</mark> IP 글자가 들어 있는 값은 `if` 에서 참으로 보기 때문입니다. 신뢰 IP 목록에 없는 `198.51.100.77` 의 INC-003 이 「예」인 것이 이 실수의 결과입니다.
 
 ```
 INC-003 gaeun · 재직: 재직 · VIP: 예 · 접속 IP: 198.51.100.77 · 신뢰 IP: 예
 ```
 
-- 실행 파일의 ③ 을 비워 두면 맥락이 추가되지 않아 오류가 발생합니다. <mark>**보강 함수를 호출해야 `incident["context"]` 가 생성됩니다.**</mark>
+- 실행 파일의 (3) 을 비워 두면 맥락이 추가되지 않아 오류가 발생합니다. <mark>**보강 함수를 호출해야 `incident["context"]` 가 생성됩니다.**</mark>
   - 실행하면 다음 오류가 납니다(<mark style="background:#ffc4d6">`KeyError: 'context'`</mark>).
 
 ```
@@ -459,7 +459,7 @@ python apply1-1_run.py
 - **질문:** 보호 대상인 동시에 위험 신호가 강한 경우에는 어느 조건에 우선권을 줘야 할까요?
 
 
-- (가) 출력은 다음과 같습니다. 경로별 건수는 <mark style="background:#bde3ff">**기본 3건 · 승인 필요 1건 · 오탐 종료 1건**</mark>이고, `종료` 상태가 된 알림은 <mark style="background:#bde3ff">**INC-004**</mark> 입니다.
+- (a) 출력은 다음과 같습니다. 경로별 건수는 <mark style="background:#bde3ff">**기본 3건 · 승인 필요 1건 · 오탐 종료 1건**</mark>이고, `종료` 상태가 된 알림은 <mark style="background:#bde3ff">**INC-004**</mark> 입니다.
 
 ```
 --- 단계 1: 알림마다 정한 처리 경로 · 이유 · 상태
@@ -474,9 +474,9 @@ INC-005 198.51.100.90 low -> 기본 · 플레이북 기본 절차대로 처리�
 오탐 종료 1 건
 ```
 
-- (나) INC-004 의 `reasons` 는 `업무 시간 밖 로그인` · `평소와 다른 IP` 로 <mark style="background:#bde3ff">두 규칙 모두 IP 관련 규칙</mark>이라 `is_only_ip_related` 가 `True` 이고, 신뢰 IP 이므로 6번 조건이 참입니다.
+- (b) INC-004 의 `reasons` 는 `업무 시간 밖 로그인` · `평소와 다른 IP` 로 <mark style="background:#bde3ff">두 규칙 모두 IP 관련 규칙</mark>이라 `is_only_ip_related` 가 `True` 이고, 신뢰 IP 이므로 6번 조건이 참입니다.
   - INC-002 의 `reasons` 에는 IP 관련이 아닌 <mark style="background:#bde3ff">`대량 다운로드`</mark> 가 있어서 `is_only_ip_related` 가 `False` 입니다. 신뢰 IP 에서 접속했어도 `대량 다운로드` 는 IP 와 상관없는 행동입니다. 그래서 정상이라고 할 수 없고, 기본 경로로 보내 분석합니다.
-- (다) 한 예: 그 VIP 계정은 <mark style="background:#bde3ff">`승인 필요`</mark> 경로로 갑니다.
+- (c) 한 예: 그 VIP 계정은 <mark style="background:#bde3ff">`승인 필요`</mark> 경로로 갑니다.
   - 4번이 먼저라서 VIP 이면 6번까지 가지 않고 바로 리턴합니다.
   - 순서를 바꾸면 6번 조건이 먼저 검사됩니다. 이 VIP 알림은 「신뢰 IP 이고 규칙이 모두 IP 관련」이라서 `오탐 종료` 로 종료됩니다. 중요한 계정의 알림이 담당자 검토 없이 종료되는 결과이므로, <mark>위험이 더 큰 조건을 먼저 판정합니다.</mark>
 
@@ -590,7 +590,7 @@ python apply1-2_run.py
 - **질문:** 실제 사고로 네 번째 계정을 잠가야 한다면 멈춘 요청을 누가 어디서 이어받아야 할까요?
 
 
-- (가) 단계 1 · 3 · 4 의 잠긴 계정과 티켓 수는 다음과 같습니다. 출력 전체는 그 아래에 있습니다.
+- (a) 단계 1 · 3 · 4 의 잠긴 계정과 티켓 수는 다음과 같습니다. 출력 전체는 그 아래에 있습니다.
 
 | 단계 | 잠긴 계정 | 티켓 |
 |---|---|---|
@@ -637,10 +637,10 @@ INC-B06 계정 잠금 -> 건너뜀: 한 번에 잠글 수 있는 계정 수를 �
 INC-B07 계정 잠금 -> 건너뜀: 한 번에 잠글 수 있는 계정 수를 넘음 (담당자 확인 필요)
 ```
 
-- (나) 단계 3 의 「두 번째 처리」에서 INC-001 이 <mark style="background:#bde3ff">`이미 처리됨 (상태: 조치됨)`</mark> 으로 나옵니다.
+- (b) 단계 3 의 「두 번째 처리」에서 INC-001 이 <mark style="background:#bde3ff">`이미 처리됨 (상태: 조치됨)`</mark> 으로 나옵니다.
   - 장치: 중복 실행 방지(idempotency)입니다. `run_playbook_safe` 의 첫 `if` 가 인시던트 상태를 점검해서, `조치됨` · `보고됨` · `종료` 이면 실행하지 않고 건너뜁니다. 첫 번째 처리에서 INC-001 이 `조치됨` 이 되었기 때문입니다.
   - 실습 1-2 방식에는 이 확인이 없어서 두 번째 처리에서 `dami` 를 다시 잠그고 티켓을 또 만들었습니다.
-- (다) 잠긴 3개 가운데 <mark style="background:#bde3ff">`seoyeon` 과 `gaeun` 은 `employed` 가 `true` 인 재직자라 잘못 잠긴 계정</mark>입니다. 실제 퇴사자는 `dami` 한 명입니다.
+- (c) 잠긴 3개 가운데 <mark style="background:#bde3ff">`seoyeon` 과 `gaeun` 은 `employed` 가 `true` 인 재직자라 잘못 잠긴 계정</mark>입니다. 실제 퇴사자는 `dami` 한 명입니다.
   - 한도가 없고 중복 방지만 있다면 서로 다른 계정 6개가 모두 잠깁니다. 이 가운데 실제 퇴사자는 `dami` 한 명이라 5명이 잘못 잠깁니다(`dami` 는 알림이 두 건이라도 한 번만 잠깁니다). 한도 3개로 잘못 잠긴 계정이 5명에서 2명으로 줄었습니다.
   - 한도가 방지하지 못하는 문제: 한도 안에서는 잘못된 알림도 그대로 실행됩니다. 한도는 영향 범위(잠기는 계정 수)를 제한할 뿐, 잘못된 알림을 알아내지는 못합니다.
   - 줄이는 방법: 실습 1-3에서 보강한 `employed` 맥락을 잠금 실행 전에 점검하면 `seoyeon` 과 `gaeun` 은 재직 중이라 잠금 대상에서 제외됩니다. `gaeun` 은 VIP 계정이라 응용 1-1의 `승인 필요` 경로에서도 자동 잠금 대상에서 제외됩니다. Unit 2 응용 2-2 의 하루 흐름은 이 가운데 VIP 경로와 신뢰 IP 오탐 판단을 하나의 흐름으로 연결합니다. 재직 여부 점검은 연결하지 않습니다.

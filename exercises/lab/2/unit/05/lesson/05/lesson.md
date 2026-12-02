@@ -21,9 +21,9 @@ source:
 > 「지금 켜 둔 서버 두 대(`web1` · `web2`)는 같은 네트워크에 있는 다른 사람의 PC 에서도 들어올 수 있습니다. 그런데 앞으로 관리자만 써야 하는 서버와 접속 기록을 모아 두는 서버를 더 켤 예정입니다. 이런 서버가 다른 사람에게 열려 있으면 위험합니다.
 >
 > 서버를 한 대 더 늘려서 이렇게 해 주세요.
-> - ① `web1` 은 지금처럼 누구나 들어올 수 있게 둡니다.
-> - ② `web2` 와 `web3` 은 **내 PC 에서만** 들어올 수 있게 바꿉니다.
-> - ③ `web3` 의 접속 기록은 내 폴더에 파일로 남겨 주세요.
+> - (1) `web1` 은 지금처럼 누구나 들어올 수 있게 둡니다.
+> - (2) `web2` 와 `web3` 은 **내 PC 에서만** 들어올 수 있게 바꿉니다.
+> - (3) `web3` 의 접속 기록은 내 폴더에 파일로 남겨 주세요.
 >
 > 그리고 `web1` 은 지금 쓰고 있으니 중간에 끊기면 안 됩니다.」
 > - **왜 중요한가**:
@@ -101,7 +101,7 @@ source:
 
 1. **[터미널]** 응용 5-1에서 켠 서버의 접속 범위를 확인합니다. 이 출력과 설정을 바꾼 뒤의 출력을 비교합니다.
 
-   ① 서버 상태를 봅니다.
+   (1) 서버 상태를 봅니다.
 
    ```bash
    docker compose ps
@@ -116,9 +116,9 @@ source:
    anomaly_detection-web2-1   nginx:1.28   "/docker-entrypoint.…"   web2      Less than a second ago   Up Less than a second   0.0.0.0:8081->80/tcp, [::]:8081->80/tcp
    ```
 
-2. `anomaly_detection` 폴더 안에 `logs` 폴더와 `compose.secure.yaml` 파일을 만듭니다. ①은 **[터미널]**, ②는 **[VS Code]** 에서 합니다.
+2. `anomaly_detection` 폴더 안에 `logs` 폴더와 `compose.secure.yaml` 파일을 만듭니다. (1)은 **[터미널]**, (2)는 **[VS Code]** 에서 합니다.
 
-   ① **[터미널]** `anomaly_detection` 폴더에서 로그를 남길 `logs` 폴더를 만듭니다.
+   (1) **[터미널]** `anomaly_detection` 폴더에서 로그를 남길 `logs` 폴더를 만듭니다.
 
    ```bash
    mkdir logs
@@ -127,7 +127,7 @@ source:
    - 하는 일: 지금 폴더(`anomaly_detection`) 안에 `logs` 폴더를 만듭니다.
    - 나오는 것: 아무것도 나오지 않습니다.
 
-   ② **[VS Code]** 왼쪽 목록에서 `anomaly_detection` 폴더를 오른쪽 클릭 › **New File** 을 누르고, 파일 이름 `compose.secure.yaml` 을 그대로 적고 Enter 를 칩니다. 내용은 다음 3번에서 붙여 넣으니 지금은 비워 둡니다. 응용 5-1의 `compose.yaml` 은 그대로 둡니다.
+   (2) **[VS Code]** 왼쪽 목록에서 `anomaly_detection` 폴더를 오른쪽 클릭 › **New File** 을 누르고, 파일 이름 `compose.secure.yaml` 을 그대로 적고 Enter 를 칩니다. 내용은 다음 3번에서 붙여 넣으니 지금은 비워 둡니다. 응용 5-1의 `compose.yaml` 은 그대로 둡니다.
 
 3. **[VS Code]** `compose.secure.yaml` 을 열어 아래 내용을 그대로 붙여 넣고 저장합니다. <mark>주석을 읽으면서 응용 5-1 파일과 다른 곳 세 군데를 찾아봅니다.</mark>
 
@@ -165,7 +165,7 @@ source:
 
 4. **[터미널]** `compose.secure.yaml` 로 적용합니다. <mark>응용 5-1의 서버를 끄지 않고 바로 칩니다.</mark> 이 출력을 서버마다 읽는 것이 이번 실습 문제의 핵심입니다.
 
-   ① `compose.secure.yaml` 로 적용합니다.
+   (1) `compose.secure.yaml` 로 적용합니다.
 
    ```bash
    docker compose -f compose.secure.yaml up -d
@@ -192,7 +192,7 @@ source:
 
 5. **[터미널]** 접속 범위가 바뀐 것을 확인합니다. 앞의 출력과 비교합니다.
 
-   ① 적용 뒤 서버 상태를 봅니다.
+   (1) 적용 뒤 서버 상태를 봅니다.
 
    ```bash
    docker compose -f compose.secure.yaml ps
@@ -210,7 +210,7 @@ source:
 
 6. **[터미널]** 내 PC 에서는 세 서버가 모두 열려 있는지 확인합니다. `127.0.0.1` 로 제한한 서버도 **내 PC 에서는** 접속됩니다. 막히는 것은 다른 PC 에서 들어오는 요청입니다.
 
-   ① `web1` 에 요청합니다.
+   (1) `web1` 에 요청합니다.
 
    ```bash
    curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8080
@@ -223,7 +223,7 @@ source:
    200
    ```
 
-   ② `web2` 에 요청합니다.
+   (2) `web2` 에 요청합니다.
 
    ```bash
    curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8081
@@ -236,7 +236,7 @@ source:
    200
    ```
 
-   ③ `web3` 에 요청합니다.
+   (3) `web3` 에 요청합니다.
 
    ```bash
    curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8082
@@ -251,7 +251,7 @@ source:
 
 7. **[터미널]** 접속 범위와 재생성 확인이 끝난 뒤에 하는 로그 실습입니다. 서버를 지워도 접속 기록 파일이 내 `logs` 폴더에 남는 것을 확인합니다. 6번에서 `web3` 에 보낸 요청 한 건이 `logs/access.log` 첫 줄에 기록되어 있으니, 요청 두 개를 더 보냅니다.
 
-   ① 없는 주소 `/.env` 를 요청합니다.
+   (1) 없는 주소 `/.env` 를 요청합니다.
 
    ```bash
    curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8082/.env
@@ -264,7 +264,7 @@ source:
    404
    ```
 
-   ② 없는 주소 `/phpmyadmin` 을 요청합니다.
+   (2) 없는 주소 `/phpmyadmin` 을 요청합니다.
 
    ```bash
    curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8082/phpmyadmin
@@ -277,7 +277,7 @@ source:
    404
    ```
 
-   ③ 로그 파일을 읽습니다.
+   (3) 로그 파일을 읽습니다.
 
    ```bash
    cat logs/access.log
@@ -294,7 +294,7 @@ source:
    172.18.0.1 - - [06/Nov/2026:03:37:43 +0000] "GET /phpmyadmin HTTP/1.1" 404 153 "-" "curl/8.7.1" "-"
    ```
 
-   ④ `404` 요청이 몇 개인지 셉니다.
+   (4) `404` 요청이 몇 개인지 셉니다.
 
    ```bash
    grep " 404 " logs/access.log | wc -l
@@ -307,13 +307,13 @@ source:
    2
    ```
 
-   ⑤ `404` 요청만 파일로 저장합니다.
+   (5) `404` 요청만 파일로 저장합니다.
 
    ```bash
    grep " 404 " logs/access.log > logs/web_404.log
    ```
 
-   - 하는 일: ④ 와 같은 `grep` 인데 끝에 `> logs/web_404.log` 를 붙였습니다. `>` 는 화면에 나올 내용을 파일에 저장합니다.
+   - 하는 일: (4) 와 같은 `grep` 인데 끝에 `> logs/web_404.log` 를 붙였습니다. `>` 는 화면에 나올 내용을 파일에 저장합니다.
    - 나오는 것: 화면에는 아무것도 나오지 않습니다. 내용이 파일로 들어갔기 때문입니다.
 
 <!-- checklist optional -->
@@ -322,7 +322,7 @@ source:
 
 8. **[터미널]** 확인이 끝났으므로 세 서버를 모두 종료합니다. 서버를 지워도 `logs` 폴더의 기록이 남는지 봅니다.
 
-   ① 서버를 모두 끄고 지웁니다.
+   (1) 서버를 모두 끄고 지웁니다.
 
    ```bash
    docker compose -f compose.secure.yaml down
@@ -348,7 +348,7 @@ source:
     Network anomaly_detection_default Removed
    ```
 
-   ② 로그 파일이 남았는지 봅니다.
+   (2) 로그 파일이 남았는지 봅니다.
 
    ```bash
    ls logs
@@ -368,9 +368,9 @@ source:
 <!-- /checklist -->
 
 9. 출력과 파일을 근거로 아래 질문을 확인합니다.
-   - (가) 1번과 5번의 `docker compose ps` 출력을 붙여 넣고, 접속 범위가 바뀐 기존 서비스와 새로 추가된 서비스를 따로 적어 주세요.
-   - (나) [핵심 질문] `"8081:80"` 과 `"127.0.0.1:8081:80"` 은 누가 접속할 수 있는지가 어떻게 다른가요? 관리 화면이나 데이터베이스 서버를 이렇게 설정하는 이유도 적어 주세요.
-   - (다) [핵심 질문] `up -d` 의 출력에서 `web1` 은 `Running`, `web2` 는 `Recreated`, `web3` 은 `Created` 였습니다. 서버마다 출력이 다른 이유와, 운영 중인 서비스의 설정을 바꿀 때 이것이 왜 도움이 되는지 적어 주세요.
+   - (a) 1번과 5번의 `docker compose ps` 출력을 붙여 넣고, 접속 범위가 바뀐 기존 서비스와 새로 추가된 서비스를 따로 적어 주세요.
+   - (b) [핵심 질문] `"8081:80"` 과 `"127.0.0.1:8081:80"` 은 누가 접속할 수 있는지가 어떻게 다른가요? 관리 화면이나 데이터베이스 서버를 이렇게 설정하는 이유도 적어 주세요.
+   - (c) [핵심 질문] `up -d` 의 출력에서 `web1` 은 `Running`, `web2` 는 `Recreated`, `web3` 은 `Created` 였습니다. 서버마다 출력이 다른 이유와, 운영 중인 서비스의 설정을 바꿀 때 이것이 왜 도움이 되는지 적어 주세요.
 
 <!-- checklist optional -->
 - [ ] 접속 범위를 바꾸기 전후의 포트와 로그 출력을 비교했다

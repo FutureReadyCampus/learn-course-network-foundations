@@ -59,12 +59,12 @@ source:
 
 탐지 등급은 사건의 심각도로 점수에 더합니다. 계정 잠금과 IP 차단은 Unit 3 실습 3-1 에서 되돌리기(롤백)를 만들었습니다. 되돌릴 수 없는 세션 종료는 이 Unit 의 응용 4-4(선택) 리스크 평가에서 다룹니다. 그래서 세션 종료 요청 `REQ-7`(`hana`)이 단계 2 에서 「자동」으로 나와도 잘못된 것이 아닙니다. 오늘 위험 점수에 가역성이 들어 있지 않기 때문입니다.
 
-함수 세 개와 실행 파일은 대부분 미리 채워 두었습니다. 직접 쓰는 곳은 `decide_gate` 의 마지막 기준 검사 **두 줄**(① · ②)입니다.
+함수 세 개와 실행 파일은 대부분 미리 채워 두었습니다. 직접 쓰는 곳은 `decide_gate` 의 마지막 기준 검사 **두 줄**((1) · (2))입니다.
 
 ```
 approval_gate.py   is_allowlisted  : 대상이 허용 목록에 있는지 리턴한다 (미리 채움)
                    risk_score      : 등급 · VIP · 함께 쓰는 IP · 대상 수 점수를 더한다 (미리 채움)
-                   decide_gate     : 허용 목록이면 차단 금지, 점수를 받아 (미리 채움), 기준 이상이면 (①) 승인 필요 (②)
+                   decide_gate     : 허용 목록이면 차단 금지, 점수를 받아 (미리 채움), 기준 이상이면 (1) 승인 필요 (2)
 실행 파일          exercise4-1_run.py : 요청마다 결정을 받아 결정별로 센다 (미리 채움)
 ```
 
@@ -94,7 +94,7 @@ def pick(score):                           # 예시 함수
 
 1. `soar_response` 폴더에 데이터 파일 두 개(`config/approval_policy.json` · `gate_requests.json`)와 코드 파일 두 개(`approval_gate.py` · `exercise4-1_run.py`)를 만들어 붙여 넣습니다.
 2. 채우기 <mark>전에</mark> 한 번 실행해 봅니다.
-3. `approval_gate.py` 에서 `# ←` 가 있는 <mark>두 곳</mark>(① · ②)을 한 줄씩 채우고 다시 실행해 단계 2 ~ 4 를 읽습니다.
+3. `approval_gate.py` 에서 `# ←` 가 있는 <mark>두 곳</mark>((1) · (2))을 한 줄씩 채우고 다시 실행해 단계 2 ~ 4 를 읽습니다.
 
 <h3><code>config/approval_policy.json</code></h3>
 
@@ -131,7 +131,7 @@ def pick(score):                           # 예시 함수
 
 <h3><code>approval_gate.py</code></h3>
 
-승인 게이트 함수 모음입니다. Unit 5 와 응용 4-5 도 가져와 사용(import)합니다. 직접 쓰는 곳은 `decide_gate` 의 ① · ② 두 줄이고, 나머지는 미리 채운 줄입니다.
+승인 게이트 함수 모음입니다. Unit 5 와 응용 4-5 도 가져와 사용(import)합니다. 직접 쓰는 곳은 `decide_gate` 의 (1) · (2) 두 줄이고, 나머지는 미리 채운 줄입니다.
 
 - 미리 채운 줄의 `str(score)` 는 숫자를 문자열(글자로 된 값)로 바꿉니다. 숫자는 `+` 로 문자열과 바로 이어 붙일 수 없어서 먼저 바꿉니다.
 
@@ -170,9 +170,9 @@ def decide_gate(request, policy):                                           # �
         return "차단 금지", ["허용 목록 대상"]                              # 결정과 이유를 함께 리턴한다 — 미리 채운 줄
     score, reasons = risk_score(request, policy)                            # 위험 점수와 이유 리스트를 함께 받는다 — 미리 채운 줄
     reasons.append("합계 " + str(score) + "점")                             # 합계 점수를 이유에 추가한다 — 미리 채운 줄
-    # ① score 가 policy["approval_score"] 이상이면 (if, >=)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (1) score 가 policy["approval_score"] 이상이면 (if, >=)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     if score >= policy["approval_score"]:
-    # ② "승인 필요" 와 reasons 를 함께 리턴한다   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
+    # (2) "승인 필요" 와 reasons 를 함께 리턴한다   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
 #|         return "승인 필요", reasons
 
     return "자동", reasons                                                  # 기준보다 낮으면 자동으로 실행한다 — 미리 채운 줄
@@ -213,18 +213,18 @@ save_json(results, "gate_results.json")                             # 결정 리
 print("--- 단계 5: gate_results.json 에", len(results), "건 저장")  # 단계 5 시작을 알리는 줄과 저장한 수
 ```
 
-- 주석 줄은 그대로 두고, **각 주석 바로 아래 줄**에 씁니다. ① 은 `if` 줄이라 4칸, ② 는 그 `if` 안쪽의 `return` 줄이라 8칸에서 시작합니다.
-- 바로 위의 미리 채운 `if is_allowlisted(request, policy):` 와 그 아래 `return "차단 금지", …` 가 ① · ② 와 같은 모양입니다.
+- 주석 줄은 그대로 두고, **각 주석 바로 아래 줄**에 씁니다. (1) 은 `if` 줄이라 4칸, (2) 는 그 `if` 안쪽의 `return` 줄이라 8칸에서 시작합니다.
+- 바로 위의 미리 채운 `if is_allowlisted(request, policy):` 와 그 아래 `return "차단 금지", …` 가 (1) · (2) 와 같은 모양입니다.
 
 <h3>직접 쓰는 곳</h3>
 
 | 빈칸 | 쓰는 줄 | 들여쓰기 |
 |---|---|---|
-| ① | `score` 가 기준 이상이면 (`if`, `>=`) | 4칸 |
-| ② | 「승인 필요」와 `reasons` 를 리턴 (`return`) | 8칸 |
+| (1) | `score` 가 기준 이상이면 (`if`, `>=`) | 4칸 |
+| (2) | 「승인 필요」와 `reasons` 를 리턴 (`return`) | 8칸 |
 
-- ① 확인: ① 만 쓰고 실행하면 `IndentationError: expected an indented block after 'if' statement` 가 나옵니다. ② 를 아직 안 써서 나는 오류이니 정상입니다. 막히면: 문법 상자의 `if score >= 3:` 에서 `3` 자리에 `policy["approval_score"]` 를 넣습니다. `3` 을 직접 쓰면 지금 출력은 같아도, 설정 파일의 기준을 바꿨을 때 반영되지 않습니다.
-- ② 확인: ② 까지 쓰고 실행하면 `REQ-2 계정 잠금 gaeun → 승인 필요 · 등급 mid +1, VIP 계정 +3, 합계 4점` 이 나오면 성공입니다. 막히면: 맨 아래 미리 채운 `return "자동", reasons` 와 같은 모양이고 `"자동"` 만 `"승인 필요"` 로 바뀝니다.
+- (1) 확인: (1) 만 쓰고 실행하면 `IndentationError: expected an indented block after 'if' statement` 가 나옵니다. (2) 를 아직 안 써서 나는 오류이니 정상입니다. 막히면: 문법 상자의 `if score >= 3:` 에서 `3` 자리에 `policy["approval_score"]` 를 넣습니다. `3` 을 직접 쓰면 지금 출력은 같아도, 설정 파일의 기준을 바꿨을 때 반영되지 않습니다.
+- (2) 확인: (2) 까지 쓰고 실행하면 `REQ-2 계정 잠금 gaeun → 승인 필요 · 등급 mid +1, VIP 계정 +3, 합계 4점` 이 나오면 성공입니다. 막히면: 맨 아래 미리 채운 `return "자동", reasons` 와 같은 모양이고 `"자동"` 만 `"승인 필요"` 로 바뀝니다.
 - 채우기 전에 실행해도 오류 없이 돌아갑니다. 다만 허용 목록 대상 두 건 말고는 모두 「자동」이라 단계 3 이 `자동 : 6 건` · `승인 필요 : 0 건` 이고, 단계 4 에는 줄이 하나도 없습니다. VIP 계정 잠금(`REQ-2`)과 계정 6개 잠금(`REQ-6`)도 사람의 승인 없이 실행된다는 것을 보여 주는 결과입니다.
 
 <h2>순서</h2>
@@ -247,10 +247,10 @@ print("--- 단계 5: gate_results.json 에", len(results), "건 저장")  # 단�
    ```bash
    python exercise4-1_run.py
    ```
-3. **[VS Code]** `approval_gate.py` 의 `# ←` 두 곳(① · ②)을 채웁니다. 2.1 의 판단 순서 표 3번 줄을 보고 씁니다.
+3. **[VS Code]** `approval_gate.py` 의 `# ←` 두 곳((1) · (2))을 채웁니다. 2.1 의 판단 순서 표 3번 줄을 보고 씁니다.
 
 <!-- checklist -->
-- [ ] `approval_gate.py` 의 빈칸 ① · ② 를 채우고 저장했다
+- [ ] `approval_gate.py` 의 빈칸 (1) · (2) 를 채우고 저장했다
 <!-- /checklist -->
 
 4. **[터미널]** 다시 실행합니다.

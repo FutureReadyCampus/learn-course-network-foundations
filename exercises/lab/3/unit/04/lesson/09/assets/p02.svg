@@ -4,21 +4,21 @@
 <text x="175" y="62" font-size="15" fill="#666660" font-weight="700">기대한 결과</text>
 <text x="455" y="62" font-size="15" fill="#666660" font-weight="700">불일치로 남기는 것</text>
 <rect x="20" y="75" width="140" height="46" rx="8" fill="#f1f1ef" stroke="#dededb" stroke-width="1.5"/>
-<text x="90.0" y="103" font-size="15" fill="#292929" text-anchor="middle">① 리포트 반영</text>
+<text x="90.0" y="103" font-size="15" fill="#292929" text-anchor="middle">(1) 리포트 반영</text>
 <rect x="175" y="75" width="250" height="46" rx="8" fill="#e6eefb" stroke="#2f6fd0" stroke-width="1.5"/>
 <text x="300.0" y="103" font-size="15" fill="#292929" text-anchor="middle">번호 8개가 리포트에 있음</text>
 <line x1="427" y1="98" x2="451" y2="98" stroke="#666660" stroke-width="2" marker-end="url(#a-p02)"/>
 <rect x="455" y="75" width="245" height="46" rx="8" fill="#f8e8e3" stroke="#e0442e" stroke-width="1.5"/>
 <text x="577.5" y="103" font-size="15" fill="#292929" text-anchor="middle">리포트에 없는 번호</text>
 <rect x="20" y="133" width="140" height="46" rx="8" fill="#f1f1ef" stroke="#dededb" stroke-width="1.5"/>
-<text x="90.0" y="161" font-size="15" fill="#292929" text-anchor="middle">② 자동 · 승인</text>
+<text x="90.0" y="161" font-size="15" fill="#292929" text-anchor="middle">(2) 자동 · 승인</text>
 <rect x="175" y="133" width="250" height="46" rx="8" fill="#e6eefb" stroke="#2f6fd0" stroke-width="1.5"/>
 <text x="300.0" y="161" font-size="15" fill="#292929" text-anchor="middle">사례마다 기대한 결정</text>
 <line x1="427" y1="156" x2="451" y2="156" stroke="#666660" stroke-width="2" marker-end="url(#a-p02)"/>
 <rect x="455" y="133" width="245" height="46" rx="8" fill="#f8e8e3" stroke="#e0442e" stroke-width="1.5"/>
 <text x="577.5" y="161" font-size="15" fill="#292929" text-anchor="middle">기대와 다른 사례</text>
 <rect x="20" y="191" width="140" height="46" rx="8" fill="#f1f1ef" stroke="#dededb" stroke-width="1.5"/>
-<text x="90.0" y="219" font-size="15" fill="#292929" text-anchor="middle">③ 오탐 복구</text>
+<text x="90.0" y="219" font-size="15" fill="#292929" text-anchor="middle">(3) 오탐 복구</text>
 <rect x="175" y="191" width="250" height="46" rx="8" fill="#e6eefb" stroke="#2f6fd0" stroke-width="1.5"/>
 <text x="300.0" y="219" font-size="15" fill="#292929" text-anchor="middle">남은 대상 0개 · 30분 안</text>
 <line x1="427" y1="214" x2="451" y2="214" stroke="#666660" stroke-width="2" marker-end="url(#a-p02)"/>

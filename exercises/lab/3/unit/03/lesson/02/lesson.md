@@ -38,14 +38,14 @@ source:
 - 순서를 뒤집는 줄 `list(reversed(found))` 는 `find_incident_records` 에 이미 채워져 있습니다. `reversed(found)` 가 리스트를 뒤에서부터 읽게 하고, `list(…)` 가 그 결과를 다시 리스트로 만듭니다.
 - 미리 채운 `should_undo` 의 `in` 은 두 가지로 쓰입니다. `"확인 실패" in record["after"]` 는 문자열 안에 그 글자가 들어 있는지, `record["action"] in UNDOABLE_ACTIONS` 는 리스트에 그 이름이 있는지 검사합니다.
 
-**직접 쓰는 곳은 두 군데**(① · ②)입니다. 함수는 세 파일에 나뉘어 있고, 나머지는 모두 미리 채워 두었습니다.
+**직접 쓰는 곳은 두 군데**((1) · (2))입니다. 함수는 세 파일에 나뉘어 있고, 나머지는 모두 미리 채워 두었습니다.
 
 | 파일 | 함수 | 직접 쓰는 곳 | 하는 일 |
 |---|---|---|---|
 | `undo_actions.py` | `undo_account` · `undo_ip` | 없음 | 계정 해제 · IP 해제로 되돌린다 |
 | `undo_actions.py` | `undo_record` | 없음 | 조치 종류에 맞는 되돌리기를 고른다 |
 | `rollback.py` | `find_incident_records` | 없음 | 그 인시던트(알림 한 건)의 기록만 모은다 |
-| `rollback.py` | `should_undo` | ① · ② | 조치 전과 후가 같으면 되돌리지 않는다 |
+| `rollback.py` | `should_undo` | (1) · (2) | 조치 전과 후가 같으면 되돌리지 않는다 |
 | `rollback.py` | `rollback_incident` | 없음 | 되돌릴 수 있는 기록은 되돌린다 |
 | `exercise3-1_run.py` | (실행 파일) | 없음 | 실습 2-2가 저장한 기록을 읽는다 |
 
@@ -76,7 +76,7 @@ if record["before"] == record["after"]:          # 같으면 (if 줄 끝에는 :
 <h2>할 일</h2>
 
 1. `soar_response` 폴더에 `undo_actions.py` · `rollback.py` · `exercise3-1_run.py` 세 파일을 만들어 아래 코드를 붙여 넣습니다.
-2. `rollback.py` 의 `# ←` 가 있는 <mark>두 곳</mark>(① · ②)을 한 줄씩 채웁니다.
+2. `rollback.py` 의 `# ←` 가 있는 <mark>두 곳</mark>((1) · (2))을 한 줄씩 채웁니다.
 3. 채우기 <mark>전과 후</mark>의 단계 3 · 단계 5 를 비교합니다.
 
 <h3><code>undo_actions.py</code></h3>
@@ -113,7 +113,7 @@ def undo_record(record, state):             # 되돌릴 조치 기록과 연습�
 
 <h3><code>rollback.py</code></h3>
 
-기록을 찾고 되돌릴지 판단합니다. 직접 쓰는 곳은 `should_undo` 의 ① · ② 입니다.
+기록을 찾고 되돌릴지 판단합니다. 직접 쓰는 곳은 `should_undo` 의 (1) · (2) 입니다.
 
 ```python exercise
 from containment_store import make_record                                    # 기록 한 건을 만드는 함수를 불러온다
@@ -137,9 +137,9 @@ def should_undo(record):                                                     # �
     """자동 조치가 실제로 바꾼 것이고 해제로 되돌릴 수 있으면 True, 아니면 False 를 리턴한다.
     조치 전부터 그 상태였던 것과 확인에 실패한 조치는 되돌리지 않으려고 쓴다.
     """
-    # ① record 의 "before" 와 "after" 가 같으면 (if, ==)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (1) record 의 "before" 와 "after" 가 같으면 (if, ==)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     if record["before"] == record["after"]:
-    # ② False 를 리턴한다 (바뀐 것이 없으니 되돌릴 것도 없다)   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
+    # (2) False 를 리턴한다 (바뀐 것이 없으니 되돌릴 것도 없다)   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
 #|         return False
     if "확인 실패" in record["after"]:                                       # 확인에 실패한 조치이면
         return False                                                         # 실제로 바뀌지 않았으니 되돌리지 않는다
@@ -189,19 +189,19 @@ print("잠긴 계정:", state["locked_users"])                                  
 print("차단한 IP:", state["blocked_ips"])                                          # 차단한 IP 를 출력한다
 ```
 
-- 주석 줄은 그대로 두고, **각 주석 바로 아래 줄**에 씁니다. ① 은 `if` 줄이라 4칸, ② 는 그 `if` 안쪽의 `return` 줄이라 8칸에서 시작합니다.
+- 주석 줄은 그대로 두고, **각 주석 바로 아래 줄**에 씁니다. (1) 은 `if` 줄이라 4칸, (2) 는 그 `if` 안쪽의 `return` 줄이라 8칸에서 시작합니다.
 - 출력은 다섯 단계입니다. 제목 줄은 줄 수에 넣지 않습니다. 채운 뒤에는 단계 1 은 3줄, 단계 2 는 2줄, 단계 3 은 1줄, 단계 4 는 1줄, 단계 5 는 2줄입니다.
 
 <h3>직접 쓰는 곳</h3>
 
 | 빈칸 | 쓰는 줄 | 들여쓰기 |
 |---|---|---|
-| ① | `before` 와 `after` 가 같으면 (`if`) | 4칸 |
-| ② | `False` 를 리턴 (`return`) | 8칸 |
+| (1) | `before` 와 `after` 가 같으면 (`if`) | 4칸 |
+| (2) | `False` 를 리턴 (`return`) | 8칸 |
 
-- ① 확인: ① 만 쓰고 실행하면 `IndentationError: expected an indented block after 'if' statement` 가 나옵니다. ② 를 아직 안 써서 나는 오류이니 정상입니다. 막히면: 위 문법 상자의 `if record["before"] == record["after"]:` 와 같은 모양입니다.
-- ② 확인: ② 까지 쓰고 실행하면 단계 3 이 `되돌리기 불가` 한 줄뿐이고 단계 5 가 `잠긴 계정: ['junho']` 이면 성공입니다. 그래도 단계 3 에 `계정 해제` 가 나오면 ① 의 `==` 양쪽이 `"before"` 와 `"after"` 인지 봅니다. 막히면: 바로 아래 미리 채운 `return False` 와 같은 모양입니다.
-- 채우기 전에 실행해도 오류 없이 돌아갑니다. 다만 ① · ② 가 없으니 조치 전부터 잠겨 있던 `junho` 까지 풀려, 단계 3 에 `INC-006 junho · 계정 해제 · 잠김 → 잠기지 않음 · …` 이 나오고 단계 5 가 `잠긴 계정: []` 이 됩니다. 「같으면 되돌리지 않는다」 한 줄이 빠지면 사람이 원래 잠가 둔 계정까지 풀린다는 것을 보여 주는 결과입니다.
+- (1) 확인: (1) 만 쓰고 실행하면 `IndentationError: expected an indented block after 'if' statement` 가 나옵니다. (2) 를 아직 안 써서 나는 오류이니 정상입니다. 막히면: 위 문법 상자의 `if record["before"] == record["after"]:` 와 같은 모양입니다.
+- (2) 확인: (2) 까지 쓰고 실행하면 단계 3 이 `되돌리기 불가` 한 줄뿐이고 단계 5 가 `잠긴 계정: ['junho']` 이면 성공입니다. 그래도 단계 3 에 `계정 해제` 가 나오면 (1) 의 `==` 양쪽이 `"before"` 와 `"after"` 인지 봅니다. 막히면: 바로 아래 미리 채운 `return False` 와 같은 모양입니다.
+- 채우기 전에 실행해도 오류 없이 돌아갑니다. 다만 (1) · (2) 가 없으니 조치 전부터 잠겨 있던 `junho` 까지 풀려, 단계 3 에 `INC-006 junho · 계정 해제 · 잠김 → 잠기지 않음 · …` 이 나오고 단계 5 가 `잠긴 계정: []` 이 됩니다. 「같으면 되돌리지 않는다」 한 줄이 빠지면 사람이 원래 잠가 둔 계정까지 풀린다는 것을 보여 주는 결과입니다.
 
 <h2>순서</h2>
 
@@ -223,14 +223,14 @@ print("차단한 IP:", state["blocked_ips"])                                    
 - [ ] `exercise3-1_run.py` 를 만들고 코드 상자 내용을 붙여 넣은 뒤 저장했고, 채우기 전에 한 번 실행해 단계 3 · 단계 5 를 봤다
 <!-- /checklist -->
 
-3. **[VS Code]** `rollback.py` 의 `# ←` 두 곳(① · ②)을 채웁니다. 2.1 의 그림에서 맨 위 「before 와 after 가 같은가?」 칸을 보고 씁니다. 막히면 아래 「실습 3-1 정리」를 봅니다.
+3. **[VS Code]** `rollback.py` 의 `# ←` 두 곳((1) · (2))을 채웁니다. 2.1 의 그림에서 맨 위 「before 와 after 가 같은가?」 칸을 보고 씁니다. 막히면 아래 「실습 3-1 정리」를 봅니다.
 4. **[터미널]** 다시 실행합니다. 단계 3 에서 `junho` 가 해제되지 않는지 확인합니다.
    ```bash
    python exercise3-1_run.py
    ```
 
 <!-- checklist -->
-- [ ] `rollback.py` 의 ① · ② 를 채우고 다시 실행해 단계 5 에 `잠긴 계정: ['junho']` 가 나왔다
+- [ ] `rollback.py` 의 (1) · (2) 를 채우고 다시 실행해 단계 5 에 `잠긴 계정: ['junho']` 가 나왔다
 <!-- /checklist -->
 
 5. 포트폴리오 초안의 ‘검증 결과’에 INC-001과 INC-006의 잠금 전후 기록과 단계 5의 최종 잠금 목록을 메모합니다.
@@ -261,8 +261,8 @@ print("차단한 IP:", state["blocked_ips"])                                    
 
 | 하려는 일 | 코드 · 말 |
 |---|---|
-| 조치 전과 후가 같으면 (①) | `if record["before"] == record["after"]:` |
-| 거짓으로 리턴 (②) | `return False` |
+| 조치 전과 후가 같으면 (1) | `if record["before"] == record["after"]:` |
+| 거짓으로 리턴 (2) | `return False` |
 | 다른 함수의 결과를 그대로 리턴 | `return unlock_account(…)` |
 | 같은 인시던트 기록만 모으기 | `if record["incident"] == incident_id:` → `found.append(record)` |
 | 나중 것부터 거꾸로 읽기 | `list(reversed(found))` |

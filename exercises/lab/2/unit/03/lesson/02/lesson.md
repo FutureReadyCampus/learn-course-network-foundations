@@ -20,7 +20,7 @@ source:
 >
 > 지난 7일 같은 시간대에는 1분에 평균 2번쯤 요청이 들어왔습니다. 그 3배(6번) 이상이면 급증했다고 보기로 했습니다.」
 > - **왜 중요한가**: <mark>요청이 갑자기 늘면 서버가 느려지거나 멈출 수 있고, 공격의 징후일 수도 있습니다.</mark> 하루 전체 요청 수로는 1분 동안의 급증이 보이지 않으므로, 분마다 세어 평소와 비교합니다.
-> - **이 실습에서 하는 일**: 대부분은 미리 채워 두었고, 직접 쓰는 곳은 두 줄(① · ②)입니다.
+> - **이 실습에서 하는 일**: 대부분은 미리 채워 두었고, 직접 쓰는 곳은 두 줄((1) · (2))입니다.
 
 ## 왜 초를 버리고 분 단위로 세는가
 
@@ -155,18 +155,18 @@ Name: count, dtype: int64
 | `make_traffic_limit` | 파일 경로와 3(배) | 급증 기준(평균 × 3) |
 | `pick_spike_minutes` | 분마다 요청 수와 급증 기준 | 기준 이상인 분과 요청 수 |
 
-**직접 쓰는 곳은 두 줄**(① · ②)입니다. 나머지 줄은 미리 채워 두었고, 주석에 하는 일을 적었습니다.
+**직접 쓰는 곳은 두 줄**((1) · (2))입니다. 나머지 줄은 미리 채워 두었고, 주석에 하는 일을 적었습니다.
 
 | 함수 | 빈칸 | 직접 쓰는 일 | 미리 채운 줄 |
 |---|---|---|---|
-| `add_minute_column` | ① | 초를 버린 시각을 만듭니다 | `minute` 열로 붙이는 줄 |
+| `add_minute_column` | (1) | 초를 버린 시각을 만듭니다 | `minute` 열로 붙이는 줄 |
 | `count_web_per_minute` | 없음 | 미리 채움 | 웹 서버만 고르고 분마다 세는 줄 |
 | `make_traffic_limit` | 없음 | 미리 채움 | CSV 읽기 · 평균 · × 3 |
-| `pick_spike_minutes` | ② | 기준 이상인지 비교합니다 | 비교 결과로 분을 고르는 줄 |
+| `pick_spike_minutes` | (2) | 기준 이상인지 비교합니다 | 비교 결과로 분을 고르는 줄 |
 
 - `read_csv` 는 `read_json` 처럼 CSV 파일을 표로 읽고, `.mean()` 은 열에 있는 숫자들의 평균을 구합니다.
 
-<h2>문법 상자 · ② 의 모양 (예시 값 · 읽기만 합니다)</h2>
+<h2>문법 상자 · (2) 의 모양 (예시 값 · 읽기만 합니다)</h2>
 
 센 결과에 `>=` 를 쓰면 줄마다 「기준 이상인가?」를 비교해 `True` · `False` 를 만듭니다. 실습 2-3 의 `is_many = ip_login_fail_counts >= limit` 와 같은 모양입니다.
 
@@ -189,7 +189,7 @@ print(counts >= 2)               # 09:01 은 True, 09:20 은 False
 
 <h2>할 일</h2>
 
-1. 작업 폴더 `network-study-notes/anomaly_detection` 에 `traffic_detection.py` · `exercise3-1_run.py` **두 파일**을 만들고, `traffic_detection.py` 의 `# ←` 가 있는 <mark>두 곳</mark>(① · ②)을 한 줄씩 채웁니다.
+1. 작업 폴더 `network-study-notes/anomaly_detection` 에 `traffic_detection.py` · `exercise3-1_run.py` **두 파일**을 만들고, `traffic_detection.py` 의 `# ←` 가 있는 <mark>두 곳</mark>((1) · (2))을 한 줄씩 채웁니다.
 2. 실행해서 <mark>시각과 분의 차이</mark>(단계 1), <mark>분당 요청 수</mark>(단계 2), <mark>급증 기준</mark>(단계 3), <mark>요청이 급증한 분</mark>(단계 4)를 읽습니다.
 
 <h3><code>traffic_detection.py</code></h3>
@@ -215,7 +215,7 @@ def add_minute_column(events):                                   # 이벤트 표
     분당 요청 수를 세기 전에 같은 분으로 그룹화할 기준을 만들 때 쓴다.
     """
     times = pd.to_datetime(events["time"])                       # 문자열 시각을 시각 값으로 바꾼다
-    # ① times 에 .dt.floor("min") 을 붙여 초를 버린 시각을 minutes 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (1) times 에 .dt.floor("min") 을 붙여 초를 버린 시각을 minutes 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     minutes = times.dt.floor("min")
 
     events["minute"] = minutes                                   # 표에 minute 열을 붙인다
@@ -246,26 +246,26 @@ def pick_spike_minutes(minute_request_counts, limit):            # 분마다 요
     """요청 수가 급증 기준 이상인 분만 골라 리턴한다.
     알림을 보낼 분을 가릴 때 쓴다.
     """
-    # ② minute_request_counts 가 limit 이상인지 비교한 결과(>=)를 is_spike 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (2) minute_request_counts 가 limit 이상인지 비교한 결과(>=)를 is_spike 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     is_spike = minute_request_counts >= limit
 
     spike_minutes = minute_request_counts[is_spike]              # is_spike 가 True 인 분만 남긴다
     return spike_minutes                                         # 요청이 급증한 분과 요청 수를 리턴한다
 ```
 
-- 주석 줄은 그대로 두고, **각 주석 바로 아래의 빈 줄**에 씁니다. ① · ② 는 모두 함수 안이라 앞에 공백 4개(4칸)입니다.
+- 주석 줄은 그대로 두고, **각 주석 바로 아래의 빈 줄**에 씁니다. (1) · (2) 는 모두 함수 안이라 앞에 공백 4개(4칸)입니다.
 - 미리 채운 두 줄은 동작 두 개를 점으로 이은 한 줄입니다. <mark>왼쪽부터 차례로 읽습니다.</mark> `web_events.groupby("minute").size()` 는 minute 이 같은 행끼리 그룹을 만든 뒤 그룹마다 행 수를 세고, `baseline["requests_per_minute"].mean()` 은 분당 요청 수 열을 꺼낸 뒤 평균을 구합니다.
 
 <h3>직접 쓰는 곳</h3>
 
 | 빈칸 | 쓰는 줄 | 들여쓰기 |
 |---|---|---|
-| ① | 초를 버린 시각을 `minutes` 에 담음 | 4칸 |
-| ② | 기준 이상인지 비교해 `is_spike` 에 담음 | 4칸 |
+| (1) | 초를 버린 시각을 `minutes` 에 담음 | 4칸 |
+| (2) | 기준 이상인지 비교해 `is_spike` 에 담음 | 4칸 |
 
-- 채우기 전에 실행하면 단계 1 도 나오기 전에 `NameError: name 'minutes' is not defined` 오류가 납니다. ① 을 아직 안 써서 `minutes` 가 없기 때문이니 정상입니다.
-- ① 확인: ① 만 쓰고 실행하면 단계 1 ~ 3 이 나온 뒤 `NameError: name 'is_spike' is not defined` 가 나와야 합니다. ② 를 아직 안 써서 나는 오류이니 정상입니다. 막히면: 위 문법 상자의 `minutes = times.dt.floor("min")` 을 그대로 씁니다.
-- ② 확인: ② 까지 쓰고 실행하면 단계 4 에 `2026-11-02 09:12:00    9` 한 줄이 나오면 성공입니다. 막히면: 위 ② 문법 상자의 `counts >= 2` 에서 `counts` 자리에 `minute_request_counts`, `2` 자리에 `limit` 을 넣고 앞에 `is_spike =` 를 붙입니다.
+- 채우기 전에 실행하면 단계 1 도 나오기 전에 `NameError: name 'minutes' is not defined` 오류가 납니다. (1) 을 아직 안 써서 `minutes` 가 없기 때문이니 정상입니다.
+- (1) 확인: (1) 만 쓰고 실행하면 단계 1 ~ 3 이 나온 뒤 `NameError: name 'is_spike' is not defined` 가 나와야 합니다. (2) 를 아직 안 써서 나는 오류이니 정상입니다. 막히면: 위 문법 상자의 `minutes = times.dt.floor("min")` 을 그대로 씁니다.
+- (2) 확인: (2) 까지 쓰고 실행하면 단계 4 에 `2026-11-02 09:12:00    9` 한 줄이 나오면 성공입니다. 막히면: 위 (2) 문법 상자의 `counts >= 2` 에서 `counts` 자리에 `minute_request_counts`, `2` 자리에 `limit` 을 넣고 앞에 `is_spike =` 를 붙입니다.
 
 <h3><code>exercise3-1_run.py</code></h3>
 
@@ -299,10 +299,10 @@ print(spike_minutes)                                                            
 <h2>순서</h2>
 
 1. **[VS Code]** 왼쪽 목록에서 `anomaly_detection` 폴더를 오른쪽 클릭 › **New File** 로 `traffic_detection.py` 와 `exercise3-1_run.py` 를 만들고, 위의 같은 이름 코드 상자를 각각 붙여 넣어 저장합니다.
-2. **[VS Code]** `traffic_detection.py` 의 `# ←` 두 곳(① · ②)을 채웁니다. 위 판다스 문법 상자와 ② 문법 상자를 보고 씁니다.
+2. **[VS Code]** `traffic_detection.py` 의 `# ←` 두 곳((1) · (2))을 채웁니다. 위 판다스 문법 상자와 (2) 문법 상자를 보고 씁니다.
 
 <!-- checklist -->
-- [ ] `anomaly_detection` 폴더에 `traffic_detection.py` 를 만들어 붙여 넣고 빈칸 ① · ② 를 채워 저장했다
+- [ ] `anomaly_detection` 폴더에 `traffic_detection.py` 를 만들어 붙여 넣고 빈칸 (1) · (2) 를 채워 저장했다
 - [ ] `anomaly_detection` 폴더에 `exercise3-1_run.py` 를 만들어 붙여 넣고 저장했다
 <!-- /checklist -->
 
@@ -330,7 +330,7 @@ print(spike_minutes)                                                            
 
 5. 단계 2~4에서 분별 요청 수와 기준, 탐지된 시각을 블로그 초안의 ‘검증 결과’에 메모합니다. 아래 질문으로 실습 결과를 점검합니다.
    - [핵심 질문] 실행한 출력을 보고, 급증 기준과 요청이 급증한 분(시각과 요청 수)을 적어 주세요.
-   - [핵심 판단 근거] `normalized_events.json` 에서 `time` 이 `2026-11-02 09:12` 로 시작하는 웹 서버(`source` 가 `web`) 줄을 찾아, ① 요청을 보낸 IP 주소와 ② 행동(`action`)별 횟수를 적어 주세요. 그리고 ③ 이 급증을 공격이라고 확정할 수 있는지 이유와 함께 적어 주세요.
+   - [핵심 판단 근거] `normalized_events.json` 에서 `time` 이 `2026-11-02 09:12` 로 시작하는 웹 서버(`source` 가 `web`) 줄을 찾아, (1) 요청을 보낸 IP 주소와 (2) 행동(`action`)별 횟수를 적어 주세요. 그리고 (3) 이 급증을 공격이라고 확정할 수 있는지 이유와 함께 적어 주세요.
 
 **확인** — 단계 3 제목 줄 끝에 `6.0 번 이상`, 단계 4 에 `2026-11-02 09:12:00    9` 한 줄만 나오면 성공입니다. 안 나오면 하단 바의 ‘정답 보기’로 연 해설의 출력과 맞춰 보고, 판다스 3 에서 `dtype` 두 줄이 다르게 보여도 숫자가 맞으면 정상입니다.
 

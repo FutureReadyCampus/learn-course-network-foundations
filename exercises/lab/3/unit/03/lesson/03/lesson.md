@@ -30,7 +30,7 @@ source:
 | 이미 무엇을 했나 | `done` | 알림에 기재된 조치 내역을 그대로 복사한다 | |
 | 다음에 무엇을 하나 | `next_step` | 알림 상태별로 정해 둔 후속 조치 문장을 선택한다 | |
 | (검증 실패 시) | `next_step` | 직접 확인을 지시하는 문장으로 교체한다 | |
-| 언제까지 응답하나 | `sla_due` | <mark style="background:#ffdcb0">알림 수신 시각 + 등급별 응답 기한</mark> | ① · ② |
+| 언제까지 응답하나 | `sla_due` | <mark style="background:#ffdcb0">알림 수신 시각 + 등급별 응답 기한</mark> | (1) · (2) |
 
 예를 들어 제목은 `[high] dami — 퇴사한 계정` 모양이고, 응답 기한 시각은 0분 + 15분 = 15분처럼 계산합니다. `next_step` 은 사후 검증에 실패했을 때만 교체합니다.
 
@@ -66,14 +66,14 @@ source:
 
 `acked_at` 은 오늘은 `-1`(아직 없음)로 두고, 응용 3-2에서 상태를 바꿀 때 채웁니다. 티켓 딕셔너리 아래쪽의 `count` · `incidents` · `notified_count` · `last_notified` · `resolved_at` · `escalation_level` · `comments` 도 응용 3-2 · 3-3과 Unit 4에서 씁니다. 오늘은 읽기만 합니다.
 
-**직접 쓰는 곳은 두 군데**(① · ②)입니다. 응답 기한 시각을 계산하는 `make_ticket` 의 두 줄이고, 나머지는 모두 미리 채워 두었습니다.
+**직접 쓰는 곳은 두 군데**((1) · (2))입니다. 응답 기한 시각을 계산하는 `make_ticket` 의 두 줄이고, 나머지는 모두 미리 채워 두었습니다.
 
 | 파일 | 함수 | 직접 쓰는 곳 | 하는 일 |
 |---|---|---|---|
 | `ticketing.py` | `make_title` | 없음 | 등급 · 대상 · 규칙으로 티켓 제목을 만든다 |
 | `ticketing.py` | `find_next_step` | 없음 | 알림 상태에 맞는 다음 할 일 문장을 고른다 |
 | `ticketing.py` | `has_failed_action` | 없음 | 조치 내역에 「확인 실패」가 있는지 확인한다 |
-| `ticketing.py` | `make_ticket` | ① · ② | 응답 기한을 계산해 티켓 한 장을 만든다 |
+| `ticketing.py` | `make_ticket` | (1) · (2) | 응답 기한을 계산해 티켓 한 장을 만든다 |
 | `exercise3-2_run.py` | (실행 파일) | 없음 | 알림마다 티켓을 만들어 모으고, 직접 확인할 수를 센다 |
 
 <h3>문법 상자 · 직접 쓰는 곳의 모양 (예시 값 · 읽기만 합니다)</h3>
@@ -87,7 +87,7 @@ print(sla_table[alert["grade"]])                   # 240  · 대괄호 안에 �
 print(alert["minute"] + 240)                       # 243  · 숫자끼리 + 는 더하기
 ```
 
-- `변수 = 값` 은 오른쪽 값을 왼쪽 이름에 저장합니다. ① · ② 모두 이 모양입니다.
+- `변수 = 값` 은 오른쪽 값을 왼쪽 이름에 저장합니다. (1) · (2) 모두 이 모양입니다.
 - `sla_table[alert["grade"]]` 는 안쪽 `alert["grade"]`(예: `"low"`)를 먼저 읽고, 그 값으로 `sla_table["low"]` 를 꺼냅니다.
 
 ## 실습 3-2 · 티켓 생성과 응답 기한 계산하기
@@ -101,12 +101,12 @@ print(alert["minute"] + 240)                       # 243  · 숫자끼리 + 는 
 <h2>할 일</h2>
 
 1. `soar_response` 폴더에 `ticketing.py` · `exercise3-2_run.py` 두 파일을 만들어 아래 코드를 붙여 넣습니다.
-2. `ticketing.py` 의 `# ←` 가 있는 <mark>두 곳</mark>(① · ②)을 한 줄씩 채웁니다.
+2. `ticketing.py` 의 `# ←` 가 있는 <mark>두 곳</mark>((1) · (2))을 한 줄씩 채웁니다.
 3. 실행해서 단계 2 ~ 4 를 읽습니다.
 
 <h3><code>ticketing.py</code></h3>
 
-알림으로 티켓을 생성합니다. 이 파일은 나중에 「선택 과제용 티켓 병합·알림 함수 준비」 레슨의 `ticket_merge.py` 와 Unit 5 실습 5-1이 가져다 씁니다(import). 직접 쓰는 곳은 `make_ticket` 의 ① · ② 입니다.
+알림으로 티켓을 생성합니다. 이 파일은 나중에 「선택 과제용 티켓 병합·알림 함수 준비」 레슨의 `ticket_merge.py` 와 Unit 5 실습 5-1이 가져다 씁니다(import). 직접 쓰는 곳은 `make_ticket` 의 (1) · (2) 입니다.
 
 ```python exercise
 DEFAULT_NEXT_STEP = "담당자가 알림 내용을 읽고 필요한 일을 정한다"                      # 알림 상태를 모를 때 쓰는 다음 할 일
@@ -151,9 +151,9 @@ def make_ticket(alert, ticket_no, rules, next_steps):                           
     알림이 오면 바로 담당자가 읽을 수 있는 티켓을 만들 때 쓴다.
     """
     sla_table = rules["sla_minutes"]                                                    # 등급마다 정한 응답 기한(분) 표
-    # ① sla_table[alert["grade"]] 를 sla_minutes 에 저장한다 (이 알림 등급의 응답 기한)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (1) sla_table[alert["grade"]] 를 sla_minutes 에 저장한다 (이 알림 등급의 응답 기한)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     sla_minutes = sla_table[alert["grade"]]
-    # ② alert["minute"] + sla_minutes 를 sla_due 에 저장한다 (응답해야 하는 시각)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (2) alert["minute"] + sla_minutes 를 sla_due 에 저장한다 (응답해야 하는 시각)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     sla_due = alert["minute"] + sla_minutes
     needs_manual = has_failed_action(alert["done"])                                     # 조치 확인에 실패한 내역이 있는지
     next_step = find_next_step(alert, next_steps)                                       # 다음 할 일 문장
@@ -224,18 +224,18 @@ for ticket in tickets:                                                          
         print(ticket["id"], ticket["title"], "→", ticket["next_step"])                        # 티켓과 다음 할 일을 출력한다
 ```
 
-- 주석 줄은 그대로 두고, **각 주석 바로 아래 줄**에 씁니다. ① · ② 모두 함수 안의 저장 줄이라, 위아래 미리 채운 줄과 같이 4칸에서 시작합니다.
-- ① 에서 만든 `sla_minutes` 를 ② 에서 씁니다. 그래서 ① 을 먼저 씁니다.
+- 주석 줄은 그대로 두고, **각 주석 바로 아래 줄**에 씁니다. (1) · (2) 모두 함수 안의 저장 줄이라, 위아래 미리 채운 줄과 같이 4칸에서 시작합니다.
+- (1) 에서 만든 `sla_minutes` 를 (2) 에서 씁니다. 그래서 (1) 을 먼저 씁니다.
 
 <h3>직접 쓰는 곳</h3>
 
 | 빈칸 | 쓰는 줄 | 들여쓰기 |
 |---|---|---|
-| ① | 등급의 응답 기한을 `sla_minutes` 에 저장 | 4칸 |
-| ② | 수신 시각 + 응답 기한을 `sla_due` 에 저장 | 4칸 |
+| (1) | 등급의 응답 기한을 `sla_minutes` 에 저장 | 4칸 |
+| (2) | 수신 시각 + 응답 기한을 `sla_due` 에 저장 | 4칸 |
 
-- ① 확인: ① 만 쓰고 실행하면 여전히 `NameError: name 'sla_due' is not defined` 가 나옵니다. `sla_due` 는 ② 에서 만드니 정상입니다. 다른 오류(`KeyError` 등)가 나오면 ① 을 다시 봅니다. 막히면: 위 문법 상자의 `sla_table[alert["grade"]]` 를 그대로 쓰고, 앞에 `sla_minutes = ` 를 붙입니다.
-- ② 확인: ② 까지 쓰고 실행하면 단계 2 첫 줄이 `TCK-1 [high] dami — 퇴사한 계정 · 만든 시각 0 분 · 기한 15 분` 이면 성공입니다. 막히면: 문법 상자의 `alert["minute"] + 240` 에서 `240` 자리에 ① 의 `sla_minutes` 를 넣고, 앞에 `sla_due = ` 를 붙입니다.
+- (1) 확인: (1) 만 쓰고 실행하면 여전히 `NameError: name 'sla_due' is not defined` 가 나옵니다. `sla_due` 는 (2) 에서 만드니 정상입니다. 다른 오류(`KeyError` 등)가 나오면 (1) 을 다시 봅니다. 막히면: 위 문법 상자의 `sla_table[alert["grade"]]` 를 그대로 쓰고, 앞에 `sla_minutes = ` 를 붙입니다.
+- (2) 확인: (2) 까지 쓰고 실행하면 단계 2 첫 줄이 `TCK-1 [high] dami — 퇴사한 계정 · 만든 시각 0 분 · 기한 15 분` 이면 성공입니다. 막히면: 문법 상자의 `alert["minute"] + 240` 에서 `240` 자리에 (1) 의 `sla_minutes` 를 넣고, 앞에 `sla_due = ` 를 붙입니다.
 - 채우기 전에 실행하면 단계 1 과 단계 2 제목 줄까지 나온 뒤 `NameError: name 'sla_due' is not defined` 로 멈춥니다. 티켓에 적을 응답 기한 시각이 아직 없어서, 티켓을 한 장도 만들지 못한다는 뜻입니다.
 
 <h2>순서</h2>
@@ -247,7 +247,7 @@ for ticket in tickets:                                                          
 - [ ] `exercise3-2_run.py` 를 만들고 코드 상자 내용을 붙여 넣은 뒤 저장했다
 <!-- /checklist -->
 
-2. **[VS Code]** `ticketing.py` 의 `# ←` 두 곳(① · ②)을 채웁니다. 1.1 의 예 「0분 + 15분 = 15분」을 보고 씁니다. 막히면 아래 「실습 3-2 정리」를 봅니다.
+2. **[VS Code]** `ticketing.py` 의 `# ←` 두 곳((1) · (2))을 채웁니다. 1.1 의 예 「0분 + 15분 = 15분」을 보고 씁니다. 막히면 아래 「실습 3-2 정리」를 봅니다.
 3. **[터미널]** <mark>`pwd` 가 `soar_response` 로 끝나는지</mark> 확인하고 실행합니다.
    ```bash
    python exercise3-2_run.py
@@ -255,7 +255,7 @@ for ticket in tickets:                                                          
    - 명령 풀이: `python` 파이썬으로 파일을 실행 · `exercise3-2_run.py` 실행할 파일
 
 <!-- checklist -->
-- [ ] `ticketing.py` 의 ① · ② 를 채우고 `python exercise3-2_run.py` 를 실행해 TCK-1 의 기한 `15 분` 이 나왔다
+- [ ] `ticketing.py` 의 (1) · (2) 를 채우고 `python exercise3-2_run.py` 를 실행해 TCK-1 의 기한 `15 분` 이 나왔다
 <!-- /checklist -->
 
 4. 출력은 네 단계입니다. 제목 줄은 줄 수에 넣지 않습니다. 단계 1 은 숫자가 제목 줄에 함께 나와 그 아래 줄이 없습니다. 단계 2 는 11줄, 단계 3 은 6줄, 단계 4 는 숫자가 제목 줄에 함께 나오고 그 아래 1줄입니다.
@@ -285,8 +285,8 @@ for ticket in tickets:                                                          
 
 | 하려는 일 | 코드 · 말 |
 |---|---|
-| 등급의 기한을 읽어 저장 (①) | `sla_minutes = sla_table[alert["grade"]]` |
-| 더해서 저장 (②) | `sla_due = alert["minute"] + sla_minutes` |
+| 등급의 기한을 읽어 저장 (1) | `sla_minutes = sla_table[alert["grade"]]` |
+| 더해서 저장 (2) | `sla_due = alert["minute"] + sla_minutes` |
 | 문자열 이어 붙이기 | `"[" + grade + "] " + entity` |
 | 키가 없으면 기본값을 주며 읽기 | `next_steps.get(status, DEFAULT_NEXT_STEP)` |
 | 문자열 안에 있으면 | `if "확인 실패" in text:` |

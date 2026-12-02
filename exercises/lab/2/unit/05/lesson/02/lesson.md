@@ -147,12 +147,12 @@ print(slash_text)               # 이어 붙인 글자를 출력한다
 | `build_prompt` | 기록 하나 | AI 에게 보낼 글 |
 | `summarize_record` | 기록 하나 | 요약 문장(실패하면 `FAIL_TEXT`) |
 
-**직접 쓰는 곳은 세 군데**(① · ② · ③)입니다. 3명 고르기, [사실] 한 줄 만들기, Gemini API 호출은 미리 채워 두었습니다.
+**직접 쓰는 곳은 세 군데**((1) · (2) · (3))입니다. 3명 고르기, [사실] 한 줄 만들기, Gemini API 호출은 미리 채워 두었습니다.
 
 | 함수 | 번호 | 직접 쓰는 것 |
 |---|---|---|
-| `describe_reasons` | ① | 사실 문장들을 `join` 으로 이어 붙임 |
-| `summarize_record` | ② · ③ | 요약이 비었으면 대체 문장을 씀 |
+| `describe_reasons` | (1) | 사실 문장들을 `join` 으로 이어 붙임 |
+| `summarize_record` | (2) · (3) | 요약이 비었으면 대체 문장을 씀 |
 
 ## 실습 5-1 · 점수 파일 사실로 AI 요약 받기
 
@@ -168,7 +168,7 @@ print(slash_text)               # 이어 붙인 글자를 출력한다
 
 <h2>할 일</h2>
 
-1. `event_summary.py` · `exercise5-1_run.py` 두 파일을 만들고, `event_summary.py` 의 `# ←` 가 있는 <mark>세 곳</mark>(① · ② · ③)을 한 줄씩 채웁니다.
+1. `event_summary.py` · `exercise5-1_run.py` 두 파일을 만들고, `event_summary.py` 의 `# ←` 가 있는 <mark>세 곳</mark>((1) · (2) · (3))을 한 줄씩 채웁니다.
 2. 실행해서 <mark>요약할 대상</mark>(단계 2), <mark>AI 에게 보내는 글</mark>(단계 3), <mark>Gemini API 를 활용한 AI 요약</mark>(단계 4)을 읽습니다. 단계 4 에서 Gemini API 를 3번 호출합니다. <mark>키가 없으면 호출하지 않고 대체 문장으로 끝까지 실행됩니다</mark>(시작하기 「API 키가 없어도 끝까지 할 수 있습니다」).
 
 <h3><code>event_summary.py</code></h3>
@@ -223,7 +223,7 @@ def describe_reasons(reasons):                          # 탐지된 규칙 이�
     meanings = []                                       # 사실 문장을 담을 빈 리스트
     for rule in reasons:                                # 규칙 이름을 하나씩 꺼낸다
         meanings.append(RULE_MEANING[rule])             # 그 규칙의 사실 문장을 추가한다
-    # ① "; " 에 .join(meanings) 를 붙여, 사실 문장을 이어 붙인 결과를 meaning_text 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (1) "; " 에 .join(meanings) 를 붙여, 사실 문장을 이어 붙인 결과를 meaning_text 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     meaning_text = "; ".join(meanings)
 
     return meaning_text                                 # 이어 붙인 문자열을 리턴한다
@@ -248,15 +248,15 @@ def summarize_record(record):                           # 기록 하나를 받�
     """
     prompt = build_prompt(record)                       # AI 에게 보낼 글을 만든다
     summary = call_llm(prompt)                          # AI 에게 보낼 글을 전달해 요약을 받는다(실패하면 빈 문자열 "")
-    # ② summary 가 빈 문자열("")이면   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (2) summary 가 빈 문자열("")이면   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     if summary == "":
-    # ③ FAIL_TEXT 를 summary 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
+    # (3) FAIL_TEXT 를 summary 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
 #|         summary = FAIL_TEXT
 
     return summary                                      # 요약 문장을 리턴한다
 ```
 
-- 주석 줄은 그대로 두고, **각 주석 바로 아래 줄**에 씁니다. ① · ② 는 함수 안의 줄이라 4칸, ③ 은 ② 의 `if` 안쪽 줄이라 8칸에서 시작합니다.
+- 주석 줄은 그대로 두고, **각 주석 바로 아래 줄**에 씁니다. (1) · (2) 는 함수 안의 줄이라 4칸, (3) 은 (2) 의 `if` 안쪽 줄이라 8칸에서 시작합니다.
 - `PROMPT_RULES` 는 괄호 안에 문자열 두 개를 나란히 적었습니다. 이렇게 적으면 파이썬이 두 문자열을 하나로 이어 붙입니다. 한 줄이 너무 길어서 나눠 적은 것입니다.
 - `PROMPT_RULES` 끝의 `\n` 은 줄을 바꾸는 글자입니다. 그래서 지시문 다음 줄에 [사실]이 이어지고, 단계 3 의 출력이 2줄이 됩니다.
 - 미리 채운 `facts` 줄은 따옴표 앞에 `f` 가 있어서 `{entity}` 같은 부분이 점수 파일의 값으로 바뀝니다.
@@ -265,14 +265,14 @@ def summarize_record(record):                           # 기록 하나를 받�
 
 | 빈칸 | 쓰는 줄 | 들여쓰기 |
 |---|---|---|
-| ① | 사실 문장들을 `"; "` 로 이어 `meaning_text` 에 담기 | 4칸 |
-| ② | `summary` 가 빈 문자열이면 (`if`) | 4칸 |
-| ③ | `FAIL_TEXT` 를 `summary` 에 담기 | 8칸 |
+| (1) | 사실 문장들을 `"; "` 로 이어 `meaning_text` 에 담기 | 4칸 |
+| (2) | `summary` 가 빈 문자열이면 (`if`) | 4칸 |
+| (3) | `FAIL_TEXT` 를 `summary` 에 담기 | 8칸 |
 
-- ① 확인: ① 만 쓰고 실행하면 단계 3 의 [사실] 줄 끝이 `탐지된 내용: 평소와 다른 IP 에서 SaaS 에 접속함; SaaS 에서 파일을 한꺼번에 많이 내려받음` 으로 나와야 합니다. 키가 없으면 단계 4 는 `dami :` 뒤가 비어 있는 것처럼 요약 자리가 비어 나옵니다. ② · ③ 을 아직 안 써서 그런 것이니 정상입니다. 막히면: 위 문법 상자의 `", ".join(words)` 에서 구분 글자를 `"; "` 로, 리스트를 `meanings` 로 바꿉니다. `"; "` 는 세미콜론과 공백 한 칸이고, <mark>공백까지 같아야 출력이 같습니다.</mark>
-- ② 확인: ② 만 쓰고 실행하면 `IndentationError: expected an indented block after 'if' statement on line 76` 처럼 끝에 줄 번호가 붙은 오류가 나옵니다(숫자는 달라도 됩니다). 파일을 불러오는 단계에서 멈추므로 단계 1 도 나오지 않습니다. ③ 을 아직 안 써서 나는 오류이니 정상입니다. 막히면: 같다는 비교는 `==` 이고, 빈 문자열은 따옴표 두 개 `""` 입니다. 끝에 `:` 를 붙입니다.
-- ③ 확인: ③ 까지 쓰고 실행하면 키가 없을 때 `dami : (요약 실패 — 점수와 이유를 직접 확인)` 이 나오면 성공입니다. 키가 있으면 AI 가 쓴 요약 문장이 나옵니다. 막히면: 미리 채운 `summary = call_llm(prompt)` 와 같은 모양이고, 오른쪽만 `FAIL_TEXT` 입니다.
-- 채우기 전에 실행하면 단계 1 · 2 는 나오고, 단계 3 에서 `NameError: name 'meaning_text' is not defined` 오류가 나며 멈춥니다. `meaning_text` 를 만드는 ① 을 아직 안 썼기 때문입니다.
+- (1) 확인: (1) 만 쓰고 실행하면 단계 3 의 [사실] 줄 끝이 `탐지된 내용: 평소와 다른 IP 에서 SaaS 에 접속함; SaaS 에서 파일을 한꺼번에 많이 내려받음` 으로 나와야 합니다. 키가 없으면 단계 4 는 `dami :` 뒤가 비어 있는 것처럼 요약 자리가 비어 나옵니다. (2) · (3) 을 아직 안 써서 그런 것이니 정상입니다. 막히면: 위 문법 상자의 `", ".join(words)` 에서 구분 글자를 `"; "` 로, 리스트를 `meanings` 로 바꿉니다. `"; "` 는 세미콜론과 공백 한 칸이고, <mark>공백까지 같아야 출력이 같습니다.</mark>
+- (2) 확인: (2) 만 쓰고 실행하면 `IndentationError: expected an indented block after 'if' statement on line 76` 처럼 끝에 줄 번호가 붙은 오류가 나옵니다(숫자는 달라도 됩니다). 파일을 불러오는 단계에서 멈추므로 단계 1 도 나오지 않습니다. (3) 을 아직 안 써서 나는 오류이니 정상입니다. 막히면: 같다는 비교는 `==` 이고, 빈 문자열은 따옴표 두 개 `""` 입니다. 끝에 `:` 를 붙입니다.
+- (3) 확인: (3) 까지 쓰고 실행하면 키가 없을 때 `dami : (요약 실패 — 점수와 이유를 직접 확인)` 이 나오면 성공입니다. 키가 있으면 AI 가 쓴 요약 문장이 나옵니다. 막히면: 미리 채운 `summary = call_llm(prompt)` 와 같은 모양이고, 오른쪽만 `FAIL_TEXT` 입니다.
+- 채우기 전에 실행하면 단계 1 · 2 는 나오고, 단계 3 에서 `NameError: name 'meaning_text' is not defined` 오류가 나며 멈춥니다. `meaning_text` 를 만드는 (1) 을 아직 안 썼기 때문입니다.
 
 <h3><code>exercise5-1_run.py</code></h3>
 
@@ -305,10 +305,10 @@ for record in picked:                                                           
 <h2>순서</h2>
 
 1. **[VS Code]** `anomaly_detection` 폴더 바로 아래에 `event_summary.py` · `exercise5-1_run.py` 두 파일을 만들어, 각 파일에 위의 같은 이름 코드 상자(**`event_summary.py`** · **`exercise5-1_run.py`**)를 붙여 넣습니다. `anomaly_detection` 폴더를 오른쪽 클릭 › **New File** 로 만듭니다.
-2. **[VS Code]** `event_summary.py` 의 `# ←` 세 곳(① · ② · ③)을 채웁니다. 위 문법 상자와 「직접 쓰는 곳」의 확인을 보며 씁니다. 막히면 아래 「실습 5-1 정리」를 봅니다.
+2. **[VS Code]** `event_summary.py` 의 `# ←` 세 곳((1) · (2) · (3))을 채웁니다. 위 문법 상자와 「직접 쓰는 곳」의 확인을 보며 씁니다. 막히면 아래 「실습 5-1 정리」를 봅니다.
 
 <!-- checklist -->
-- [ ] `anomaly_detection` 폴더에 `event_summary.py` 를 만들어 코드 상자 내용을 붙여 넣고 빈칸 ① · ② · ③ 을 채워 저장했다
+- [ ] `anomaly_detection` 폴더에 `event_summary.py` 를 만들어 코드 상자 내용을 붙여 넣고 빈칸 (1) · (2) · (3) 을 채워 저장했다
 - [ ] `anomaly_detection` 폴더에 `exercise5-1_run.py` 를 만들어 코드 상자 내용을 붙여 넣고 저장했다
 <!-- /checklist -->
 
@@ -335,8 +335,8 @@ for record in picked:                                                           
 <!-- /checklist -->
 
 5. 단계 2~4에서 각 대상의 점수, 탐지 이유, 요약 결과를 블로그 초안의 ‘검증 결과’에 메모합니다. 아래 질문으로 실습 결과를 점검합니다.
-   - (가) 실행한 출력을 보고, 요약한 대상 수와 `(요약 실패 …)` 가 나온 대상 수를 적어 주세요.
-   - (나) [핵심 질문] 단계 3 의 지시문이 AI 에게 하지 말라고 한 것 두 가지를 찾고, 각각 하면 왜 위험한지 적어 주세요.
+   - (a) 실행한 출력을 보고, 요약한 대상 수와 `(요약 실패 …)` 가 나온 대상 수를 적어 주세요.
+   - (b) [핵심 질문] 단계 3 의 지시문이 AI 에게 하지 말라고 한 것 두 가지를 찾고, 각각 하면 왜 위험한지 적어 주세요.
 **확인** — 단계 2 에 `high dami 60` · `mid seoyeon 45` · `mid gaeun 40` 세 줄이 나오고, 단계 4 에 대상 세 명의 줄이 모두 나오면 성공입니다(키가 없으면 세 줄 모두 대체 문장). 안 나오면 해당 실습의 하단 바의 ‘정답 보기’의 실습 5-1 출력과 한 줄씩 맞춰 보고, 다른 줄이 있으면 위 「직접 쓰는 곳」의 확인을 다시 봅니다.
 
 ## 실습 5-1 정리
@@ -360,8 +360,8 @@ for record in picked:                                                           
 
 | 하려는 일 | 코드 · 말 |
 |---|---|
-| 문장들을 한 문자열로 (①) | `meaning_text = "; ".join(meanings)` |
-| 실패하면 대체 문장 (② · ③) | `if summary == "":` → `summary = FAIL_TEXT` |
+| 문장들을 한 문자열로 (1) | `meaning_text = "; ".join(meanings)` |
+| 실패하면 대체 문장 ((2) · (3)) | `if summary == "":` → `summary = FAIL_TEXT` |
 | 조건 두 개가 모두 참 (미리 채움) | `if record["grade"] != "low" and len(picked) < SUMMARY_LIMIT:` |
 | 변수 값을 문장에 넣기 (미리 채움) | `facts = f"… {entity} … {score}점 …"` |
 | AI 호출 (미리 채움) | `summary = call_llm(prompt)` |

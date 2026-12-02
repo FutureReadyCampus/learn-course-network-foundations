@@ -31,8 +31,8 @@ Unit 1 은 알림을 플레이북으로 처리하고 알림에 맥락을 붙이�
 
 <h2>오늘 만들 것 두 가지</h2>
 
-1. **실습 2-1**: 계정 잠금(account lockout, 어카운트 락아웃: 계정의 로그인을 비활성화하는 조치)을 실행하고 <mark>잠금 상태를 사후 검증</mark>하며, 조치 전 · 후 상태를 감사 기록으로 남깁니다(`containment_store.py` · `account_actions.py`). 직접 쓰는 곳은 빈칸 세 곳(① · ② · ③)입니다.
-2. **실습 2-2**: 계정을 잠가도 <mark>이미 발급된 세션(session, 세션: 로그인한 뒤 서버가 유지하는 접속 상태)이 활성 상태(active, 액티브: 아직 유효한 상태)로 남는 문제</mark>를 세션 종료(session termination)로 해소하고, 잠긴 계정에 활성 세션이 잔존하는지 점검합니다(`session_actions.py` · `containment.py`). 직접 쓰는 곳은 빈칸 세 곳(① · ② · ③)입니다. 실행하면 상태 파일 `containment_state.json` · `containment_log.json` 이 생기고, Unit 3 실습 3-1 이 이 두 파일을 읽습니다.
+1. **실습 2-1**: 계정 잠금(account lockout, 어카운트 락아웃: 계정의 로그인을 비활성화하는 조치)을 실행하고 <mark>잠금 상태를 사후 검증</mark>하며, 조치 전 · 후 상태를 감사 기록으로 남깁니다(`containment_store.py` · `account_actions.py`). 직접 쓰는 곳은 빈칸 세 곳((1) · (2) · (3))입니다.
+2. **실습 2-2**: 계정을 잠가도 <mark>이미 발급된 세션(session, 세션: 로그인한 뒤 서버가 유지하는 접속 상태)이 활성 상태(active, 액티브: 아직 유효한 상태)로 남는 문제</mark>를 세션 종료(session termination)로 해소하고, 잠긴 계정에 활성 세션이 잔존하는지 점검합니다(`session_actions.py` · `containment.py`). 직접 쓰는 곳은 빈칸 세 곳((1) · (2) · (3))입니다. 실행하면 상태 파일 `containment_state.json` · `containment_log.json` 이 생기고, Unit 3 실습 3-1 이 이 두 파일을 읽습니다.
 
 **다음 단계에서 쓰는 함수** — `audit.py` · `approvals.py` 는 선택 응용 2-1 · 2-2에서, `ip_actions.py` 는 선택 응용 2-3과 Unit 3에서 사용합니다. 핵심 실습에 이 함수들은 필요하지 않으며, 포트폴리오 기록 뒤의 함수 준비 레슨에서 각 목적과 준비 순서를 확인합니다.
 

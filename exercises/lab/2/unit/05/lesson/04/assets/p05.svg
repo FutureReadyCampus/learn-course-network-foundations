@@ -25,10 +25,10 @@
 <text x="36" y="380" font-size="15" fill="#292929" font-weight="700">→ 다음 페이지로</text>
 <rect x="380" y="256" width="320" height="150" rx="8" fill="#fbf0dc" stroke="#9a6200" stroke-width="1.5"/>
 <text x="396" y="282" font-size="16" fill="#292929" font-weight="700">서버가 나옴 (쓰는 중)</text>
-<text x="396" y="308" font-size="14" fill="#292929">① 맨 끝 NAMES 열의 이름을 보고</text>
+<text x="396" y="308" font-size="14" fill="#292929">(1) 맨 끝 NAMES 열의 이름을 보고</text>
 <text x="396" y="328" font-size="14" fill="#292929">내가 켠 서버가 맞는지 확인</text>
-<text x="396" y="354" font-size="14" fill="#292929">② docker stop 이름</text>
-<text x="396" y="380" font-size="14" fill="#292929">③ 2번 명령을 다시 쳐서</text>
+<text x="396" y="354" font-size="14" fill="#292929">(2) docker stop 이름</text>
+<text x="396" y="380" font-size="14" fill="#292929">(3) 2번 명령을 다시 쳐서</text>
 <text x="396" y="398" font-size="14" fill="#292929">머리글 줄만 나오는지 확인</text>
 </g>
 </svg>

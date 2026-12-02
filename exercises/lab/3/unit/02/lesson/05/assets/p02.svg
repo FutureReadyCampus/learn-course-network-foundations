@@ -8,10 +8,10 @@
 <text x="90" y="188.475" font-size="15" fill="#292929" text-anchor="middle">담당자 결정</text>
 <text x="90" y="210.225" font-size="15" fill="#292929" text-anchor="middle">decision</text>
 <rect x="200" y="60" width="230" height="70" rx="8" fill="#fbf0dc" stroke="#9a6200" stroke-width="1.5"/>
-<text x="315" y="88.475" font-size="15" fill="#292929" text-anchor="middle">① approver 가</text>
+<text x="315" y="88.475" font-size="15" fill="#292929" text-anchor="middle">(1) approver 가</text>
 <text x="315" y="110.225" font-size="15" fill="#292929" text-anchor="middle">APPROVERS 안에 있나?</text>
 <rect x="200" y="200" width="230" height="70" rx="8" fill="#fbf0dc" stroke="#9a6200" stroke-width="1.5"/>
-<text x="315" y="228.475" font-size="15" fill="#292929" text-anchor="middle">② result 가</text>
+<text x="315" y="228.475" font-size="15" fill="#292929" text-anchor="middle">(2) result 가</text>
 <text x="315" y="250.225" font-size="15" fill="#292929" text-anchor="middle">「승인」 인가?</text>
 <rect x="480" y="60" width="220" height="70" rx="8" fill="#f8e8e3" stroke="#e0442e" stroke-width="1.5"/>
 <text x="590" y="88.475" font-size="15" fill="#292929" text-anchor="middle">권한 없음 기록</text>
@@ -23,7 +23,7 @@
 <text x="590" y="273.91" font-size="14" fill="#292929" text-anchor="middle">종료 · 거절 사유 기록</text>
 <text x="590" y="294.21" font-size="14" fill="#292929" text-anchor="middle">(INC-003)</text>
 <rect x="200" y="330" width="500" height="52" rx="8" fill="#e6eefb" stroke="#2f6fd0" stroke-width="1.5"/>
-<text x="450" y="360.35" font-size="15" fill="#292929" text-anchor="middle">③ 어느 경우든 action_log 에 감사 기록 한 건 (log_line)</text>
+<text x="450" y="360.35" font-size="15" fill="#292929" text-anchor="middle">(3) 어느 경우든 action_log 에 감사 기록 한 건 (log_line)</text>
 <polyline points="162,195 180,195 180,95 198,95" fill="none" stroke="#666660" stroke-width="1.8" marker-end="url(#a-p02)"/>
 <polyline points="432,95 478,95" fill="none" stroke="#666660" stroke-width="1.8" marker-end="url(#a-p02)"/>
 <text x="455" y="86" font-size="14" fill="#666660" text-anchor="middle">아니오</text>

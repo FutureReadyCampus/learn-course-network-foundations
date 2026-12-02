@@ -7,7 +7,7 @@
 <rect x="20" y="52" width="160" height="40" rx="8" fill="#fbf0dc" stroke="#9a6200" stroke-width="1.5"/>
 <text x="100.0" y="76.8" font-size="15" text-anchor="middle" fill="#292929"><tspan x="100.0" font-weight="bold">1. 영향 확인</tspan></text>
 <rect x="190" y="52" width="240" height="40" rx="8" fill="#ffffff" stroke="#dededb" stroke-width="1.5"/>
-<text x="310.0" y="76.5" font-size="15" text-anchor="middle" fill="#292929"><tspan x="310.0" font-size="14">list_changes · ① · ② 직접 씀</tspan></text>
+<text x="310.0" y="76.5" font-size="15" text-anchor="middle" fill="#292929"><tspan x="310.0" font-size="14">list_changes · (1) · (2) 직접 씀</tspan></text>
 <rect x="440" y="52" width="260" height="40" rx="8" fill="#ffffff" stroke="#dededb" stroke-width="1.5"/>
 <text x="570.0" y="76.5" font-size="15" text-anchor="middle" fill="#292929"><tspan x="570.0" font-size="14">before ≠ after 인 기록만</tspan></text>
 <rect x="20" y="102" width="160" height="40" rx="8" fill="#e6eefb" stroke="#2f6fd0" stroke-width="1.5"/>
