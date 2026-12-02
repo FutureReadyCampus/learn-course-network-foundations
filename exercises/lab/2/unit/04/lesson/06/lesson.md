@@ -51,7 +51,18 @@ source:
 ```
 
 - **[VS Code]** `anomaly_detection` 폴더를 오른쪽 클릭 › **New File** 로 `problems.json` 을 만들어 위 내용을 붙여 넣고 저장합니다.
-- **[터미널]** `python -c "import pandas as pd; print(len(pd.read_json('problems.json')))"` 로 확인해 `5` 가 나오면 됩니다.
+- **[터미널]** 아래 명령 전체를 Git Bash에 붙여 넣습니다.
+
+  ```bash
+  python - <<'PY'
+  import pandas as pd
+
+  problems = pd.read_json("problems.json")
+  print(len(problems))
+  PY
+  ```
+
+  출력이 `5`이면 준비한 파일의 행 수가 맞습니다.
 
 <!-- checklist optional -->
 - [ ] `anomaly_detection` 폴더에 `problems.json` 을 만들고 코드 상자 내용을 붙여 넣은 뒤 저장했다
@@ -348,9 +359,9 @@ for problem in missed_list:                           # 놓친 문제를 하나�
 <!-- /checklist -->
 
 5. 다음 질문으로 실습 결과를 점검합니다.
-   - (가) 실행한 출력을 보고, 알림 수와 오탐 수와 미탐 수를 적어 주세요.
-   - (나) [핵심 질문] A2(gaeun)는 조사해 보니 서버 설정 오류여서 오탐으로 셌습니다. 이 알림이 오탐인 이유와, 그래도 한 번은 확인해야 했던 이유를 적어 주세요.
-   - (다) [핵심 질문] 미탐인 P5(seoyeon 의 권한 없는 정산 조회 시도)는 왜 알림이 나지 않았을까요? 그 문제를 찾으려면 어떤 규칙이 필요한지도 적어 주세요.
+   - (a) 실행한 출력을 보고, 알림 수와 오탐 수와 미탐 수를 적어 주세요.
+   - (b) [핵심 질문] A2(gaeun)는 조사해 보니 서버 설정 오류여서 오탐으로 셌습니다. 이 알림이 오탐인 이유와, 그래도 한 번은 확인해야 했던 이유를 적어 주세요.
+   - (c) [핵심 질문] 미탐인 P5(seoyeon 의 권한 없는 정산 조회 시도)는 왜 알림이 나지 않았을까요? 그 문제를 찾으려면 어떤 규칙이 필요한지도 적어 주세요.
 
 ## 응용 4-2 정리
 

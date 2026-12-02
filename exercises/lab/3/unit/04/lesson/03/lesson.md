@@ -29,7 +29,7 @@ source:
 
 | 순서 | 하는 일 | 오늘 쓰는 함수 |
 |---|---|---|
-| 1. 영향 확인 | 그 인시던트의 기록 가운데 조치 전(`before`)과 조치 후(`after`)가 다른 기록만 찾는다 | `list_changes` (① · ② 직접 씀) |
+| 1. 영향 확인 | 그 인시던트의 기록 가운데 조치 전(`before`)과 조치 후(`after`)가 다른 기록만 찾는다 | `list_changes` ((1) · (2) 직접 씀) |
 | 2. 되돌리기 | 자동 조치가 바꾼 것만 조치 이전 상태로 롤백한다 | <mark style="background:#e0d4ff">Unit 3 함수 `rollback_incident`</mark> (미리 채움) |
 | 3. 복구 확인 | 롤백한 뒤에도 잠겨 있는 계정 · 차단된 IP 가 남았는지 점검한다 | `find_not_recovered` (미리 채움) |
 | 4. 규칙 조정 제안 | 같은 오탐을 막을 규칙 조정을 담당자에게 제안한다 | `make_tuning_note` (미리 채움) |
@@ -43,10 +43,10 @@ source:
 - 규칙 조정 제안은 즉시 적용하지 않습니다. 담당자가 IP 의 소유자와 용도, 예외로 둘 사용자를 검토하고 승인한 뒤에 변경합니다.
 - <mark style="background:#ffdcb0">30분(`RECOVERY_LIMIT`)</mark>은 이 수업에서 정한 복구 기준 시간입니다. 지금 시각(`NOW` = 45분)에서 신고 접수 시각을 빼서 복구까지 걸린 시간을 구합니다. 예를 들어 `INC-301` 은 신고 접수 시각이 20분이라 <mark style="background:#bde3ff">45 − 20 = 25분</mark>입니다.
 
-함수 네 개와 실행 파일은 대부분 미리 채워 두었습니다. 직접 쓰는 곳은 첫 단계인 영향 확인 `list_changes` 의 **두 줄**(① · ②)입니다.
+함수 네 개와 실행 파일은 대부분 미리 채워 두었습니다. 직접 쓰는 곳은 첫 단계인 영향 확인 `list_changes` 의 **두 줄**((1) · (2))입니다.
 
 ```
-false_positive.py   list_changes           : 바뀐 기록이면 (①) 추가한다 (②)
+false_positive.py   list_changes           : 바뀐 기록이면 (1) 추가한다 (2)
                     find_not_recovered     : 아직 잠긴 계정 · 아직 차단된 IP 를 찾는다 (미리 채움)
                     make_tuning_note       : IP 차단이면 허용 목록 추가를 제안한다 (미리 채움)
                     handle_false_positive  : 영향 확인 → 되돌리기 → 복구 확인 → 제안 순서로 처리한다 (미리 채움)
@@ -78,7 +78,7 @@ print(len(found))                                   # 1
 <h2>할 일</h2>
 
 1. `soar_response` 폴더에 데이터 파일 세 개(`fp_state.json` · `fp_log.json` · `fp_reports.json`)와 코드 파일 두 개(`false_positive.py` · `exercise4-2_run.py`)를 만들어 붙여 넣습니다.
-2. `false_positive.py` 에서 `# ←` 가 있는 <mark>두 곳</mark>(① · ②)을 한 줄씩 채웁니다.
+2. `false_positive.py` 에서 `# ←` 가 있는 <mark>두 곳</mark>((1) · (2))을 한 줄씩 채웁니다.
 3. 실행해서 단계 2 · 3 을 읽습니다.
 
 <h3><code>fp_state.json</code></h3>
@@ -115,7 +115,7 @@ print(len(found))                                   # 1
 
 <h3><code>false_positive.py</code></h3>
 
-오탐 처리 함수 모음입니다. 응용 4-5 도 가져와 사용(import)합니다. Unit 3 파일 `rollback.py` 와 그 파일이 불러 쓰는 Unit 2 · 3 파일이 같은 폴더에 있어야 합니다(「시작하기」 레슨에서 확인). 직접 쓰는 곳은 `list_changes` 의 ① · ② 두 줄이고, 나머지는 미리 채운 줄입니다.
+오탐 처리 함수 모음입니다. 응용 4-5 도 가져와 사용(import)합니다. Unit 3 파일 `rollback.py` 와 그 파일이 불러 쓰는 Unit 2 · 3 파일이 같은 폴더에 있어야 합니다(「시작하기」 레슨에서 확인). 직접 쓰는 곳은 `list_changes` 의 (1) · (2) 두 줄이고, 나머지는 미리 채운 줄입니다.
 
 - `make_tuning_note` 는 `for` 안에서 `return` 합니다. `return` 하면 그 자리에서 함수가 끝나므로, IP 차단 기록을 하나 찾으면 바로 제안을 돌려줍니다. IP 차단 기록이 하나도 없으면 `for` 를 다 돈 뒤 아래 줄로 내려가, 첫 번째 기록(`changes[0]`)으로 계정 예외를 제안합니다.
 
@@ -131,9 +131,9 @@ def list_changes(log, incident_id):                                             
     """
     changes = []                                                                     # 실제로 바뀐 기록을 모을 빈 리스트 — 미리 채운 줄
     for record in find_incident_records(log, incident_id):                           # 그 인시던트의 기록을 하나씩 읽는다 — 미리 채운 줄
-        # ① record["before"] 와 record["after"] 가 다르면 (if, !=)   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
+        # (1) record["before"] 와 record["after"] 가 다르면 (if, !=)   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
 #|         if record["before"] != record["after"]:
-        # ② changes 에 record 를 추가한다 (append)   # ← 이 주석 바로 아래 줄에 씁니다 (12칸)
+        # (2) changes 에 record 를 추가한다 (append)   # ← 이 주석 바로 아래 줄에 씁니다 (12칸)
 #|             changes.append(record)
 
     return changes                                                                   # 실제로 바뀐 기록 리스트를 리턴한다 — 미리 채운 줄
@@ -227,19 +227,19 @@ save_json(state, "fp_state_after.json")                                         
 print("--- 단계 4: fp_results.json 에", len(results), "건 · fp_state_after.json 저장 · 기준", RECOVERY_LIMIT, "분")  # 단계 4 시작을 알리는 줄
 ```
 
-- 주석 줄은 그대로 두고, **각 주석 바로 아래 줄**에 씁니다. ① 은 `for` 안쪽의 `if` 줄이라 8칸, ② 는 그 `if` 안쪽 줄이라 12칸에서 시작합니다.
-- 바로 아래 `find_not_recovered` 의 미리 채운 `if …:` 와 `remaining.append(target)` 두 줄이 ① · ② 와 같은 모양입니다.
+- 주석 줄은 그대로 두고, **각 주석 바로 아래 줄**에 씁니다. (1) 은 `for` 안쪽의 `if` 줄이라 8칸, (2) 는 그 `if` 안쪽 줄이라 12칸에서 시작합니다.
+- 바로 아래 `find_not_recovered` 의 미리 채운 `if …:` 와 `remaining.append(target)` 두 줄이 (1) · (2) 와 같은 모양입니다.
 
 <h3>직접 쓰는 곳</h3>
 
 | 빈칸 | 쓰는 줄 | 들여쓰기 |
 |---|---|---|
-| ① | `before` 와 `after` 가 다르면 (`if`, `!=`) | 8칸 |
-| ② | `changes` 에 `record` 를 추가 (`append`) | 12칸 |
+| (1) | `before` 와 `after` 가 다르면 (`if`, `!=`) | 8칸 |
+| (2) | `changes` 에 `record` 를 추가 (`append`) | 12칸 |
 
-- 순서에는 없지만, 채우기 전에 실행하면 `IndentationError: expected an indented block after 'for' statement` 가 나옵니다. `for` 안쪽 줄(① · ②)이 아직 비어 있어서 나는 오류이니 정상입니다. 오류의 `^^^^^^` 표시가 `return changes` 줄을 가리켜도, 고칠 곳은 그 위 ① · ② 입니다.
-- ① 확인: ① 만 쓰고 실행하면 `IndentationError: expected an indented block after 'if' statement` 가 나옵니다. ② 를 아직 안 써서 나는 오류이니 정상입니다. 막히면: 문법 상자의 `if record["before"] != record["after"]:` 를 그대로 8칸에 씁니다.
-- ② 확인: ② 까지 쓰고 실행하면 `INC-301` 의 영향 확인이 ` - 영향 확인: ['세션 종료 jiwoo', '계정 잠금 jiwoo']` 로 나오면 성공입니다. `IP 차단 198.51.100.120` 이 섞여 나오면 ① 의 `if` 줄을 썼는지, `!=` 인지 봅니다. 막히면: 문법 상자의 `found.append(record)` 에서 `found` 자리에 `changes` 를 씁니다.
+- 순서에는 없지만, 채우기 전에 실행하면 `IndentationError: expected an indented block after 'for' statement` 가 나옵니다. `for` 안쪽 줄((1) · (2))이 아직 비어 있어서 나는 오류이니 정상입니다. 오류의 `^^^^^^` 표시가 `return changes` 줄을 가리켜도, 고칠 곳은 그 위 (1) · (2) 입니다.
+- (1) 확인: (1) 만 쓰고 실행하면 `IndentationError: expected an indented block after 'if' statement` 가 나옵니다. (2) 를 아직 안 써서 나는 오류이니 정상입니다. 막히면: 문법 상자의 `if record["before"] != record["after"]:` 를 그대로 8칸에 씁니다.
+- (2) 확인: (2) 까지 쓰고 실행하면 `INC-301` 의 영향 확인이 ` - 영향 확인: ['세션 종료 jiwoo', '계정 잠금 jiwoo']` 로 나오면 성공입니다. `IP 차단 198.51.100.120` 이 섞여 나오면 (1) 의 `if` 줄을 썼는지, `!=` 인지 봅니다. 막히면: 문법 상자의 `found.append(record)` 에서 `found` 자리에 `changes` 를 씁니다.
 
 <h2>순서</h2>
 
@@ -250,10 +250,10 @@ print("--- 단계 4: fp_results.json 에", len(results), "건 · fp_state_after.
 - [ ] `soar_response` 폴더에 `false_positive.py` · `exercise4-2_run.py` 를 만들고 붙여 넣은 뒤 저장했다
 <!-- /checklist -->
 
-2. **[VS Code]** `false_positive.py` 의 `# ←` 두 곳(① · ②)을 채웁니다. 3.1 표의 1번 줄 「조치 전과 조치 후가 다른 기록만 찾는다」를 보고 씁니다.
+2. **[VS Code]** `false_positive.py` 의 `# ←` 두 곳((1) · (2))을 채웁니다. 3.1 표의 1번 줄 「조치 전과 조치 후가 다른 기록만 찾는다」를 보고 씁니다.
 
 <!-- checklist -->
-- [ ] `false_positive.py` 의 빈칸 ① · ② 를 채우고 저장했다
+- [ ] `false_positive.py` 의 빈칸 (1) · (2) 를 채우고 저장했다
 <!-- /checklist -->
 
 3. **[터미널]** <mark>`pwd` 가 `soar_response` 로 끝나는지</mark> 확인하고 실행합니다.

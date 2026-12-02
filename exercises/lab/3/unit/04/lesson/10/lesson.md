@@ -24,12 +24,12 @@ python exercise4-1_run.py
 
 <h2>채운 코드 (한 예)</h2>
 
-`approval_gate.py` 의 `decide_gate` ① · ② 입니다.
+`approval_gate.py` 의 `decide_gate` (1) · (2) 입니다.
 
 ```python
-    # ① score 가 policy["approval_score"] 이상이면 (if, >=)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (1) score 가 policy["approval_score"] 이상이면 (if, >=)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
     if score >= policy["approval_score"]:                                   # 승인 기준 점수 이상이면
-    # ② "승인 필요" 와 reasons 를 함께 리턴한다   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
+    # (2) "승인 필요" 와 reasons 를 함께 리턴한다   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
         return "승인 필요", reasons                                         # 결정과 이유를 함께 리턴한다
 ```
 
@@ -40,7 +40,7 @@ python exercise4-1_run.py
 - **질문:** 위험 점수와 보호 대상 조건이 서로 다른 결정을 가리키면 무엇이 우선해야 할까요?
 
 
-- 채우기 전에 실행하면 단계 2 에서 `REQ-2` · `REQ-5` · `REQ-6` 이 `→ 자동` 으로 나오고, 단계 3 · 4 는 다음과 같습니다. 나머지 줄은 아래 (가)와 같습니다.
+- 채우기 전에 실행하면 단계 2 에서 `REQ-2` · `REQ-5` · `REQ-6` 이 `→ 자동` 으로 나오고, 단계 3 · 4 는 다음과 같습니다. 나머지 줄은 아래 (a)와 같습니다.
 
 ```
 --- 단계 3: 결정별 요청 수
@@ -51,7 +51,7 @@ python exercise4-1_run.py
 --- 단계 5: gate_results.json 에 8 건 저장
 ```
 
-- (가) 채운 뒤의 출력은 다음과 같습니다. 자동 <mark style="background:#bde3ff">**3건**</mark> · 승인 필요 <mark style="background:#bde3ff">**3건**</mark> · 차단 금지 <mark style="background:#bde3ff">**2건**</mark>이고, 승인 필요는 `REQ-2` · `REQ-5` · `REQ-6` 입니다.
+- (a) 채운 뒤의 출력은 다음과 같습니다. 자동 <mark style="background:#bde3ff">**3건**</mark> · 승인 필요 <mark style="background:#bde3ff">**3건**</mark> · 차단 금지 <mark style="background:#bde3ff">**2건**</mark>이고, 승인 필요는 `REQ-2` · `REQ-5` · `REQ-6` 입니다.
 
 ```
 --- 단계 1: 불러온 조치 요청 8 건 · 승인 기준 3 점
@@ -75,9 +75,9 @@ REQ-6 INC-316 계정 잠금 minsu → 담당자 승인을 기다림
 --- 단계 5: gate_results.json 에 8 건 저장
 ```
 
-- (나) `REQ-1` 은 등급 high 2점뿐이라 <mark style="background:#bde3ff">합계 2점</mark>으로 <mark style="background:#ffdcb0">임계값(3점)</mark>보다 낮아 자동입니다. `REQ-6` 은 등급 2점에 대상 6개 2점을 더해 <mark style="background:#bde3ff">합계 4점</mark>이라 승인 필요입니다.
+- (b) `REQ-1` 은 등급 high 2점뿐이라 <mark style="background:#bde3ff">합계 2점</mark>으로 <mark style="background:#ffdcb0">임계값(3점)</mark>보다 낮아 자동입니다. `REQ-6` 은 등급 2점에 대상 6개 2점을 더해 <mark style="background:#bde3ff">합계 4점</mark>이라 승인 필요입니다.
   - 대상이 많으면 잘못 실행했을 때 여러 사용자의 계정이 한꺼번에 잠기므로, 영향 범위가 넓은 조치입니다. <mark style="background:#e0d4ff">Unit 1 응용 1-2 의 인사 시스템 오류(퇴사자 알림이 한꺼번에 많이 들어온 일)</mark>처럼 입력이 잘못되면 대상 수가 갑자기 늘 수 있습니다.
-- (다) 허용 목록 대상은 차단하면 업무가 중단되는 대상이라, <mark>점수와 무관하게 차단하지 않아야 합니다.</mark> 점수부터 판단하면 `REQ-3`(4점)처럼 점수가 높은 요청이 「승인 필요」가 되고, 담당자가 실수로 승인하면 협력사 사무실 IP 가 차단됩니다.
+- (c) 허용 목록 대상은 차단하면 업무가 중단되는 대상이라, <mark>점수와 무관하게 차단하지 않아야 합니다.</mark> 점수부터 판단하면 `REQ-3`(4점)처럼 점수가 높은 요청이 「승인 필요」가 되고, 담당자가 실수로 승인하면 협력사 사무실 IP 가 차단됩니다.
   - 기준을 설정 파일에 따로 두면 코드를 고치지 않고 숫자만 바꿔 정책을 조정할 수 있습니다. 또 설정 파일을 깃(git)으로 관리하면 누가 언제 기준을 바꿨는지 변경 이력(change history)으로 남습니다.
 
 <h2>왜</h2>
@@ -88,12 +88,12 @@ REQ-6 INC-316 계정 잠금 minsu → 담당자 승인을 기다림
 
 | 틀리는 곳 | 얼마나 | 결과 |
 |---|---|---|
-| ① 에서 `>=` 대신 `>` 를 씀 | 많음 | 기준과 같은 3점이 자동. `REQ-5 … → 자동 · …, 합계 3점` |
-| ② 에서 `return` 을 빼고 `"승인 필요", reasons` 만 씀 | 있음 | 오류 없이 채우기 전과 같은 출력(승인 필요 0건) |
-| ① 만 쓰고 ② 를 안 씀 · ② 를 4칸으로 씀 | 있음 | `IndentationError: expected an indented block after 'if' statement` |
-| ① 끝의 `:` 를 빠뜨림 | 있음 | `SyntaxError: expected ':'` |
+| (1) 에서 `>=` 대신 `>` 를 씀 | 많음 | 기준과 같은 3점이 자동. `REQ-5 … → 자동 · …, 합계 3점` |
+| (2) 에서 `return` 을 빼고 `"승인 필요", reasons` 만 씀 | 있음 | 오류 없이 채우기 전과 같은 출력(승인 필요 0건) |
+| (1) 만 쓰고 (2) 를 안 씀 · (2) 를 4칸으로 씀 | 있음 | `IndentationError: expected an indented block after 'if' statement` |
+| (1) 끝의 `:` 를 빠뜨림 | 있음 | `SyntaxError: expected ':'` |
 
-- 첫 줄의 실수는 오류가 나지 않아 찾기 어렵습니다. 아래 줄이 나오면 ① 의 비교 기호를 봅니다.
+- 첫 줄의 실수는 오류가 나지 않아 찾기 어렵습니다. 아래 줄이 나오면 (1) 의 비교 기호를 봅니다.
 
 ```
 REQ-5 IP 차단 198.51.100.77 → 자동 · 등급 mid +1, 함께 쓰는 IP +2, 합계 3점
@@ -118,12 +118,12 @@ python exercise4-2_run.py
 
 <h2>채운 코드 (한 예)</h2>
 
-`false_positive.py` 의 `list_changes` ① · ② 입니다.
+`false_positive.py` 의 `list_changes` (1) · (2) 입니다.
 
 ```python
-        # ① record["before"] 와 record["after"] 가 다르면 (if, !=)   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
+        # (1) record["before"] 와 record["after"] 가 다르면 (if, !=)   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
         if record["before"] != record["after"]:                                      # 조치 전과 조치 후가 다르면
-        # ② changes 에 record 를 추가한다 (append)   # ← 이 주석 바로 아래 줄에 씁니다 (12칸)
+        # (2) changes 에 record 를 추가한다 (append)   # ← 이 주석 바로 아래 줄에 씁니다 (12칸)
             changes.append(record)                                                   # 실제로 바뀐 기록을 추가한다
 ```
 
@@ -140,7 +140,7 @@ python exercise4-2_run.py
 IndentationError: expected an indented block after 'for' statement on line 11
 ```
 
-- (가) 채운 뒤의 출력은 다음과 같습니다. 걸린 시간은 `INC-301` 이 <mark style="background:#bde3ff">**25분**</mark>, `INC-202` 가 <mark style="background:#bde3ff">**5분**</mark>이고 둘 다 30분 안입니다. 처리 뒤 잠긴 계정은 <mark style="background:#bde3ff">`junho` · `dami`</mark> 입니다.
+- (a) 채운 뒤의 출력은 다음과 같습니다. 걸린 시간은 `INC-301` 이 <mark style="background:#bde3ff">**25분**</mark>, `INC-202` 가 <mark style="background:#bde3ff">**5분**</mark>이고 둘 다 30분 안입니다. 처리 뒤 잠긴 계정은 <mark style="background:#bde3ff">`junho` · `dami`</mark> 입니다.
 
 ```
 --- 단계 1: 오탐 신고 2 건 · 조치 기록 7 건 · 지금 45 분
@@ -162,9 +162,9 @@ dami 는 아직 잠김: True
 --- 단계 4: fp_results.json 에 2 건 · fp_state_after.json 저장 · 기준 30 분
 ```
 
-- (나) 그 기록은 `before` 와 `after` 가 모두 <mark style="background:#bde3ff">「변경 없음」</mark>입니다. 함께 쓰는 IP 라서 담당자 승인을 기다리느라 차단하지 않았으므로, 자동 조치가 바꾼 것이 없어 영향 확인 대상에서 제외됩니다.
-  - ① 의 `if` 가 없으면 이 기록도 영향 확인에 들어가고, 규칙 조정 제안이 「허용 목록에 추가 검토: 198.51.100.120」으로 바뀝니다. 여러 계정이 함께 쓰는 IP(`fp_log.json` 의 사유)를 <mark style="background:#ffc4d6">허용 목록에 넣자는 잘못된 제안</mark>입니다.
-- (다) <mark style="background:#ffc4d6">종료한 세션은 되돌릴 수 없는 조치(비가역)입니다.</mark> 담당자는 `jiwoo` 에게 「계정은 해제했으니 다시 로그인하면 된다」고 안내해야 합니다.
+- (b) 그 기록은 `before` 와 `after` 가 모두 <mark style="background:#bde3ff">「변경 없음」</mark>입니다. 함께 쓰는 IP 라서 담당자 승인을 기다리느라 차단하지 않았으므로, 자동 조치가 바꾼 것이 없어 영향 확인 대상에서 제외됩니다.
+  - (1) 의 `if` 가 없으면 이 기록도 영향 확인에 들어가고, 규칙 조정 제안이 「허용 목록에 추가 검토: 198.51.100.120」으로 바뀝니다. 여러 계정이 함께 쓰는 IP(`fp_log.json` 의 사유)를 <mark style="background:#ffc4d6">허용 목록에 넣자는 잘못된 제안</mark>입니다.
+- (c) <mark style="background:#ffc4d6">종료한 세션은 되돌릴 수 없는 조치(비가역)입니다.</mark> 담당자는 `jiwoo` 에게 「계정은 해제했으니 다시 로그인하면 된다」고 안내해야 합니다.
   - `dami` 는 퇴사한 계정이라 정탐(true positive)인 진짜 공격(`INC-201`)이고 오탐 신고가 없었습니다. <mark>오탐 처리는 신고된 인시던트만 롤백해야 하므로</mark>, `dami` 는 그대로 잠겨 있어야 합니다.
 
 <h2>왜</h2>
@@ -176,9 +176,9 @@ dami 는 아직 잠김: True
 
 | 틀리는 곳 | 얼마나 | 결과 |
 |---|---|---|
-| ① 을 건너뛰고 ② 만 8칸에 씀 | 많음 | 바뀌지 않은 기록까지 영향 확인에 들어가고 제안이 틀림 |
-| ① 에서 `!=` 대신 `==` 를 씀 | 있음 | 바뀌지 않은 기록만 남음. `INC-202` 에서 `IndexError` 로 멈춤 |
-| ① 만 쓰고 ② 를 안 씀 · ② 를 8칸으로 씀 | 있음 | `IndentationError: expected an indented block after 'if' statement` |
+| (1) 을 건너뛰고 (2) 만 8칸에 씀 | 많음 | 바뀌지 않은 기록까지 영향 확인에 들어가고 제안이 틀림 |
+| (1) 에서 `!=` 대신 `==` 를 씀 | 있음 | 바뀌지 않은 기록만 남음. `INC-202` 에서 `IndexError` 로 멈춤 |
+| (1) 만 쓰고 (2) 를 안 씀 · (2) 를 8칸으로 씀 | 있음 | `IndentationError: expected an indented block after 'if' statement` |
 
 - 첫 줄의 실수는 오류 없이 `INC-301` 의 두 줄이 아래처럼 바뀝니다. 함께 쓰는 IP 를 허용 목록에 넣자는 <mark style="background:#ffc4d6">**잘못된 제안**</mark>이 나오는 것이 이 실수의 결과입니다.
 
@@ -262,7 +262,7 @@ for now in [20, 60, 110]:                                           # 점검할 
 - **질문:** 담당자에게 전달한 직후 같은 점검이 또 실행되면 중복 통보를 어떻게 구별할까요?
 
 
-- (가) 출력은 다음과 같습니다. 단계 3 의 올린 횟수(에스컬레이션 실행 횟수)는 <mark style="background:#bde3ff">**4번**</mark>입니다.
+- (a) 출력은 다음과 같습니다. 단계 3 의 올린 횟수(에스컬레이션 실행 횟수)는 <mark style="background:#bde3ff">**4번**</mark>입니다.
 
 ```
 --- 단계 1: 불러온 티켓 7 장 · 올림 단계 2 개
@@ -291,10 +291,10 @@ TCK-6 올림 단계 1 · 상태 열림
 [알림 받음] [올림 1단계] TCK-6 [mid] hana — 업무 시간 밖 로그인 · 기한을 15분 넘김 · 받는 사람: team.lead
 ```
 
-- (나) `TCK-1` 은 응답 기한(15분)이 지난 20분 점검에서 5분을 초과했으므로 1단계로 에스컬레이션되었습니다. 그 뒤 25분에 `kim.sec` 이 상태를 `확인 중` 으로 변경했습니다.
+- (b) `TCK-1` 은 응답 기한(15분)이 지난 20분 점검에서 5분을 초과했으므로 1단계로 에스컬레이션되었습니다. 그 뒤 25분에 `kim.sec` 이 상태를 `확인 중` 으로 변경했습니다.
   - 60분 점검에서 `TCK-1` 의 상태는 `확인 중` 입니다. `needs_escalation` 은 상태가 `열림` 이 아니면 `False` 를 리턴하므로 <mark style="background:#bde3ff">에스컬레이션하지 않았습니다.</mark>
   - 이 조건이 없으면 담당자가 이미 확인 중인 티켓도 점검할 때마다 상급자에게 통보됩니다. 그러면 불필요한 알림이 늘어나고, 상급자가 알림 피로를 겪어 알림을 무시하게 됩니다.
-- (다) 110분 점검에서 `TCK-3` 은 응답 기한 시각이 68분이므로 110 − 68 = 42분을 초과하여 <mark style="background:#bde3ff">2단계</mark>로 에스컬레이션되었습니다. `TCK-6` 은 응답 기한 시각이 95분이므로 110 − 95 = 15분을 초과하여 <mark style="background:#bde3ff">1단계</mark>로 에스컬레이션되었습니다.
+- (c) 110분 점검에서 `TCK-3` 은 응답 기한 시각이 68분이므로 110 − 68 = 42분을 초과하여 <mark style="background:#bde3ff">2단계</mark>로 에스컬레이션되었습니다. `TCK-6` 은 응답 기한 시각이 95분이므로 110 − 95 = 15분을 초과하여 <mark style="background:#bde3ff">1단계</mark>로 에스컬레이션되었습니다.
   - <mark style="background:#ffdcb0">응답 기한 초과 시간이 30분 이상이면 2단계(`soc.head`, 관제 센터장), 0분 이상 30분 미만이면 1단계(`team.lead`, 팀장)</mark>입니다. <mark style="background:#bde3ff">42분은 30분 이상이므로 2단계이고, 15분은 30분 미만이므로 1단계입니다</mark>.
   - `TCK-2` 는 등급 low 이므로 응답 기한 시각이 243분입니다. 110분은 그보다 이르므로 초과 시간이 110 − 243 = −133분으로 음수입니다. 응답 기한이 아직 지나지 않았으므로 에스컬레이션 대상이 아닙니다.
 
@@ -429,7 +429,7 @@ mean_ack_minutes = average(ack_times)        # 평균 확인 시간(MTTA)을 구
 - **질문:** 응답 평균은 짧아졌는데 미확인 티켓은 늘었다면 교대 기록에 어느 수치를 함께 남길까요?
 
 
-- (가) 출력은 다음과 같습니다. 평균 확인 시간(MTTA)은 <mark style="background:#bde3ff">**55.0분**</mark>, 평균 해결 시간(MTTR)은 <mark style="background:#bde3ff">**84.0분**</mark>, 응답 기한을 넘긴 티켓(응답 기한 위반)은 <mark style="background:#bde3ff">**2장**</mark>입니다.
+- (a) 출력은 다음과 같습니다. 평균 확인 시간(MTTA)은 <mark style="background:#bde3ff">**55.0분**</mark>, 평균 해결 시간(MTTR)은 <mark style="background:#bde3ff">**84.0분**</mark>, 응답 기한을 넘긴 티켓(응답 기한 위반)은 <mark style="background:#bde3ff">**2장**</mark>입니다.
 
 ```
 --- 단계 1: 가상 근무 0분부터 180분까지 (알림 11 건 · 담당자 동작 8 건)
@@ -485,7 +485,7 @@ TCK-7 [high] dami — 퇴사한 계정 · 상태 확인 중 · 조치 결과가 
 [알림 받음] [high] dami — 퇴사한 계정 · TCK-7 · 알림 2건 · 기한 110분 · 수신: kim.sec, lee.soc, team.lead
 ```
 
-- (나) 확인한 티켓 5장의 확인 시간은 다음과 같습니다.
+- (b) 확인한 티켓 5장의 확인 시간은 다음과 같습니다.
 
 | 티켓 | 확인 시각 − 생성 시각 | 확인 시간 |
 |---|---|---|
@@ -497,7 +497,7 @@ TCK-7 [high] dami — 퇴사한 계정 · 상태 확인 중 · 조치 결과가 
 
 - 합계 275분을 5로 나누면 <mark style="background:#bde3ff">55.0분</mark>입니다.
 - `TCK-2` 와 `TCK-5` 는 아직 확인되지 않아 확인 시간 값이 없습니다(결측값, missing value: 아직 측정되지 않은 값). 이 값을 0분으로 넣으면 평균 확인 시간이 실제보다 낮아져 대응이 빠른 것처럼 잘못 보입니다.
-- (다) 응답 기한을 위반한 티켓은 <mark style="background:#bde3ff">`TCK-3`</mark>(응답 기한 시각 68분, 80분에 확인)과 <mark style="background:#bde3ff">`TCK-4`</mark>(응답 기한 시각 72분, 140분에 확인)입니다. 각각 12분, 68분 늦게 확인되었습니다.
+- (c) 응답 기한을 위반한 티켓은 <mark style="background:#bde3ff">`TCK-3`</mark>(응답 기한 시각 68분, 80분에 확인)과 <mark style="background:#bde3ff">`TCK-4`</mark>(응답 기한 시각 72분, 140분에 확인)입니다. 각각 12분, 68분 늦게 확인되었습니다.
   - `TCK-3` 은 70분 점검에서 1단계로 에스컬레이션되었고, 80분에 `lee.soc` 이 확인했습니다.
   - `TCK-4` 는 80분에 1단계, 110분에 2단계로 에스컬레이션되었고, 140분에야 확인되었습니다.
   - 오늘 샘플에서는 에스컬레이션된 티켓(`TCK-3` · `TCK-4`)과 응답 기한 위반 티켓이 같습니다. 그러나 두 집합은 항상 같지는 않습니다. 에스컬레이션 대상은 응답 기한을 초과한 뒤 점검 시각까지 `열림` 으로 남은 티켓입니다. 응답 기한 위반은 확인 시각이 기한 시각보다 늦은 티켓입니다. 예를 들어 기한을 넘긴 뒤 다음 점검 전에 확인된 티켓은 에스컬레이션되지 않지만 위반으로는 셉니다.
@@ -607,7 +607,7 @@ table = make_ticket_table(tickets)  # 티켓 리스트를 표로 바꾸고 확�
 - **질문:** 평균에서 빠진 미확인 티켓을 다음 근무자가 알아볼 수 있게 어떻게 표시할까요?
 
 
-- (가) 출력은 다음과 같습니다. 티켓이 가장 많은 규칙은 <mark style="background:#bde3ff">**퇴사한 계정 · 경로 스캔**</mark>(각 2장)이고, 리포트 파일은 <mark style="background:#bde3ff">**32줄**</mark>입니다.
+- (a) 출력은 다음과 같습니다. 티켓이 가장 많은 규칙은 <mark style="background:#bde3ff">**퇴사한 계정 · 경로 스캔**</mark>(각 2장)이고, 리포트 파일은 <mark style="background:#bde3ff">**32줄**</mark>입니다.
 
 ```
 --- 단계 1: 불러온 티켓 7 장 · 조치 기록 10 건
@@ -664,9 +664,9 @@ INC-212 계정 잠금 yuna → 티켓 없음
 - TCK-7 · dami: 95분 티켓 생성 → 105분 담당자 확인
 ```
 
-- (나) `TCK-2` 와 `TCK-5` 는 `acked_at` 이 <mark style="background:#bde3ff">`-1`</mark>(아직 확인하지 않음)입니다. 3번에서 `acked_at` 이 0 이상인 행만 필터링하므로 low 티켓이 하나도 남지 않아, 단계 3 의 평균 확인 시간 집계에 low 가 나오지 않습니다.
+- (b) `TCK-2` 와 `TCK-5` 는 `acked_at` 이 <mark style="background:#bde3ff">`-1`</mark>(아직 확인하지 않음)입니다. 3번에서 `acked_at` 이 0 이상인 행만 필터링하므로 low 티켓이 하나도 남지 않아, 단계 3 의 평균 확인 시간 집계에 low 가 나오지 않습니다.
   - 3번에서 확인한 티켓만 필터링하지 않으면 low 의 평균이 ((−1 − 3) + (−1 − 30)) ÷ 2 = <mark style="background:#ffc4d6">**−17.5분**</mark>으로 나옵니다. 확인하지 않은 티켓을 「빨리 확인했다」고 잘못 보고하게 되고, 평균 확인 시간 지표가 실제와 다르게 나옵니다.
-- (다) `covered` 에는 티켓 7장에 병합된 인시던트 번호(`INC-201` ~ `INC-211`)만 들어 있습니다. `INC-212` 는 어느 티켓에도 없어서 `not in covered` 가 참이 되므로 `missing` 에 추가됩니다(추적 누락 탐지).
+- (c) `covered` 에는 티켓 7장에 병합된 인시던트 번호(`INC-201` ~ `INC-211`)만 들어 있습니다. `INC-212` 는 어느 티켓에도 없어서 `not in covered` 가 참이 되므로 `missing` 에 추가됩니다(추적 누락 탐지).
   - <mark style="background:#ffc4d6">이 절이 없으면 `yuna` 계정을 잠근 조치가 리포트에서 누락됩니다.</mark> 고객사는 `yuna` 가 왜 로그인하지 못하는지 알 수 없고, 담당자도 이 사건을 확인하지 않습니다.
 
 <h2>왜</h2>
@@ -775,7 +775,7 @@ rows = assess_risks(table)         # 점수가 큰 것부터 등급과 빠진 �
 - **질문:** 점수가 같은 두 조치 중 하나만 되돌릴 수 있다면 어느 쪽의 통제를 먼저 보완할까요?
 
 
-- (가) 출력은 다음과 같습니다. 높음은 <mark style="background:#bde3ff">**계정 잠금 · 세션 종료 · IP 차단**</mark>이고, 바로 보완할 조치는 <mark style="background:#bde3ff">**세션 종료(승인 게이트) · 담당자 알림(감사 기록)**</mark>입니다. 이 결과는 샘플의 통제 목록을 기준으로 산출한 검토 대상이므로, 실제 운영에서는 팀이 확인한 뒤 통제를 적용합니다.
+- (a) 출력은 다음과 같습니다. 높음은 <mark style="background:#bde3ff">**계정 잠금 · 세션 종료 · IP 차단**</mark>이고, 바로 보완할 조치는 <mark style="background:#bde3ff">**세션 종료(승인 게이트) · 담당자 알림(감사 기록)**</mark>입니다. 이 결과는 샘플의 통제 목록을 기준으로 산출한 검토 대상이므로, 실제 운영에서는 팀이 확인한 뒤 통제를 적용합니다.
 
 ```
 --- 단계 1: 불러온 자동 조치 6 개
@@ -810,9 +810,9 @@ IP 차단 · 점수 6 · 높음 · 빠진 통제 []
 - 담당자 알림: 감사 기록 추가
 ```
 
-- (나) 세 조치 모두 영향도 3 × 발생 가능성 2 = 6점으로 높음 등급이라, 필수 통제인 승인 게이트와 감사 기록이 있어야 합니다. 계정 잠금과 IP 차단의 `controls` 에는 둘 다 있지만, 세션 종료에는 <mark style="background:#bde3ff">`감사 기록`</mark> 하나뿐이라 <mark style="background:#ffc4d6">승인 게이트가 빠진 통제 갭이 생깁니다.</mark>
+- (b) 세 조치 모두 영향도 3 × 발생 가능성 2 = 6점으로 높음 등급이라, 필수 통제인 승인 게이트와 감사 기록이 있어야 합니다. 계정 잠금과 IP 차단의 `controls` 에는 둘 다 있지만, 세션 종료에는 <mark style="background:#bde3ff">`감사 기록`</mark> 하나뿐이라 <mark style="background:#ffc4d6">승인 게이트가 빠진 통제 갭이 생깁니다.</mark>
   - <mark style="background:#e0d4ff">Unit 3 함수 `rollback_incident`</mark> 는 세션 종료를 「되돌리기 불가」로 남깁니다. 잘못 실행된 뒤에는 교정 통제(되돌리기)를 쓸 수 없으니, <mark>실행하기 전에 막는 예방 통제인 승인 게이트</mark>가 더 중요합니다.
-- (다) 점수는 영향도 1 × 발생 가능성 3 = <mark style="background:#bde3ff">3점</mark>이라 보통 등급입니다. 보통의 기준은 <mark style="background:#ffdcb0">3 이상 6 미만</mark>입니다. 피해(영향도)는 작아도 오탐 알림을 따로 제외하는 장치가 없다고 가정하므로 발생 가능성이 높기 때문입니다.
+- (c) 점수는 영향도 1 × 발생 가능성 3 = <mark style="background:#bde3ff">3점</mark>이라 보통 등급입니다. 보통의 기준은 <mark style="background:#ffdcb0">3 이상 6 미만</mark>입니다. 피해(영향도)는 작아도 오탐 알림을 따로 제외하는 장치가 없다고 가정하므로 발생 가능성이 높기 때문입니다.
   - 탐지 통제인 감사 기록이 없으면 사고가 난 뒤 「어느 인시던트에 · 언제 · 어떤 알림을 보냈는지」를 확인할 수 없습니다. 받는 사람까지 알려면 기록에 따로 적어야 합니다. 담당자가 알림을 받았는데 응답하지 않았는지, 알림이 아예 가지 않았는지도 <mark style="background:#ffc4d6">가릴 수 없습니다.</mark>
 
 <h2>왜</h2>
@@ -960,14 +960,14 @@ recovery_problems = check_recovery(results, state, TRUE_POSITIVE_USERS)  # 오�
 - **질문:** 산출물끼리는 일치하지만 기대 값 자체가 오래됐다면 어떤 자료와 대조해야 할까요?
 
 
-- (가) 출력은 다음과 같습니다. 세 기준 모두 <mark style="background:#bde3ff">**통과**</mark>이고, `unit09_checklist.md` 는 <mark style="background:#bde3ff">**5줄**</mark>입니다.
+- (a) 출력은 다음과 같습니다. 세 기준 모두 <mark style="background:#bde3ff">**통과**</mark>이고, `unit09_checklist.md` 는 <mark style="background:#bde3ff">**5줄**</mark>입니다.
 
 ```
 --- 단계 1: 점검 재료 · 티켓 7 장 · 조치 기록 10 건 · 시험 사례 7 개
 --- 단계 2: Unit 4 점검 목록
-[통과] ① 근무 데이터가 리포트에 빠짐없이 들어갔다 · 문제 0 개
-[통과] ② 위험 점수에 따라 자동 · 승인 필요 · 차단 금지가 맞게 나뉜다 · 문제 0 개
-[통과] ③ 오탐 복구가 30분 안에 빠짐없이 끝났고 진짜 공격의 잠금은 그대로다 · 문제 0 개
+[통과] (1) 근무 데이터가 리포트에 빠짐없이 들어갔다 · 문제 0 개
+[통과] (2) 위험 점수에 따라 자동 · 승인 필요 · 차단 금지가 맞게 나뉜다 · 문제 0 개
+[통과] (3) 오탐 복구가 30분 안에 빠짐없이 끝났고 진짜 공격의 잠금은 그대로다 · 문제 0 개
 --- 단계 3: unit09_checklist.md 5 줄 저장
 ```
 
@@ -976,14 +976,14 @@ recovery_problems = check_recovery(results, state, TRUE_POSITIVE_USERS)  # 오�
 ```
 # Unit 4 마무리 점검 — 2026-11-13(금)
 
-- [통과] ① 근무 데이터가 리포트에 빠짐없이 들어갔다
-- [통과] ② 위험 점수에 따라 자동 · 승인 필요 · 차단 금지가 맞게 나뉜다
-- [통과] ③ 오탐 복구가 30분 안에 빠짐없이 끝났고 진짜 공격의 잠금은 그대로다
+- [통과] (1) 근무 데이터가 리포트에 빠짐없이 들어갔다
+- [통과] (2) 위험 점수에 따라 자동 · 승인 필요 · 차단 금지가 맞게 나뉜다
+- [통과] (3) 오탐 복구가 30분 안에 빠짐없이 끝났고 진짜 공격의 잠금은 그대로다
 ```
 
-- (나) 「대상 3개」는 등급 `mid`(중간)가 주는 1점만 있어 <mark style="background:#bde3ff">1점 · 자동</mark>이고, 「대상 4개」는 mid 1점 + 대상 수 2점으로 <mark style="background:#bde3ff">3점 · 승인 필요</mark>입니다.
+- (b) 「대상 3개」는 등급 `mid`(중간)가 주는 1점만 있어 <mark style="background:#bde3ff">1점 · 자동</mark>이고, 「대상 4개」는 mid 1점 + 대상 수 2점으로 <mark style="background:#bde3ff">3점 · 승인 필요</mark>입니다.
   - <mark style="background:#ffdcb0">기준이 「3개 넘음(`>`)」</mark>인데 코드가 「3개 이상(`>=`)」으로 바뀌면(경계 조건 오류), 대상 3개 사례가 승인 필요로 바뀌어 <mark style="background:#ffc4d6">점검이 바로 「확인 필요」를 냅니다.</mark> 경계값의 양쪽(안쪽과 바깥쪽)을 함께 포함해야 이런 실수를 검출합니다.
-- (다) <mark style="background:#e0d4ff">`rollback_incident`</mark> 가 신고된 인시던트가 아닌 기록까지 되돌리면 <mark style="background:#ffc4d6">정탐(진짜 공격)인 `dami` 의 잠금이 풀릴 수 있습니다.</mark> 남은 대상과 시간만 확인하면 오탐 복구가 「통과」로 보일 수 있으므로, 정탐 계정의 잠금이 그대로인지도 따로 확인해야 이 실수를 놓치지 않습니다.
+- (c) <mark style="background:#e0d4ff">`rollback_incident`</mark> 가 신고된 인시던트가 아닌 기록까지 되돌리면 <mark style="background:#ffc4d6">정탐(진짜 공격)인 `dami` 의 잠금이 풀릴 수 있습니다.</mark> 남은 대상과 시간만 확인하면 오탐 복구가 「통과」로 보일 수 있으므로, 정탐 계정의 잠금이 그대로인지도 따로 확인해야 이 실수를 놓치지 않습니다.
 
 <h2>왜</h2>
 
@@ -993,10 +993,10 @@ recovery_problems = check_recovery(results, state, TRUE_POSITIVE_USERS)  # 오�
 
 아래 결과는 해당 번호의 줄을 지우고 실행한 것입니다.
 
-- 1번을 비워 두면 2번 줄이 `for` 바로 아래 줄이 되어 오류 없이 <mark style="background:#ffc4d6">**있어야 할 번호가 모두 「없음」으로 나옵니다.**</mark> ① 이 「확인 필요 · 문제 8 개」로 나오는 것이 이 실수의 결과입니다(아래는 앞 세 줄).
+- 1번을 비워 두면 2번 줄이 `for` 바로 아래 줄이 되어 오류 없이 <mark style="background:#ffc4d6">**있어야 할 번호가 모두 「없음」으로 나옵니다.**</mark> (1) 이 「확인 필요 · 문제 8 개」로 나오는 것이 이 실수의 결과입니다(아래는 앞 세 줄).
 
 ```
-[확인 필요] ① 근무 데이터가 리포트에 빠짐없이 들어갔다 · 문제 8 개
+[확인 필요] (1) 근무 데이터가 리포트에 빠짐없이 들어갔다 · 문제 8 개
    - TCK-1
    - TCK-2
 ```
@@ -1019,10 +1019,10 @@ NameError: name 'decision' is not defined
 IndentationError: unexpected indent
 ```
 
-- 4번에서 `!=` 대신 `==` 를 쓰면 오류 없이 <mark style="background:#ffc4d6">**맞게 나온 사례가 모두 문제로 나옵니다.**</mark> ② 가 「확인 필요 · 문제 7 개」로 나오는 것이 이 실수의 결과입니다(아래는 앞 두 줄).
+- 4번에서 `!=` 대신 `==` 를 쓰면 오류 없이 <mark style="background:#ffc4d6">**맞게 나온 사례가 모두 문제로 나옵니다.**</mark> (2) 가 「확인 필요 · 문제 7 개」로 나오는 것이 이 실수의 결과입니다(아래는 앞 두 줄).
 
 ```
-[확인 필요] ② 위험 점수에 따라 자동 · 승인 필요 · 차단 금지가 맞게 나뉜다 · 문제 7 개
+[확인 필요] (2) 위험 점수에 따라 자동 · 승인 필요 · 차단 금지가 맞게 나뉜다 · 문제 7 개
    - high 등급 한 명 (기대 자동, 결과 자동)
 ```
 
@@ -1030,7 +1030,7 @@ IndentationError: unexpected indent
 - 6번을 비워 두면 7번 줄이 `for` 바로 아래 줄이 되어 오류 없이 <mark style="background:#ffc4d6">**잠겨 있는 `dami` 도 「잠금이 풀림」으로 나옵니다.**</mark>
 
 ```
-[확인 필요] ③ 오탐 복구가 30분 안에 빠짐없이 끝났고 진짜 공격의 잠금은 그대로다 · 문제 1 개
+[확인 필요] (3) 오탐 복구가 30분 안에 빠짐없이 끝났고 진짜 공격의 잠금은 그대로다 · 문제 1 개
    - dami 잠금이 풀림
 ```
 

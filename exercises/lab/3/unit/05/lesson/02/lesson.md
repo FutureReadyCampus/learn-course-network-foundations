@@ -26,10 +26,10 @@ source:
 |---|---|---|---|
 | 1. 플레이북 찾기 | 알림의 탐지 규칙과 등급이 맞는 플레이북을 찾는다 | Unit 1 `match_playbooks` | `run_soar_pipeline` |
 | 2. 조치 요청 만들기 | 조치 이름 · 대상 · 등급 · 그 IP 를 쓰는 계정 수를 담은 딕셔너리를 만든다 | Unit 2 `count_users_on_ip` | `make_request` |
-| 3. 승인 게이트 | 자동 · 승인 필요 · 차단 금지를 정한다 | Unit 4 `decide_gate` | `run_step` (①) |
+| 3. 승인 게이트 | 자동 · 승인 필요 · 차단 금지를 정한다 | Unit 4 `decide_gate` | `run_step` (1) |
 | 4. 조치 실행 | 자동으로 정해진 조치만 실행한다 | Unit 2 `lock_account` · `block_ip` | `execute_action` |
 | 5. 티켓 | 처리 결과를 티켓 한 장으로 남긴다 | Unit 3 `make_ticket` | `open_ticket` |
-| 6. 오류 격리 | 알림 하나의 오류를 그 알림의 실패 기록으로 한정하고 다음 알림으로 넘어간다 | `try` / `except` | `run_all` (②) |
+| 6. 오류 격리 | 알림 하나의 오류를 그 알림의 실패 기록으로 한정하고 다음 알림으로 넘어간다 | `try` / `except` | `run_all` (2) |
 
 - 알림 한 건의 처리 결과(`outcome`)는 <mark>자동 실행 · 승인 대기 · 차단 금지 · 조치 없음 · 실패</mark> 다섯 가지입니다. 조치 없음은 승인 게이트를 거칠 조치가 없는 알림입니다. `decide_outcome` 은 사람이 먼저 봐야 하는 결과가 앞서도록 승인 대기부터 판단합니다.
 - <mark style="background:#e0d4ff">Unit 1 플레이북의 승인 값(`approval`)은 이 엔진이 읽지 않습니다.</mark> Unit 4 실습 4-1 에서 승인 여부를 플레이북 하나에 값 하나로 정하는 대신 요청마다 위험 점수로 정하도록 바꿨기 때문입니다. 플레이북에서는 `actions` 만 읽습니다.
@@ -72,18 +72,18 @@ for student in students:                                                        
 
 오류를 받은 뒤에는 오류의 종류 이름과 내용을 반드시 기록해서 사람이 볼 수 있게 합니다.
 
-함수 아홉 개와 실행 파일 가운데 직접 쓰는 곳은 **두 줄**(① · ②)입니다. 나머지는 모두 미리 채워 두었습니다.
+함수 아홉 개와 실행 파일 가운데 직접 쓰는 곳은 **두 줄**((1) · (2))입니다. 나머지는 모두 미리 채워 두었습니다.
 
 ```
 soar_engine.py  load_context          : 설정 파일을 읽어 엔진 재료를 만든다
                 make_request          : IP 차단이면 그 IP 를 쓰는 계정 수를 센다
                 execute_action        : 계정 잠금 · IP 차단을 실행한다
-                run_step              : 승인 게이트에 묻고 자동이면 (①) 실행한다
+                run_step              : 승인 게이트에 묻고 자동이면 (1) 실행한다
                 decide_outcome        : 조치 결과들로 알림의 처리 결과를 정한다
                 open_ticket           : 처리 결과로 티켓 한 장을 만든다
                 run_soar_pipeline     : 게이트를 거칠 조치만 처리하고 티켓까지 만든다
                 make_failure_result   : 실패한 알림의 결과 기록을 만든다
-                run_all               : 알림마다 처리하고 오류는 실패로 기록한다 (②)
+                run_all               : 알림마다 처리하고 오류는 실패로 기록한다 (2)
 실행 파일       exercise5-1_run.py      : 처리 결과별 알림 수를 센다 (직접 쓰는 줄 없음)
 ```
 
@@ -98,14 +98,14 @@ soar_engine.py  load_context          : 설정 파일을 읽어 엔진 재료를
 <h2>할 일</h2>
 
 1. 두 파일을 만들어 붙여 넣습니다.
-2. `soar_engine.py` 의 `# ←` 두 곳(① · ②)을 한 줄씩 채웁니다.
+2. `soar_engine.py` 의 `# ←` 두 곳((1) · (2))을 한 줄씩 채웁니다.
 3. 실행한 뒤 단계 2 를 알림마다 읽습니다.
 
 <h3><code>soar_engine.py</code></h3>
 
 엔진 함수 모음입니다. 응용 5-1에서 가져와 사용(import)합니다. 실습 5-2에서는 이 파일을 가져오지 않고 엔진이 남긴 로그 파일을 읽습니다.
 
-- 코드가 길지만 처음부터 전부 이해하지 않아도 됩니다. 붙여 넣은 뒤 `run_step` 의 ① 과 `run_all` 의 ② 만 채웁니다. 나머지 함수는 실행한 뒤 출력과 맞춰 읽으면 됩니다.
+- 코드가 길지만 처음부터 전부 이해하지 않아도 됩니다. 붙여 넣은 뒤 `run_step` 의 (1) 과 `run_all` 의 (2) 만 채웁니다. 나머지 함수는 실행한 뒤 출력과 맞춰 읽으면 됩니다.
 
 ```python exercise
 from incident import load_json, match_playbooks                                         # Unit 1 파일의 JSON 읽기 · 플레이북 찾기 함수를 불러온다
@@ -175,7 +175,7 @@ def run_step(alert, action, context):                                           
         "after": "",                                                                    # 조치 후 상태
         "request": request,                                                             # 승인 게이트가 본 조치 요청(나중에 점검할 때 다시 쓴다)
     }
-    # ① decision 이 "자동" 이면 (if, ==)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (1) decision 이 "자동" 이면 (if, ==)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     if decision == "자동":
         record = execute_action(request, context)                                       # 조치를 실행하고 조치 기록을 받는다 — 미리 채운 줄
         step["executed"] = True                                                         # 실행했다고 적는다 — 미리 채운 줄
@@ -271,7 +271,7 @@ def run_all(alerts, context):                                                   
     for alert in alerts:                                                                # 알림을 하나씩 꺼낸다 — 미리 채운 줄
         try:                                                                            # 오류가 날 수 있는 처리를 시작한다 — 미리 채운 줄
             result = run_soar_pipeline(alert, context)                                  # 알림 한 건을 처음부터 끝까지 처리한다 — 미리 채운 줄
-        # ② 어떤 종류의 오류든 error 에 저장해 받는다 (except, Exception, as)   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
+        # (2) 어떤 종류의 오류든 error 에 저장해 받는다 (except, Exception, as)   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
 #|         except Exception as error:
             result = make_failure_result(alert, error)                                  # 실패 기록을 만든다 — 미리 채운 줄
         results.append(result)                                                          # 정상 결과든 실패 기록이든 결과 리스트에 추가한다 — 미리 채운 줄
@@ -326,12 +326,12 @@ print("--- 단계 4:", LOG_PATH, "에", len(results), "건 ·", TICKET_PATH, "�
 
 | 빈칸 | 함수 | 쓰는 줄 | 들여쓰기 |
 |---|---|---|---|
-| ① | `run_step` | `decision` 이 「자동」이면 (`if`) | 4칸 |
-| ② | `run_all` | 어떤 오류든 `error` 로 받기 (`except`) | 8칸 |
+| (1) | `run_step` | `decision` 이 「자동」이면 (`if`) | 4칸 |
+| (2) | `run_all` | 어떤 오류든 `error` 로 받기 (`except`) | 8칸 |
 
-- ① 확인: ① 만 쓰고 실행하면 `SyntaxError: expected 'except' or 'finally' block` 이 나옵니다. ② 를 아직 안 써서 `try:` 짝이 없어 나는 오류이니 정상입니다. 막히면: 「같은가」는 `==` 로 묻습니다. `if decision == ` 뒤에 `"자동"` 과 `:` 를 붙입니다. 그 아래 미리 채운 네 줄이 `if` 안쪽입니다.
-- ② 확인: ② 까지 쓰고 실행하면 단계 2 에 `INC-402 hana → 실패 · KeyError: 'grade'` 가 나오고 그 아래 `INC-403` 부터 계속 나오면 성공입니다. 막히면: 위 문법 상자의 `except Exception as error:` 와 똑같이 쓰고, 바로 위 `try:` 와 같은 8칸에서 시작합니다.
-- 채우기 전에 실행하면 `IndentationError: unexpected indent` 가 나오고 아무것도 처리되지 않습니다. ① 자리 아래의 미리 채운 줄(`record = execute_action(…)`)이 받쳐 줄 `if` 없이 앞줄보다 들여써져 있기 때문입니다.
+- (1) 확인: (1) 만 쓰고 실행하면 `SyntaxError: expected 'except' or 'finally' block` 이 나옵니다. (2) 를 아직 안 써서 `try:` 짝이 없어 나는 오류이니 정상입니다. 막히면: 「같은가」는 `==` 로 묻습니다. `if decision == ` 뒤에 `"자동"` 과 `:` 를 붙입니다. 그 아래 미리 채운 네 줄이 `if` 안쪽입니다.
+- (2) 확인: (2) 까지 쓰고 실행하면 단계 2 에 `INC-402 hana → 실패 · KeyError: 'grade'` 가 나오고 그 아래 `INC-403` 부터 계속 나오면 성공입니다. 막히면: 위 문법 상자의 `except Exception as error:` 와 똑같이 쓰고, 바로 위 `try:` 와 같은 8칸에서 시작합니다.
+- 채우기 전에 실행하면 `IndentationError: unexpected indent` 가 나오고 아무것도 처리되지 않습니다. (1) 자리 아래의 미리 채운 줄(`record = execute_action(…)`)이 받쳐 줄 `if` 없이 앞줄보다 들여써져 있기 때문입니다.
 
 <h2>순서</h2>
 
@@ -341,10 +341,10 @@ print("--- 단계 4:", LOG_PATH, "에", len(results), "건 ·", TICKET_PATH, "�
 - [ ] `soar_response` 폴더에 `soar_engine.py` 와 `exercise5-1_run.py` 를 만들어 붙여 넣고 저장했다
 <!-- /checklist -->
 
-2. **[VS Code]** `soar_engine.py` 의 ① · ② 를 씁니다. 1.1 표의 「3. 승인 게이트」와 「6. 오류 격리」 줄, 위 문법 상자를 보고 씁니다.
+2. **[VS Code]** `soar_engine.py` 의 (1) · (2) 를 씁니다. 1.1 표의 「3. 승인 게이트」와 「6. 오류 격리」 줄, 위 문법 상자를 보고 씁니다.
 
 <!-- checklist -->
-- [ ] `soar_engine.py` 의 ① · ② 를 채워 저장했다
+- [ ] `soar_engine.py` 의 (1) · (2) 를 채워 저장했다
 <!-- /checklist -->
 
 3. **[터미널]** <mark>`pwd` 가 `soar_response` 로 끝나는지</mark> 확인하고 실행합니다.
@@ -388,10 +388,10 @@ print("--- 단계 4:", LOG_PATH, "에", len(results), "건 ·", TICKET_PATH, "�
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 승인 게이트에 묻기 | `decision, reasons = decide_gate(request, context["policy"])` |
-| 자동일 때만 실행 (①) | `if decision == "자동":` |
+| 자동일 때만 실행 (1) | `if decision == "자동":` |
 | 게이트를 거칠 조치만 | `if action in CONTAINMENT_ACTIONS:` |
 | 알림 한 건 처리 | `result = run_soar_pipeline(alert, context)` |
-| 어떤 오류든 받기 (②) | `except Exception as error:` |
+| 어떤 오류든 받기 (2) | `except Exception as error:` |
 | 처리 결과별로 세기 | `counts[outcome] = counts[outcome] + 1` |
 
 </details>

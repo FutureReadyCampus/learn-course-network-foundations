@@ -42,13 +42,13 @@ source:
 - **정보를 찾지 못했을 때**: 「확인되지 않음」을 뜻하는 초기값(`False` 또는 `None`)을 그대로 둡니다. 확인되지 않은 대상을 재직 중인 정상 사용자로 간주하면 안 되기 때문입니다.
 - **주의할 점**: 계정 정보에 없는 대상의 `employed` · `vip` 가 `False` 여도 「퇴사했다」나 「VIP 가 아니다」라는 판정이 아니라, 「계정 정보에 없어 확인할 수 없다」는 뜻입니다.
 
-함수 세 개가 각각 다른 일을 하고, 직접 쓰는 곳은 **세 군데**(① · ② · ③)입니다. 나머지 줄은 미리 채워 두었습니다.
+함수 세 개가 각각 다른 일을 하고, 직접 쓰는 곳은 **세 군데**((1) · (2) · (3))입니다. 나머지 줄은 미리 채워 두었습니다.
 
 ```
-enrichment.py   lookup_account   : 대상이 users_info 안에 있으면 (① 직접 씀) 재직 · VIP 를 담는다
-                lookup_source_ip : 대상이 source_ips 안에 있으면 접속 IP 와 신뢰 IP 여부(② 직접 씀)를 담는다
+enrichment.py   lookup_account   : 대상이 users_info 안에 있으면 ((1) 직접 씀) 재직 · VIP 를 담는다
+                lookup_source_ip : 대상이 source_ips 안에 있으면 접속 IP 와 신뢰 IP 여부((2) 직접 씀)를 담는다
                 enrich_incident  : 두 결과를 합쳐 incident["context"] 에 붙인다 (미리 채움)
-실행 파일       exercise1-3_run.py : 알림마다 맥락을 붙이는 함수를 호출하고 (③ 직접 씀), VIP 이면 VIP 알림 수를 1 늘린다 (미리 채움)
+실행 파일       exercise1-3_run.py : 알림마다 맥락을 붙이는 함수를 호출하고 ((3) 직접 씀), VIP 이면 VIP 알림 수를 1 늘린다 (미리 채움)
 ```
 
 <h2>문법 상자 · 직접 쓰는 곳의 모양 (예시 값 · 읽기만 합니다)</h2>
@@ -76,11 +76,11 @@ print(is_trusted)                         # True
 - **만드는 것**: 계정 정보 조회와 접속 IP 정보 조회(`enrichment.py`), 보강 함수 호출과 VIP 계정 알림 수 집계(`exercise1-3_run.py`).
 - **실행하면**: <mark>단계 1: 불러온 개수, 단계 2: 알림마다 붙인 정보, 단계 3: VIP 계정 알림 수가 나옵니다.</mark>
 
-**할 일**: 두 파일을 만들어 붙여 넣고, `# ←` 가 있는 <mark>세 곳</mark>(① · ② · ③)을 한 줄씩 채웁니다. 실행해서 단계 2 · 3 을 읽습니다.
+**할 일**: 두 파일을 만들어 붙여 넣고, `# ←` 가 있는 <mark>세 곳</mark>((1) · (2) · (3))을 한 줄씩 채웁니다. 실행해서 단계 2 · 3 을 읽습니다.
 
 <h3><code>enrichment.py</code></h3>
 
-알림에 맥락을 추가하는 보강 함수를 정의합니다. 응용 1-1 실행 파일도 `enrich_incident` 를 가져와 사용(import)합니다. 직접 쓰는 곳은 ① · ② 두 곳입니다.
+알림에 맥락을 추가하는 보강 함수를 정의합니다. 응용 1-1 실행 파일도 `enrich_incident` 를 가져와 사용(import)합니다. 직접 쓰는 곳은 (1) · (2) 두 곳입니다.
 
 ```python exercise
 def lookup_account(entity, users_info):                              # 대상 이름과 계정 정보 딕셔너리를 받는 함수
@@ -88,7 +88,7 @@ def lookup_account(entity, users_info):                              # 대상 �
     파일에 이름이 없는 대상(IP 등)은 처음 값(False)을 그대로 리턴한다.
     """
     account = {"employed": False, "vip": False}                      # 처음에는 모르는 상태로 시작한다
-    # ① entity 가 users_info 안에 있으면 (if, in)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (1) entity 가 users_info 안에 있으면 (if, in)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     if entity in users_info:
         account["employed"] = users_info[entity]["employed"]         # 재직 여부를 담는다
         account["vip"] = users_info[entity]["vip"]                   # VIP 여부를 담는다
@@ -102,7 +102,7 @@ def lookup_source_ip(entity, source_ips, trusted_ips):               # 대상 �
     ip_info = {"source_ip": None, "ip_trusted": False}               # 처음에는 모르는 상태로 시작한다
     if entity in source_ips:                                         # 접속 IP 를 아는 대상이면
         ip_info["source_ip"] = source_ips[entity]                    # 접속 IP 를 담는다
-        # ② ip_info 의 "ip_trusted" 에 source_ips[entity] 가 trusted_ips 안에 있는지(in)의 결과를 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
+        # (2) ip_info 의 "ip_trusted" 에 source_ips[entity] 가 trusted_ips 안에 있는지(in)의 결과를 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
 #|         ip_info["ip_trusted"] = source_ips[entity] in trusted_ips
     return ip_info                                                   # 접속 IP 정보를 리턴한다
 
@@ -122,7 +122,7 @@ def enrich_incident(incident, users_info, source_ips, trusted_ips):  # 인시던
 
 <h3><code>exercise1-3_run.py</code></h3>
 
-③ 한 곳만 직접 쓰고 나머지는 그대로 붙여 넣습니다. 이 실행 파일은 결과를 JSON 파일로 저장하지 않고 화면에만 출력합니다.
+(3) 한 곳만 직접 쓰고 나머지는 그대로 붙여 넣습니다. 이 실행 파일은 결과를 JSON 파일로 저장하지 않고 화면에만 출력합니다.
 
 ```python exercise
 from incident import load_json, INCIDENTS_PATH                 # 실습 1-2 의 incident.py 에서 함수를 불러온다
@@ -139,7 +139,7 @@ print("--- 단계 1: 불러온 알림", incident_count, "건 · 계정 정보", 
 
 print("--- 단계 2: 알림마다 붙인 정보(재직 · VIP · 접속 IP)")  # 단계 2 시작을 알리는 줄
 for incident in incidents:                                     # 인시던트를 하나씩 꺼낸다
-    # ③ enrich_incident(incident, users_info, source_ips, trusted_ips) 를 호출한다 (인시던트에 맥락이 붙는다)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (3) enrich_incident(incident, users_info, source_ips, trusted_ips) 를 호출한다 (인시던트에 맥락이 붙는다)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     enrich_incident(incident, users_info, source_ips, trusted_ips)
     context = incident["context"]                              # 붙은 맥락을 꺼낸다
     if context["account_known"]:                               # 계정 정보가 있으면
@@ -173,26 +173,26 @@ print("VIP 계정 알림", vip_count, "건")                        # VIP 계정
 
 | 빈칸 | 파일 · 쓰는 줄 | 들여쓰기 |
 |---|---|---|
-| ① | `enrichment.py` · 대상이 계정 정보에 있으면 (`if`) | 4칸 |
-| ② | `enrichment.py` · 신뢰 IP 인지(`in`)를 담기 | 8칸 |
-| ③ | `exercise1-3_run.py` · 보강 함수 호출 | 4칸 |
+| (1) | `enrichment.py` · 대상이 계정 정보에 있으면 (`if`) | 4칸 |
+| (2) | `enrichment.py` · 신뢰 IP 인지(`in`)를 담기 | 8칸 |
+| (3) | `exercise1-3_run.py` · 보강 함수 호출 | 4칸 |
 
-- 주석 줄은 그대로 두고, **각 주석 바로 아래 줄**에 씁니다. ① 은 함수 안의 `if` 줄이라 4칸, ② 는 바로 위 `ip_info["source_ip"] = …` 줄과 같은 8칸, ③ 은 `for` 안이라 4칸에서 시작합니다.
-- 채우기 전에 실행하면 `IndentationError: unexpected indent` 가 나옵니다. ① 의 `if` 가 없어서 8칸으로 들여 쓴 `account["employed"] = …` 줄이 갈 곳이 없기 때문이니 정상입니다.
-- ① 확인: ① 을 쓰고 실행하면 `KeyError: 'context'` 가 나옵니다. ③ 을 아직 안 써서 알림에 맥락이 붙지 않았기 때문이니 정상입니다. 막히면: 바로 아래 `lookup_source_ip` 의 `if entity in source_ips:` 와 같은 모양이고 딕셔너리 이름만 `users_info` 입니다.
-- ② 확인: ② 를 써도 ③ 전에는 같은 `KeyError: 'context'` 가 나옵니다. ③ 까지 쓴 뒤 단계 2 의 INC-002 · INC-004 줄 끝이 `신뢰 IP: 예` 이면 ② 가 맞습니다. 막히면: 위 문법 상자의 `is_trusted = "203.0.113.80" in trusted_ips` 에서 왼쪽을 `ip_info["ip_trusted"]` 로, 따옴표 IP 를 `source_ips[entity]` 로 바꿉니다.
-- ③ 확인: ③ 까지 쓰고 실행하면 단계 2 에 다섯 줄, 단계 3 에 `VIP 계정 알림 1 건` 이 나와야 합니다. 막히면: 주석에 적힌 `enrich_incident(…)` 를 괄호까지 그대로 씁니다. 리턴 값은 받지 않아도 됩니다. 함수가 `incident` 에 바로 `context` 를 붙이기 때문입니다.
+- 주석 줄은 그대로 두고, **각 주석 바로 아래 줄**에 씁니다. (1) 은 함수 안의 `if` 줄이라 4칸, (2) 는 바로 위 `ip_info["source_ip"] = …` 줄과 같은 8칸, (3) 은 `for` 안이라 4칸에서 시작합니다.
+- 채우기 전에 실행하면 `IndentationError: unexpected indent` 가 나옵니다. (1) 의 `if` 가 없어서 8칸으로 들여 쓴 `account["employed"] = …` 줄이 갈 곳이 없기 때문이니 정상입니다.
+- (1) 확인: (1) 을 쓰고 실행하면 `KeyError: 'context'` 가 나옵니다. (3) 을 아직 안 써서 알림에 맥락이 붙지 않았기 때문이니 정상입니다. 막히면: 바로 아래 `lookup_source_ip` 의 `if entity in source_ips:` 와 같은 모양이고 딕셔너리 이름만 `users_info` 입니다.
+- (2) 확인: (2) 를 써도 (3) 전에는 같은 `KeyError: 'context'` 가 나옵니다. (3) 까지 쓴 뒤 단계 2 의 INC-002 · INC-004 줄 끝이 `신뢰 IP: 예` 이면 (2) 가 맞습니다. 막히면: 위 문법 상자의 `is_trusted = "203.0.113.80" in trusted_ips` 에서 왼쪽을 `ip_info["ip_trusted"]` 로, 따옴표 IP 를 `source_ips[entity]` 로 바꿉니다.
+- (3) 확인: (3) 까지 쓰고 실행하면 단계 2 에 다섯 줄, 단계 3 에 `VIP 계정 알림 1 건` 이 나와야 합니다. 막히면: 주석에 적힌 `enrich_incident(…)` 를 괄호까지 그대로 씁니다. 리턴 값은 받지 않아도 됩니다. 함수가 `incident` 에 바로 `context` 를 붙이기 때문입니다.
 
 - `if context["source_ip"]:` 처럼 `if` 뒤에 비교 없이 값만 쓰면, 파이썬은 `None` 을 거짓으로, `"203.0.113.80"` 처럼 글자가 들어 있는 값을 참으로 봅니다. 그래서 접속 IP 를 찾은 알림만 그 IP 를 적고, 못 찾은 알림은 「없음」으로 남습니다.
 
 <h2>순서</h2>
 
 1. **[VS Code]** `soar_response` 폴더를 오른쪽 클릭 › **New File** 로 `enrichment.py` · `exercise1-3_run.py` 두 파일을 하나씩 만들고(파일 이름 그대로), 위에서 같은 이름의 코드 상자를 붙여 넣어 저장합니다.
-2. **[VS Code]** `enrichment.py` 의 ① · ②, `exercise1-3_run.py` 의 ③ 을 채웁니다. 막히면 위 「직접 쓰는 곳」의 확인과 힌트를 봅니다.
+2. **[VS Code]** `enrichment.py` 의 (1) · (2), `exercise1-3_run.py` 의 (3) 을 채웁니다. 막히면 위 「직접 쓰는 곳」의 확인과 힌트를 봅니다.
 
 <!-- checklist -->
-- [ ] `enrichment.py` 를 `soar_response` 폴더에 만들어 붙여 넣고 ① · ② 를 채워 저장했다
-- [ ] `exercise1-3_run.py` 를 만들어 붙여 넣고 ③ 을 채워 저장했다
+- [ ] `enrichment.py` 를 `soar_response` 폴더에 만들어 붙여 넣고 (1) · (2) 를 채워 저장했다
+- [ ] `exercise1-3_run.py` 를 만들어 붙여 넣고 (3) 을 채워 저장했다
 <!-- /checklist -->
 
 3. **[터미널]** <mark>`pwd` 가 `soar_response` 로 끝나는지</mark> 확인하고 실행합니다.
@@ -235,11 +235,11 @@ print("VIP 계정 알림", vip_count, "건")                        # VIP 계정
 
 | 하려는 일 | 코드 · 말 |
 |---|---|
-| 딕셔너리에 그 이름(키)이 있는지 (①) | `if entity in users_info:` |
+| 딕셔너리에 그 이름(키)이 있는지 (1) | `if entity in users_info:` |
 | 딕셔너리 안의 딕셔너리 값 꺼내기 (`users_info["gaeun"]["vip"]` 는 `True`) | `users_info[entity]["employed"]` |
 | 딕셔너리에 값 저장하기 | `account["vip"] = users_info[entity]["vip"]` |
-| 리스트에 포함되는지 검사한 결과 저장 (②) | `ip_info["ip_trusted"] = source_ips[entity] in trusted_ips` |
-| 함수 호출하기 (③) | `enrich_incident(incident, users_info, source_ips, trusted_ips)` |
+| 리스트에 포함되는지 검사한 결과 저장 (2) | `ip_info["ip_trusted"] = source_ips[entity] in trusted_ips` |
+| 함수 호출하기 (3) | `enrich_incident(incident, users_info, source_ips, trusted_ips)` |
 | 1 늘려 다시 저장하기 | `vip_count = vip_count + 1` |
 
 </details>

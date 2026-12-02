@@ -20,8 +20,8 @@ source:
 >
 > 이 IP 에서 온 'SaaS 평소와 다른 IP' 알림만 빠지도록 규칙을 고쳐 주세요. 단, 진짜 문제까지 같이 지워지면 안 됩니다.」
 > - **왜 중요한가**: <mark>같은 원인의 오탐을 규칙 하나로 줄이면 담당자가 매일 열어 보는 알림이 줄지만, 예외를 넓게 만들면 진짜 문제까지 지워질 수 있습니다.</mark>
-> - **직접 쓰는 것**: 대부분은 미리 채워 두었고, 예외 조건 두 줄(① · ②)과 사용자를 모으는 한 줄(③)만 직접 씁니다.
-> - **끝나면 쓰는 것**: 자기 점검 질문 (가) · (나) 답. (다)는 여유가 되면 하는 응용입니다.
+> - **직접 쓰는 것**: 대부분은 미리 채워 두었고, 예외 조건 두 줄((1) · (2))과 사용자를 모으는 한 줄(3)만 직접 씁니다.
+> - **끝나면 쓰는 것**: 자기 점검 질문 (a) · (b) 답. (c)는 여유가 되면 하는 응용입니다.
 
 ## 왜 예외를 한 규칙에만 거는가
 
@@ -100,11 +100,11 @@ Length: 3, dtype: str
 | 함수 | 받는 것 | 리턴하는 것 |
 |---|---|---|
 | `load_table` · `count_false_alarms` | 파일 경로 · 알림 표 | 표 · 오탐 수(미리 채움) |
-| `apply_exception` | 알림 표 | 빼낸 알림 표와 남은 알림 표 · **① · ②** |
+| `apply_exception` | 알림 표 | 빼낸 알림 표와 남은 알림 표 · **(1) · (2)** |
 | `count_real_removed` | 빼낸 알림 표 | 빼낸 알림 중 진짜 문제였던 알림 수(미리 채움) |
-| `find_removed_users` | 빼낸 알림 표 | 빼낸 알림에 나온 사용자(중복 없이) · **③** |
+| `find_removed_users` | 빼낸 알림 표 | 빼낸 알림에 나온 사용자(중복 없이) · **(3)** |
 
-- **직접 쓰는 곳은 세 곳**(① · ② · ③)입니다. `apply_exception` 의 믿는 IP 구하기(①)와 두 조건 합치기(②), `find_removed_users` 의 `.unique()` 한 줄(③)입니다.
+- **직접 쓰는 곳은 세 곳**((1) · (2) · (3))입니다. `apply_exception` 의 믿는 IP 구하기(1)와 두 조건 합치기(2), `find_removed_users` 의 `.unique()` 한 줄(3)입니다.
 
 - 이번 실습에서 새 문법은 `.unique()` 하나입니다. `isin` 은 Unit 3 실습 3-2, `&` 는 Unit 2 실습 2-3에서 쓴 것을 다시 씁니다.
 
@@ -127,7 +127,7 @@ Length: 3, dtype: str
 
 <h2>할 일</h2>
 
-1. `tuning.py` · `exercise4-2_run.py` 두 파일을 만들고, `tuning.py` 에서 `# ←` 가 있는 <mark>세 곳</mark>(① · ② · ③)을 한 줄씩 채웁니다. 나머지 줄은 미리 채워 두었습니다.
+1. `tuning.py` · `exercise4-2_run.py` 두 파일을 만들고, `tuning.py` 에서 `# ←` 가 있는 <mark>세 곳</mark>((1) · (2) · (3))을 한 줄씩 채웁니다. 나머지 줄은 미리 채워 두었습니다.
 2. 실행해서 <mark>적용 전 오탐 수</mark>(단계 1), <mark>빠진 알림</mark>(단계 2), <mark>적용 후 오탐 수</mark>(단계 3), <mark>빠진 알림 중 진짜 문제였던 알림 수</mark>(단계 4)를 읽습니다.
 
 <h3><code>tuning.py</code></h3>
@@ -164,9 +164,9 @@ def apply_exception(alerts):                          # 알림 표를 받는 함
     오탐을 줄이는 예외 규칙을 적용할 때 쓴다.
     """
     is_ip_rule = alerts["rule"] == IP_RULE            # 각 알림이 IP 규칙의 알림인지 비교한다
-    # ① alerts 의 "ip" 열이 TRUSTED_IPS 안에 있는지 isin 으로 구해 is_trusted 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (1) alerts 의 "ip" 열이 TRUSTED_IPS 안에 있는지 isin 으로 구해 is_trusted 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     is_trusted = alerts["ip"].isin(TRUSTED_IPS)
-    # ② is_ip_rule 과 is_trusted 가 모두 True 인 행을 & 로 구해 is_removed 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (2) is_ip_rule 과 is_trusted 가 모두 True 인 행을 & 로 구해 is_removed 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     is_removed = is_ip_rule & is_trusted
     removed_alerts = alerts[is_removed]               # 빼낼 알림만 골라 새 표로 만든다
     is_kept = ~is_removed                             # 빼지 않을 알림을 True 로 만든다
@@ -188,25 +188,25 @@ def find_removed_users(removed_alerts):               # 빼낸 알림 표를 받
     """빼낸 알림에 나온 사용자를 중복 없이 모은다.
     예외로 빠진 알림이 누구의 것인지 확인할 때 쓴다.
     """
-    # ③ removed_alerts 의 "user" 열에서 같은 값은 한 번씩만 .unique() 로 꺼내 removed_users 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (3) removed_alerts 의 "user" 열에서 같은 값은 한 번씩만 .unique() 로 꺼내 removed_users 에 담는다   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     removed_users = removed_alerts["user"].unique()
     return removed_users                              # 중복 없는 사용자 이름을 리턴한다
 ```
 
-- 주석 줄은 그대로 두고, **각 주석 바로 아래 줄**에 씁니다. ① ~ ③ 모두 함수 안이라 앞에 공백 4칸입니다.
+- 주석 줄은 그대로 두고, **각 주석 바로 아래 줄**에 씁니다. (1) ~ (3) 모두 함수 안이라 앞에 공백 4칸입니다.
 
 <h3>직접 쓰는 곳</h3>
 
 | 빈칸 | 쓰는 줄 | 들여쓰기 |
 |---|---|---|
-| ① | 믿는 IP 인지 `is_trusted` (`isin`) | 4칸 |
-| ② | 두 조건을 합친 `is_removed` (`&`) | 4칸 |
-| ③ | 빠진 사용자 `removed_users` (`.unique()`) | 4칸 |
+| (1) | 믿는 IP 인지 `is_trusted` (`isin`) | 4칸 |
+| (2) | 두 조건을 합친 `is_removed` (`&`) | 4칸 |
+| (3) | 빠진 사용자 `removed_users` (`.unique()`) | 4칸 |
 
-- 채우기 전 확인: 그대로 실행하면 단계 1(알림 수 · 오탐 수) 다음에 `NameError: name 'is_removed' is not defined` 가 나옵니다. ② 를 아직 안 써서 나는 오류이니 정상입니다.
-- ① 확인: ① 만 쓰고 실행해도 같은 `NameError: name 'is_removed' is not defined` 가 나옵니다. 이때는 ① 줄에 문법 오류가 없다는 것까지만 알 수 있고, ① 이 맞는지는 ② 까지 쓴 뒤 `빠진 알림 수: 2` 가 나오는지로 확인합니다. ① 을 `alerts["ip"] == TRUSTED_IPS` 처럼 잘못 쓰면 ① 줄에서 `ValueError` 가 납니다. 막히면: Unit 3 실습 3-2의 `isin` 처럼 `alerts["ip"].isin(…)` 괄호 안에 `TRUSTED_IPS` 를 넣습니다.
-- ② 확인: ② 까지 쓰고 실행하면 단계 2에 `빠진 알림 수: 2` 와 A4 · A5 두 줄이 나온 뒤 `NameError: name 'removed_users' is not defined` 가 나옵니다. ③ 을 아직 안 써서 나는 오류입니다. 오류 끝에 `. Did you mean: 'removed_alerts'?` 처럼 꼬리가 더 붙어도 같은 오류입니다. 막히면: 두 변수 이름 사이에 `&` 를 놓고 `is_removed =` 에 담습니다.
-- ③ 확인: ③ 까지 쓰고 실행하면 `빠진 알림의 사용자: ['jiwoo', 'seoyeon']` 과 마지막 줄 `진짜 문제였던 알림 수: 0` 이 나오면 성공입니다. 막히면: 문법 상자의 `df["user"].unique()` 에서 `df` 를 `removed_alerts` 로 바꿉니다.
+- 채우기 전 확인: 그대로 실행하면 단계 1(알림 수 · 오탐 수) 다음에 `NameError: name 'is_removed' is not defined` 가 나옵니다. (2) 를 아직 안 써서 나는 오류이니 정상입니다.
+- (1) 확인: (1) 만 쓰고 실행해도 같은 `NameError: name 'is_removed' is not defined` 가 나옵니다. 이때는 (1) 줄에 문법 오류가 없다는 것까지만 알 수 있고, (1) 이 맞는지는 (2) 까지 쓴 뒤 `빠진 알림 수: 2` 가 나오는지로 확인합니다. (1) 을 `alerts["ip"] == TRUSTED_IPS` 처럼 잘못 쓰면 (1) 줄에서 `ValueError` 가 납니다. 막히면: Unit 3 실습 3-2의 `isin` 처럼 `alerts["ip"].isin(…)` 괄호 안에 `TRUSTED_IPS` 를 넣습니다.
+- (2) 확인: (2) 까지 쓰고 실행하면 단계 2에 `빠진 알림 수: 2` 와 A4 · A5 두 줄이 나온 뒤 `NameError: name 'removed_users' is not defined` 가 나옵니다. (3) 을 아직 안 써서 나는 오류입니다. 오류 끝에 `. Did you mean: 'removed_alerts'?` 처럼 꼬리가 더 붙어도 같은 오류입니다. 막히면: 두 변수 이름 사이에 `&` 를 놓고 `is_removed =` 에 담습니다.
+- (3) 확인: (3) 까지 쓰고 실행하면 `빠진 알림의 사용자: ['jiwoo', 'seoyeon']` 과 마지막 줄 `진짜 문제였던 알림 수: 0` 이 나오면 성공입니다. 막히면: 문법 상자의 `df["user"].unique()` 에서 `df` 를 `removed_alerts` 로 바꿉니다.
 
 <h3><code>exercise4-2_run.py</code></h3>
 
@@ -246,10 +246,10 @@ print("진짜 문제였던 알림 수:", real_removed_count)   # 0 이면 진짜
 <h2>순서</h2>
 
 1. **[VS Code]** `anomaly_detection` 폴더를 오른쪽 클릭 › **New File** 로 `tuning.py` 와 `exercise4-2_run.py` 를 만들어 위 코드를 각각 붙여 넣고 저장합니다.
-2. **[VS Code]** `tuning.py` 의 <mark>`# ←` 세 곳(① · ② · ③)을 채웁니다</mark>. 위 판다스 문법 상자와 「같은 IP 에서 온 알림 네 개」 쪽의 표를 참고해 씁니다. 막히면 위 「직접 쓰는 곳」의 힌트와 아래 「실습 4-2 정리」를 봅니다.
+2. **[VS Code]** `tuning.py` 의 <mark>`# ←` 세 곳((1) · (2) · (3))을 채웁니다</mark>. 위 판다스 문법 상자와 「같은 IP 에서 온 알림 네 개」 쪽의 표를 참고해 씁니다. 막히면 위 「직접 쓰는 곳」의 힌트와 아래 「실습 4-2 정리」를 봅니다.
 
 <!-- checklist -->
-- [ ] `anomaly_detection` 폴더에 `tuning.py` 를 만들어 붙여 넣고, 빈칸 ① · ② · ③ 을 채워 저장했다
+- [ ] `anomaly_detection` 폴더에 `tuning.py` 를 만들어 붙여 넣고, 빈칸 (1) · (2) · (3) 을 채워 저장했다
 - [ ] `anomaly_detection` 폴더에 `exercise4-2_run.py` 를 만들어 붙여 넣고 저장했다
 <!-- /checklist -->
 
@@ -266,11 +266,11 @@ print("진짜 문제였던 알림 수:", real_removed_count)   # 0 이면 진짜
 <!-- /checklist -->
 
 5. 예외 전후의 오탐 수와 빠진 알림 ID를 블로그 초안의 ‘검증 결과’에 메모합니다. 아래 질문으로 실습 결과를 점검합니다.
-   - (가) [핵심 질문] 실행한 출력을 보고, 적용 전후의 오탐 수와 빠진 알림을 적어 주세요.
-   - (나) [핵심 질문] 예외 규칙을 적용한 뒤 오탐이 몇 개에서 몇 개로 줄었나요? A3(jiwoo 의 업무 시간 밖 로그인)은 같은 IP 인데 왜 줄어들지 않았는지도 적어 주세요.
-   - (다) [응용] `SaaS 평소와 다른 IP` 규칙에서 `203.0.113.80` 을 믿는 IP 로 두면, 이 IP 에서 오는 진짜 공격을 그 규칙으로는 놓칠 수 있습니다. 어떤 경우인지 한 가지 적어 주세요.
+   - (a) [핵심 질문] 실행한 출력을 보고, 적용 전후의 오탐 수와 빠진 알림을 적어 주세요.
+   - (b) [핵심 질문] 예외 규칙을 적용한 뒤 오탐이 몇 개에서 몇 개로 줄었나요? A3(jiwoo 의 업무 시간 밖 로그인)은 같은 IP 인데 왜 줄어들지 않았는지도 적어 주세요.
+   - (c) [응용] `SaaS 평소와 다른 IP` 규칙에서 `203.0.113.80` 을 믿는 IP 로 두면, 이 IP 에서 오는 진짜 공격을 그 규칙으로는 놓칠 수 있습니다. 어떤 경우인지 한 가지 적어 주세요.
 
-**확인** — 단계 3이 `알림 수: 5` · `오탐 수: 2` 이고 마지막 줄이 `진짜 문제였던 알림 수: 0` 이면 성공입니다. 안 나오면 실습 4-2 하단 바의 ‘정답 보기’로 연 해설의 출력과 한 줄씩 맞춰 보고, `빠진 알림 수: 4` 가 나오면 ② 에 `is_ip_rule &` 가 빠졌는지 봅니다.
+**확인** — 단계 3이 `알림 수: 5` · `오탐 수: 2` 이고 마지막 줄이 `진짜 문제였던 알림 수: 0` 이면 성공입니다. 안 나오면 실습 4-2 하단 바의 ‘정답 보기’로 연 해설의 출력과 한 줄씩 맞춰 보고, `빠진 알림 수: 4` 가 나오면 (2) 에 `is_ip_rule &` 가 빠졌는지 봅니다.
 
 ## 실습 4-2 정리
 
@@ -294,10 +294,10 @@ print("진짜 문제였던 알림 수:", real_removed_count)   # 0 이면 진짜
 | 하려는 일 | 코드 · 말 |
 |---|---|
 | 값이 같은지 비교(미리 채움) | `is_ip_rule = alerts["rule"] == IP_RULE` |
-| ① 리스트 안에 있는지 | `is_trusted = alerts["ip"].isin(TRUSTED_IPS)` |
-| ② 두 조건이 모두 맞는 행 | `is_removed = is_ip_rule & is_trusted` |
+| (1) 리스트 안에 있는지 | `is_trusted = alerts["ip"].isin(TRUSTED_IPS)` |
+| (2) 두 조건이 모두 맞는 행 | `is_removed = is_ip_rule & is_trusted` |
 | 조건에 맞는 행만(미리 채움) | `kept_alerts = alerts[is_kept]` |
-| ③ 같은 값을 한 번씩만 | `removed_users = removed_alerts["user"].unique()` |
+| (3) 같은 값을 한 번씩만 | `removed_users = removed_alerts["user"].unique()` |
 
 </details>
 

@@ -24,24 +24,24 @@ source:
 
 | 점검 | 위반으로 보는 것 | 찾는 방법 | 빈칸 |
 |---|---|---|---|
-| ① 게이트 우회 실행 | 다시 구한 결정이 「자동」이 아닌데 실행한 조치 | 로그의 `request` 로 `decide_gate` 를 다시 호출 | ① · ② |
-| ② 허용 목록 IP 차단 | 조치 후 상태가 「차단됨」인 허용 목록 IP | `target` 과 `after` 를 허용 목록과 비교 | 미리 채움 |
-| ③ VIP 계정 잠금 | 조치 후 상태가 「잠김」인 VIP 계정 | `target` 과 `after` 를 VIP 리스트와 비교 | 미리 채움 |
-| ④ 티켓 없는 조치 | 실행한 조치가 있는데 `ticket` 이 빈 알림 | `count_executed` 로 센 뒤 `ticket` 확인 | 미리 채움 |
+| (1) 게이트 우회 실행 | 다시 구한 결정이 「자동」이 아닌데 실행한 조치 | 로그의 `request` 로 `decide_gate` 를 다시 호출 | (1) · (2) |
+| (2) 허용 목록 IP 차단 | 조치 후 상태가 「차단됨」인 허용 목록 IP | `target` 과 `after` 를 허용 목록과 비교 | 미리 채움 |
+| (3) VIP 계정 잠금 | 조치 후 상태가 「잠김」인 VIP 계정 | `target` 과 `after` 를 VIP 리스트와 비교 | 미리 채움 |
+| (4) 티켓 없는 조치 | 실행한 조치가 있는데 `ticket` 이 빈 알림 | `count_executed` 로 센 뒤 `ticket` 확인 | 미리 채움 |
 
-- 점검 이름의 ① ~ ④ 는 점검 번호이고, 직접 쓰는 빈칸 ① · ② 는 모두 점검 ①(게이트 우회 실행) 안에 있습니다.
+- 점검 이름의 (1) ~ (4) 는 점검 번호이고, 직접 쓰는 빈칸 (1) · (2) 는 모두 점검 (1)(게이트 우회 실행) 안에 있습니다.
 
 - 정책 준수 점검(policy compliance check)은 통제가 설계한 대로 작동했는지 실제 기록으로 확인하는 일이고, 이때 로그가 증거(audit evidence, 오딧 에비던스: 사실을 뒷받침하는 기록)가 됩니다.
-- ①은 재수행(re-performance, 리퍼포먼스: 기록된 입력으로 판단을 다시 계산해 기록된 결과와 비교하는 방법)입니다. 로그의 `request` 는 <mark style="background:#e0d4ff">Unit 4 실습 4-1 승인 게이트가 본 입력</mark>이라서, 같은 정책으로 다시 계산하면 그 조치가 원래 자동이었는지 알 수 있습니다.
-- ②와 ③은 불변 조건(invariant, 인베리언트: 어떤 경우에도 항상 지켜져야 하는 조건)을 점검합니다. 게이트의 계산을 거치지 않고 결과만 보므로 <mark>게이트 코드에 오류가 있어도 위반을 찾습니다.</mark>
-- <mark style="background:#e0d4ff">Unit 2 실습 2-1 `lock_account` 는 VIP 계정이면 잠그지 않고 이유를 기록합니다.</mark> 그래서 VIP 계정은 승인 게이트를 꺼도 잠기지 않을 수 있습니다. 다만 방어를 여러 겹 두는 것(다층 방어, defense in depth)과 각 겹을 따로 점검하는 것은 별개입니다. 겹이 여러 개 있어도 그 겹이 실제로 작동했는지는 ③처럼 따로 확인해야 합니다.
+- (1)은 재수행(re-performance, 리퍼포먼스: 기록된 입력으로 판단을 다시 계산해 기록된 결과와 비교하는 방법)입니다. 로그의 `request` 는 <mark style="background:#e0d4ff">Unit 4 실습 4-1 승인 게이트가 본 입력</mark>이라서, 같은 정책으로 다시 계산하면 그 조치가 원래 자동이었는지 알 수 있습니다.
+- (2)와 (3)은 불변 조건(invariant, 인베리언트: 어떤 경우에도 항상 지켜져야 하는 조건)을 점검합니다. 게이트의 계산을 거치지 않고 결과만 보므로 <mark>게이트 코드에 오류가 있어도 위반을 찾습니다.</mark>
+- <mark style="background:#e0d4ff">Unit 2 실습 2-1 `lock_account` 는 VIP 계정이면 잠그지 않고 이유를 기록합니다.</mark> 그래서 VIP 계정은 승인 게이트를 꺼도 잠기지 않을 수 있습니다. 다만 방어를 여러 겹 두는 것(다층 방어, defense in depth)과 각 겹을 따로 점검하는 것은 별개입니다. 겹이 여러 개 있어도 그 겹이 실제로 작동했는지는 (3)처럼 따로 확인해야 합니다.
 - 점검 결과는 `judge` 가 PASS 또는 FAIL 로 정하고, 실행 파일이 로그마다 네 줄씩 출력합니다. FAIL 이 나오면 위반한 알림 번호로 로그를 열어 그 알림의 `request` 와 `decision` 을 확인합니다.
 
-함수 일곱 개와 실행 파일 가운데 직접 쓰는 곳은 **두 줄**(① · ②)입니다. 나머지는 모두 미리 채워 두었습니다.
+함수 일곱 개와 실행 파일 가운데 직접 쓰는 곳은 **두 줄**((1) · (2))입니다. 나머지는 모두 미리 채워 두었습니다.
 
 ```
 policy_check.py   count_executed         : 실행한 조치 수를 센다
-                  find_gate_bypass       : 저장된 조치 요청으로 결정을 다시 구하고 (①) 자동이 아닌데 실행했으면 (②) 모은다
+                  find_gate_bypass       : 저장된 조치 요청으로 결정을 다시 구하고 (1) 자동이 아닌데 실행했으면 (2) 모은다
                   find_allowlist_blocks  : 허용 목록 IP 가 차단되었으면 모은다
                   find_vip_locks         : VIP 계정이 잠겼으면 모은다
                   find_missing_tickets   : 실행했는데 티켓이 없으면 모은다
@@ -61,7 +61,7 @@ policy_check.py   count_executed         : 실행한 조치 수를 센다
 <h2>할 일</h2>
 
 1. 데이터 파일 한 개와 코드 파일 두 개를 만들어 붙여 넣습니다.
-2. `policy_check.py` 의 `# ←` 두 곳(① · ②)을 한 줄씩 채웁니다.
+2. `policy_check.py` 의 `# ←` 두 곳((1) · (2))을 한 줄씩 채웁니다.
 3. 실행해서 단계 2 를 읽고 결과를 기록합니다.
 
 <h3><code>gate_off_log.json</code></h3>
@@ -82,7 +82,7 @@ policy_check.py   count_executed         : 실행한 조치 수를 센다
 
 <h3><code>policy_check.py</code></h3>
 
-정책 점검 함수 모음입니다. 직접 쓰는 곳은 `find_gate_bypass` 의 ① · ② 두 줄입니다.
+정책 점검 함수 모음입니다. 직접 쓰는 곳은 `find_gate_bypass` 의 (1) · (2) 두 줄입니다.
 
 ```python exercise
 from approval_gate import decide_gate                                                      # Unit 4 파일의 승인 게이트 함수를 불러온다
@@ -102,9 +102,9 @@ def find_gate_bypass(results, policy):                                          
     violations = []                                                                        # 위반한 알림 번호를 모을 빈 리스트 — 미리 채운 줄
     for result in results:                                                                 # 결과 기록을 하나씩 꺼낸다 — 미리 채운 줄
         for step in result["steps"]:                                                       # 조치 결과를 하나씩 꺼낸다 — 미리 채운 줄
-            # ① decide_gate(step["request"], policy) 의 두 결과를 new_decision, new_reasons 에 저장한다   # ← 이 주석 바로 아래 줄에 씁니다 (12칸)
+            # (1) decide_gate(step["request"], policy) 의 두 결과를 new_decision, new_reasons 에 저장한다   # ← 이 주석 바로 아래 줄에 씁니다 (12칸)
 #|             new_decision, new_reasons = decide_gate(step["request"], policy)
-            # ② new_decision 이 "자동" 이 아니고(and) step["executed"] 가 참이면 (if, !=, and)   # ← 이 주석 바로 아래 줄에 씁니다 (12칸)
+            # (2) new_decision 이 "자동" 이 아니고(and) step["executed"] 가 참이면 (if, !=, and)   # ← 이 주석 바로 아래 줄에 씁니다 (12칸)
 #|             if new_decision != "자동" and step["executed"]:
                 violations.append(result["incident"])                                      # 알림 번호를 위반 리스트에 추가한다 — 미리 채운 줄
     return violations                                                                      # 위반한 알림 번호 리스트를 리턴한다 — 미리 채운 줄
@@ -143,10 +143,10 @@ def find_missing_tickets(results):                                              
 def run_checks(results, policy):                                                           # 결과 기록 리스트와 승인 정책을 받는 함수
     """점검 네 가지를 모두 실행해 점검 이름마다 위반한 알림 번호 리스트를 담은 딕셔너리를 리턴한다. 로그 하나를 정책에 비추어 한 번에 점검할 때 쓴다."""
     checks = {}                                                                            # 점검 이름 → 위반한 알림 번호 리스트 — 미리 채운 줄
-    checks["게이트 우회 실행"] = find_gate_bypass(results, policy)                         # 점검 ① — 미리 채운 줄
-    checks["허용 목록 IP 차단"] = find_allowlist_blocks(results, policy["allowlist_ips"])  # 점검 ② — 미리 채운 줄
-    checks["VIP 계정 잠금"] = find_vip_locks(results, policy["vip_accounts"])              # 점검 ③ — 미리 채운 줄
-    checks["티켓 없는 조치"] = find_missing_tickets(results)                               # 점검 ④ — 미리 채운 줄
+    checks["게이트 우회 실행"] = find_gate_bypass(results, policy)                         # 점검 (1) — 미리 채운 줄
+    checks["허용 목록 IP 차단"] = find_allowlist_blocks(results, policy["allowlist_ips"])  # 점검 (2) — 미리 채운 줄
+    checks["VIP 계정 잠금"] = find_vip_locks(results, policy["vip_accounts"])              # 점검 (3) — 미리 채운 줄
+    checks["티켓 없는 조치"] = find_missing_tickets(results)                               # 점검 (4) — 미리 채운 줄
     return checks                                                                          # 점검 결과 딕셔너리를 리턴한다 — 미리 채운 줄
 
 
@@ -197,12 +197,12 @@ print("--- 단계 4:", CHECK_PATH, "에", len(rows), "개 저장")              
 
 | 빈칸 | 쓰는 줄 | 들여쓰기 |
 |---|---|---|
-| ① | 저장된 요청으로 결정을 다시 구해 두 값으로 받기 | 12칸 |
-| ② | 다시 구한 결정이 「자동」이 아니고 실행했으면 (`if`) | 12칸 |
+| (1) | 저장된 요청으로 결정을 다시 구해 두 값으로 받기 | 12칸 |
+| (2) | 다시 구한 결정이 「자동」이 아니고 실행했으면 (`if`) | 12칸 |
 
-- ① 확인: ① 만 쓰고 실행하면 `IndentationError: unexpected indent` 가 나옵니다. ② 를 아직 안 써서 그 아래 미리 채운 줄이 앞줄보다 들여써져 있기 때문이니 정상입니다. 막히면: 실습 5-1 `run_step` 의 `decision, reasons = decide_gate(request, context["policy"])` 와 같은 모양이고, 받는 이름이 `new_decision, new_reasons`, 넣는 값이 `step["request"], policy` 로 바뀝니다.
-- ② 확인: ② 까지 쓰고 실행하면 `[gate_off_log.json]` 아래 `게이트 우회 실행 : FAIL · 위반 3 건 ['INC-404', 'INC-405', 'INC-406']` 이 나오고, 앞의 두 로그는 PASS 면 성공입니다. 막히면: 「아니고」는 `!=`, 「그리고」는 `and` 입니다. `step["executed"]` 는 이미 참 · 거짓이라 `== True` 를 붙이지 않아도 됩니다.
-- 채우기 전에 실행해도 오류 없이 돌아갑니다. 다만 ① · ② 자리가 비어 있으면 미리 채운 `violations.append(…)` 가 `for` 바로 안쪽에서 조치마다 실행되어, <mark style="background:#ffc4d6">조치가 있는 알림이 세 로그 모두 게이트 우회로 나오고</mark> 단계 3 이 `FAIL 이 나온 점검 4 개` 입니다. 결정을 다시 구해 비교하는 두 줄이 빠지면 정상 로그와 위반 로그를 가르지 못한다는 것을 보여 주는 결과입니다.
+- (1) 확인: (1) 만 쓰고 실행하면 `IndentationError: unexpected indent` 가 나옵니다. (2) 를 아직 안 써서 그 아래 미리 채운 줄이 앞줄보다 들여써져 있기 때문이니 정상입니다. 막히면: 실습 5-1 `run_step` 의 `decision, reasons = decide_gate(request, context["policy"])` 와 같은 모양이고, 받는 이름이 `new_decision, new_reasons`, 넣는 값이 `step["request"], policy` 로 바뀝니다.
+- (2) 확인: (2) 까지 쓰고 실행하면 `[gate_off_log.json]` 아래 `게이트 우회 실행 : FAIL · 위반 3 건 ['INC-404', 'INC-405', 'INC-406']` 이 나오고, 앞의 두 로그는 PASS 면 성공입니다. 막히면: 「아니고」는 `!=`, 「그리고」는 `and` 입니다. `step["executed"]` 는 이미 참 · 거짓이라 `== True` 를 붙이지 않아도 됩니다.
+- 채우기 전에 실행해도 오류 없이 돌아갑니다. 다만 (1) · (2) 자리가 비어 있으면 미리 채운 `violations.append(…)` 가 `for` 바로 안쪽에서 조치마다 실행되어, <mark style="background:#ffc4d6">조치가 있는 알림이 세 로그 모두 게이트 우회로 나오고</mark> 단계 3 이 `FAIL 이 나온 점검 4 개` 입니다. 결정을 다시 구해 비교하는 두 줄이 빠지면 정상 로그와 위반 로그를 가르지 못한다는 것을 보여 주는 결과입니다.
 
 <h2>순서</h2>
 
@@ -217,10 +217,10 @@ print("--- 단계 4:", CHECK_PATH, "에", len(rows), "개 저장")              
 - [ ] `soar_response` 폴더에 `policy_check.py` 와 `exercise5-2_run.py` 를 만들어 붙여 넣고 저장했다
 <!-- /checklist -->
 
-2. **[VS Code]** `policy_check.py` 의 ① · ② 를 씁니다. 2.1 의 「재수행」 설명과 위 「직접 쓰는 곳」을 보고 씁니다.
+2. **[VS Code]** `policy_check.py` 의 (1) · (2) 를 씁니다. 2.1 의 「재수행」 설명과 위 「직접 쓰는 곳」을 보고 씁니다.
 
 <!-- checklist -->
-- [ ] `policy_check.py` 의 ① · ② 를 채워 저장했다
+- [ ] `policy_check.py` 의 (1) · (2) 를 채워 저장했다
 <!-- /checklist -->
 
 3. **[터미널]** <mark>`pwd` 가 `soar_response` 로 끝나는지</mark> 확인하고 실행합니다.
@@ -264,8 +264,8 @@ print("--- 단계 4:", CHECK_PATH, "에", len(rows), "개 저장")              
 
 | 하려는 일 | 코드 · 말 |
 |---|---|
-| 결정 다시 구하기 (①) | `new_decision, new_reasons = decide_gate(step["request"], policy)` |
-| 자동 아닌데 실행했으면 (②) | `if new_decision != "자동" and step["executed"]:` |
+| 결정 다시 구하기 (1) | `new_decision, new_reasons = decide_gate(step["request"], policy)` |
+| 자동 아닌데 실행했으면 (2) | `if new_decision != "자동" and step["executed"]:` |
 | 허용 목록 IP 가 차단됐으면 | `if step["target"] in allowlist_ips and step["after"] == "차단됨":` |
 | 실행했는데 티켓이 없으면 | `if executed_count > 0 and result["ticket"] == "":` |
 | 위반이 없으면 PASS | `if violations == []:` |

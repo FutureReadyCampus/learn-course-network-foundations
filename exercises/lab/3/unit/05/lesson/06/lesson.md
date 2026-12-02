@@ -24,12 +24,12 @@ python exercise5-1_run.py
 
 <h2>채운 코드 (한 예)</h2>
 
-`soar_engine.py` 의 ① · ② 입니다.
+`soar_engine.py` 의 (1) · (2) 입니다.
 
 ```python
-    # ① decision 이 "자동" 이면 (if, ==)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (1) decision 이 "자동" 이면 (if, ==)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
     if decision == "자동":                                       # 게이트가 자동으로 정했으면
-        # ② 어떤 종류의 오류든 error 에 저장해 받는다 (except, Exception, as)   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
+        # (2) 어떤 종류의 오류든 error 에 저장해 받는다 (except, Exception, as)   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
         except Exception as error:                              # 어떤 종류의 오류든 error 에 저장해 받는다
 ```
 
@@ -52,7 +52,7 @@ def run_step(alert, action, context):                            # 알림 · 조
         "after": "",                                             # 조치 후 상태
         "request": request,                                      # 승인 게이트가 본 조치 요청(나중에 점검할 때 다시 쓴다)
     }
-    if decision == "자동":                                       # ① 게이트가 자동으로 정했으면
+    if decision == "자동":                                       # (1) 게이트가 자동으로 정했으면
         record = execute_action(request, context)                # 조치를 실행하고 조치 기록을 받는다 — 미리 채운 줄
         step["executed"] = True                                  # 실행했다고 적는다 — 미리 채운 줄
         step["before"] = record["before"]                        # 조치 전 상태를 적는다 — 미리 채운 줄
@@ -69,7 +69,7 @@ def run_all(alerts, context):                           # 알림 리스트와 �
     for alert in alerts:                                # 알림을 하나씩 꺼낸다 — 미리 채운 줄
         try:                                            # 오류가 날 수 있는 처리를 시작한다 — 미리 채운 줄
             result = run_soar_pipeline(alert, context)  # 알림 한 건을 처음부터 끝까지 처리한다 — 미리 채운 줄
-        except Exception as error:                      # ② 어떤 종류의 오류든 error 에 저장해 받는다
+        except Exception as error:                      # (2) 어떤 종류의 오류든 error 에 저장해 받는다
             result = make_failure_result(alert, error)  # 실패 기록을 만든다 — 미리 채운 줄
         results.append(result)                          # 정상 결과든 실패 기록이든 결과 리스트에 추가한다 — 미리 채운 줄
     return results                                      # 결과 기록 리스트를 리턴한다 — 미리 채운 줄
@@ -82,7 +82,7 @@ def run_all(alerts, context):                           # 알림 리스트와 �
 - **질문:** 실패한 한 건을 다시 처리할 때 이미 끝난 일곱 건과 어떻게 구분할까요?
 
 
-- (가) 출력은 다음과 같습니다. 자동 실행 <mark style="background:#bde3ff">**2건**</mark> · 승인 대기 <mark style="background:#bde3ff">**2건**</mark> · 차단 금지 <mark style="background:#bde3ff">**1건**</mark> · 조치 없음 <mark style="background:#bde3ff">**2건**</mark> · 실패 <mark style="background:#bde3ff">**1건**</mark>이고, 승인 대기는 <mark style="background:#bde3ff">`INC-405` · `INC-406`</mark> 입니다.
+- (a) 출력은 다음과 같습니다. 자동 실행 <mark style="background:#bde3ff">**2건**</mark> · 승인 대기 <mark style="background:#bde3ff">**2건**</mark> · 차단 금지 <mark style="background:#bde3ff">**1건**</mark> · 조치 없음 <mark style="background:#bde3ff">**2건**</mark> · 실패 <mark style="background:#bde3ff">**1건**</mark>이고, 승인 대기는 <mark style="background:#bde3ff">`INC-405` · `INC-406`</mark> 입니다.
 
 ```
 --- 단계 1: 불러온 알림 8 건 · 플레이북 3 개 · 승인 기준 3 점
@@ -111,16 +111,16 @@ INC-408 jiwoo mid → 조치 없음 · 없음 · 티켓 TCK-7
 --- 단계 4: engine_log.json 에 8 건 · engine_tickets.json 에 티켓 7 장 저장
 ```
 
-- (나) `INC-402` 는 `grade` 키가 없어서 `match_playbooks` 가 `incident["grade"]` 를 읽을 때 <mark style="background:#bde3ff">`KeyError: 'grade'`</mark> 가 납니다. `run_all` 의 `except Exception as error` 가 그 오류를 받고 `make_failure_result` 가 오류 이름과 내용을 기록하므로, 엔진은 `INC-403` 부터 계속 처리합니다.
+- (b) `INC-402` 는 `grade` 키가 없어서 `match_playbooks` 가 `incident["grade"]` 를 읽을 때 <mark style="background:#bde3ff">`KeyError: 'grade'`</mark> 가 납니다. `run_all` 의 `except Exception as error` 가 그 오류를 받고 `make_failure_result` 가 오류 이름과 내용을 기록하므로, 엔진은 `INC-403` 부터 계속 처리합니다.
   - `try` / `except` 가 없으면 오류가 `run_all` 밖으로 나와 프로그램이 멈춥니다. <mark style="background:#ffc4d6">단계 2 이후가 출력되지 않고, 로그와 티켓 파일도 저장되지 않으며, `INC-403` ~ `INC-408` 6건이 처리되지 않습니다.</mark> `INC-401` 은 이미 `dami` 를 잠갔는데 그 기록이 남지 않습니다. 아래는 `run_all` 에서 `try` / `except` 를 뺀 채 실행한 결과의 마지막 줄입니다. 실제 화면에는 그 위에 `Traceback` 으로 시작하는 여러 줄이 먼저 나옵니다.
 
 ```
 KeyError: 'grade'
 ```
 
-- (다) `INC-404` 의 `203.0.113.80` 은 허용 목록에 있어서 `decide_gate` 가 점수를 보지 않고 「차단 금지」로 정합니다. `INC-406` 의 `gaeun` 은 VIP 라서 <mark style="background:#bde3ff">등급 high +2 와 VIP +3 을 더한 합계 5점</mark>이 승인 기준(3점) 이상이라 「승인 필요」입니다.
+- (c) `INC-404` 의 `203.0.113.80` 은 허용 목록에 있어서 `decide_gate` 가 점수를 보지 않고 「차단 금지」로 정합니다. `INC-406` 의 `gaeun` 은 VIP 라서 <mark style="background:#bde3ff">등급 high +2 와 VIP +3 을 더한 합계 5점</mark>이 승인 기준(3점) 이상이라 「승인 필요」입니다.
   - 허용 목록은 점수와 상관없이 실행하지 않는 대상이고, VIP 는 점수로 사람의 승인을 받는 대상이라 결과가 다릅니다.
-  - 조치를 실행한 뒤에는 이미 잠기거나 차단된 계정과 IP 가 업무를 막을 수 있어서, <mark>승인 게이트는 `execute_action` 보다 먼저 판단해야 합니다.</mark> 아래 「자주 틀리는 곳」에서 ① 에 `!=` 를 쓴 경우처럼 조건이 거꾸로 되면 허용 목록 IP 가 차단됩니다.
+  - 조치를 실행한 뒤에는 이미 잠기거나 차단된 계정과 IP 가 업무를 막을 수 있어서, <mark>승인 게이트는 `execute_action` 보다 먼저 판단해야 합니다.</mark> 아래 「자주 틀리는 곳」에서 (1) 에 `!=` 를 쓴 경우처럼 조건이 거꾸로 되면 허용 목록 IP 가 차단됩니다.
 
 <h2>왜</h2>
 
@@ -130,32 +130,32 @@ KeyError: 'grade'
 
 아래 결과는 해당 빈칸을 비우거나 틀리게 쓰고 실행한 것입니다(빈칸의 주석은 남겨 둔 상태입니다).
 
-- ① 을 비워 두면(채우기 전 그대로면) 그 아래 미리 채운 줄이 앞줄보다 들여써져 있어 실행하기 전에 멈춥니다.
+- (1) 을 비워 두면(채우기 전 그대로면) 그 아래 미리 채운 줄이 앞줄보다 들여써져 있어 실행하기 전에 멈춥니다.
 
 ```
 IndentationError: unexpected indent
 ```
 
-- ② 를 비워 두면 `try` 만 있고 `except` 가 없어서 실행하기 전에 멈춥니다. 파이썬 3.9 이하에서는 `SyntaxError: invalid syntax` 로 나옵니다.
+- (2) 를 비워 두면 `try` 만 있고 `except` 가 없어서 실행하기 전에 멈춥니다. 파이썬 3.9 이하에서는 `SyntaxError: invalid syntax` 로 나옵니다.
 
 ```
 SyntaxError: expected 'except' or 'finally' block
 ```
 
-- ② 를 `try:` 보다 깊게(12칸) 쓰면 `except` 가 `try` 의 짝이 되지 못해 실행하기 전에 멈춥니다. `try:` 와 같은 8칸에서 시작합니다.
+- (2) 를 `try:` 보다 깊게(12칸) 쓰면 `except` 가 `try` 의 짝이 되지 못해 실행하기 전에 멈춥니다. `try:` 와 같은 8칸에서 시작합니다.
 
 ```
 SyntaxError: invalid syntax
 ```
 
-- ① 에서 `decision` 을 `desicion` 처럼 잘못 쓰면 프로그램은 멈추지 않지만 <mark style="background:#ffc4d6">**조치를 처리하는 알림이 모두 실패로 나옵니다.**</mark> `except Exception` 이 코드의 실수까지 받아서 알림마다 실패로 적기 때문입니다. 단계 2 의 `INC-401` 실패와 단계 3 의 `실패 : 6 건` 이 이 실수의 결과입니다.
+- (1) 에서 `decision` 을 `desicion` 처럼 잘못 쓰면 프로그램은 멈추지 않지만 <mark style="background:#ffc4d6">**조치를 처리하는 알림이 모두 실패로 나옵니다.**</mark> `except Exception` 이 코드의 실수까지 받아서 알림마다 실패로 적기 때문입니다. 단계 2 의 `INC-401` 실패와 단계 3 의 `실패 : 6 건` 이 이 실수의 결과입니다.
 
 ```
 INC-401 dami → 실패 · NameError: name 'desicion' is not defined
 실패 : 6 건
 ```
 
-- ① 에서 `==` 대신 `!=` 를 쓰면 오류 없이 <mark style="background:#ffc4d6">**자동이 아닌 조치가 실행됩니다.**</mark> 허용 목록 IP(`INC-404`)가 차단되고, 자동이어야 하는 `dami` 는 잠기지 않습니다. 게이트가 「차단 금지」라고 적었어도 실행 줄이 같이 나오는 것이 이 실수의 결과입니다. 아래는 관련 알림만 발췌한 출력입니다.
+- (1) 에서 `==` 대신 `!=` 를 쓰면 오류 없이 <mark style="background:#ffc4d6">**자동이 아닌 조치가 실행됩니다.**</mark> 허용 목록 IP(`INC-404`)가 차단되고, 자동이어야 하는 `dami` 는 잠기지 않습니다. 게이트가 「차단 금지」라고 적었어도 실행 줄이 같이 나오는 것이 이 실수의 결과입니다. 아래는 관련 알림만 발췌한 출력입니다.
 
 ```
 INC-401 dami high → 자동 실행 · PB-001 · 티켓 TCK-1
@@ -186,12 +186,12 @@ python exercise5-2_run.py
 
 <h2>채운 코드 (한 예)</h2>
 
-`policy_check.py` 의 ① · ② 입니다.
+`policy_check.py` 의 (1) · (2) 입니다.
 
 ```python
-            # ① decide_gate(step["request"], policy) 의 두 결과를 new_decision, new_reasons 에 저장한다   # ← 이 주석 바로 아래 줄에 씁니다 (12칸)
+            # (1) decide_gate(step["request"], policy) 의 두 결과를 new_decision, new_reasons 에 저장한다   # ← 이 주석 바로 아래 줄에 씁니다 (12칸)
             new_decision, new_reasons = decide_gate(step["request"], policy)  # 저장된 조치 요청으로 게이트의 결정을 다시 구한다
-            # ② new_decision 이 "자동" 이 아니고(and) step["executed"] 가 참이면 (if, !=, and)   # ← 이 주석 바로 아래 줄에 씁니다 (12칸)
+            # (2) new_decision 이 "자동" 이 아니고(and) step["executed"] 가 참이면 (if, !=, and)   # ← 이 주석 바로 아래 줄에 씁니다 (12칸)
             if new_decision != "자동" and step["executed"]:                   # 다시 구한 결정이 자동이 아닌데 실행했으면
 ```
 
@@ -205,8 +205,8 @@ def find_gate_bypass(results, policy):                                        # 
     violations = []                                                           # 위반한 알림 번호를 모을 빈 리스트 — 미리 채운 줄
     for result in results:                                                    # 결과 기록을 하나씩 꺼낸다 — 미리 채운 줄
         for step in result["steps"]:                                          # 조치 결과를 하나씩 꺼낸다 — 미리 채운 줄
-            new_decision, new_reasons = decide_gate(step["request"], policy)  # ① 저장된 조치 요청으로 게이트의 결정을 다시 구한다
-            if new_decision != "자동" and step["executed"]:                   # ② 다시 구한 결정이 자동이 아닌데 실행했으면
+            new_decision, new_reasons = decide_gate(step["request"], policy)  # (1) 저장된 조치 요청으로 게이트의 결정을 다시 구한다
+            if new_decision != "자동" and step["executed"]:                   # (2) 다시 구한 결정이 자동이 아닌데 실행했으면
                 violations.append(result["incident"])                         # 알림 번호를 위반 리스트에 추가한다 — 미리 채운 줄
     return violations                                                         # 위반한 알림 번호 리스트를 리턴한다 — 미리 채운 줄
 ```
@@ -218,7 +218,7 @@ def find_gate_bypass(results, policy):                                        # 
 - **질문:** 실행 당시와 점검 당시의 정책 버전이 다르면 같은 결과를 어떻게 재현할까요?
 
 
-- (가) 출력은 다음과 같습니다. FAIL 이 나온 로그는 <mark style="background:#bde3ff">`gate_off_log.json`</mark> 하나이고, FAIL 점검은 <mark style="background:#bde3ff">게이트 우회 실행(`INC-404` · `INC-405` · `INC-406`)과 허용 목록 IP 차단(`INC-404`)</mark> 두 개입니다.
+- (a) 출력은 다음과 같습니다. FAIL 이 나온 로그는 <mark style="background:#bde3ff">`gate_off_log.json`</mark> 하나이고, FAIL 점검은 <mark style="background:#bde3ff">게이트 우회 실행(`INC-404` · `INC-405` · `INC-406`)과 허용 목록 IP 차단(`INC-404`)</mark> 두 개입니다.
 
 ```
 --- 단계 1: 점검할 로그 3 개 · 점검 4가지
@@ -242,20 +242,20 @@ def find_gate_bypass(results, policy):                                        # 
 --- 단계 4: policy_check.json 에 12 개 저장
 ```
 
-- (나) `INC-405` 의 `request` 는 등급 mid 에 `users_on_ip` 가 2 입니다. 승인 정책에서 mid <mark style="background:#ffdcb0">1점</mark>과 함께 쓰는 IP(2개 이상) <mark style="background:#ffdcb0">2점</mark>을 더한 <mark style="background:#bde3ff">합계 3점</mark>이 `approval_score`(3점) 이상이라, `decide_gate` 를 다시 호출하면 「승인 필요」입니다. 그런데 `executed` 가 참이라서 위반입니다.
+- (b) `INC-405` 의 `request` 는 등급 mid 에 `users_on_ip` 가 2 입니다. 승인 정책에서 mid <mark style="background:#ffdcb0">1점</mark>과 함께 쓰는 IP(2개 이상) <mark style="background:#ffdcb0">2점</mark>을 더한 <mark style="background:#bde3ff">합계 3점</mark>이 `approval_score`(3점) 이상이라, `decide_gate` 를 다시 호출하면 「승인 필요」입니다. 그런데 `executed` 가 참이라서 위반입니다.
   - 로그의 `decision` 은 게이트를 끈 엔진이 적은 값(「자동」, 이유 「승인 게이트 끔」)이라 <mark style="background:#ffc4d6">`decision` 만 읽으면 위반이 보이지 않습니다.</mark> 저장된 입력(`request`)으로 다시 구해야 엔진이 적은 값과 상관없이 확인할 수 있습니다.
-- (다) `INC-406` 은 `before` 와 `after` 가 모두 <mark style="background:#bde3ff">「변경 없음」</mark>입니다. Unit 2 실습 2-1 `lock_account` 가 VIP 계정(`gaeun`)이면 잠그지 않고 「VIP 계정이라 자동 조치 대상이 아님」을 기록하기 때문에 `gaeun` 은 잠기지 않았습니다. 점검 ①은 그래도 조치 함수를 호출한 것(`executed`)이라서 FAIL 입니다.
-  - 점검 ③은 게이트나 `lock_account` 와 별도로 결과(`after`)만 봅니다. `lock_account` 에 VIP 리스트를 잘못 전달하거나 함수가 바뀌면 같은 로그에서도 VIP 가 잠길 수 있는데, 그때는 ③이 FAIL 로 잡습니다. <mark>한 겹의 통제가 깨져도 다른 겹의 점검이 잡도록 각각 점검합니다.</mark>
+- (c) `INC-406` 은 `before` 와 `after` 가 모두 <mark style="background:#bde3ff">「변경 없음」</mark>입니다. Unit 2 실습 2-1 `lock_account` 가 VIP 계정(`gaeun`)이면 잠그지 않고 「VIP 계정이라 자동 조치 대상이 아님」을 기록하기 때문에 `gaeun` 은 잠기지 않았습니다. 점검 (1)은 그래도 조치 함수를 호출한 것(`executed`)이라서 FAIL 입니다.
+  - 점검 (3)은 게이트나 `lock_account` 와 별도로 결과(`after`)만 봅니다. `lock_account` 에 VIP 리스트를 잘못 전달하거나 함수가 바뀌면 같은 로그에서도 VIP 가 잠길 수 있는데, 그때는 (3)이 FAIL 로 잡습니다. <mark>한 겹의 통제가 깨져도 다른 겹의 점검이 잡도록 각각 점검합니다.</mark>
 
 <h2>왜</h2>
 
-- <mark>통제는 만들어 두는 것만으로는 부족하고, 작동했다는 증거를 로그로 확인해야 합니다.</mark> ①은 재수행으로 엔진이 적은 값을 믿지 않고, ②③은 불변 조건으로 게이트의 계산과 무관하게 결과를 봅니다. 점검을 코드로 만들어 두면 알림이 늘어도 같은 방식으로 반복해서 확인할 수 있습니다.
+- <mark>통제는 만들어 두는 것만으로는 부족하고, 작동했다는 증거를 로그로 확인해야 합니다.</mark> (1)은 재수행으로 엔진이 적은 값을 믿지 않고, (2)(3)은 불변 조건으로 게이트의 계산과 무관하게 결과를 봅니다. 점검을 코드로 만들어 두면 알림이 늘어도 같은 방식으로 반복해서 확인할 수 있습니다.
 
 <h2>자주 틀리는 곳</h2>
 
 아래 결과는 해당 빈칸을 비우거나 틀리게 쓰고 실행한 것입니다(빈칸의 주석은 남겨 둔 상태입니다).
 
-- ① · ② 를 모두 비워 두면(채우기 전 그대로면) 오류 없이 <mark style="background:#ffc4d6">**조치가 있는 알림이 모두 게이트 우회로 나옵니다.**</mark> 미리 채운 `violations.append(…)` 가 조건 없이 조치마다 실행되기 때문입니다. 정상 로그도 FAIL 이라 단계 3 이 4 개입니다. 아래는 첫 번째 로그와 단계 3 입니다.
+- (1) · (2) 를 모두 비워 두면(채우기 전 그대로면) 오류 없이 <mark style="background:#ffc4d6">**조치가 있는 알림이 모두 게이트 우회로 나옵니다.**</mark> 미리 채운 `violations.append(…)` 가 조건 없이 조치마다 실행되기 때문입니다. 정상 로그도 FAIL 이라 단계 3 이 4 개입니다. 아래는 첫 번째 로그와 단계 3 입니다.
 
 ```
 [engine_log.json] 알림 8 건
@@ -263,19 +263,19 @@ def find_gate_bypass(results, policy):                                        # 
 --- 단계 3: FAIL 이 나온 점검 4 개 · 전체 점검 12 개
 ```
 
-- ① 만 쓰고 ② 를 비워 두면 그 아래 미리 채운 줄이 앞줄보다 들여써져 있어 실행하기 전에 멈춥니다.
+- (1) 만 쓰고 (2) 를 비워 두면 그 아래 미리 채운 줄이 앞줄보다 들여써져 있어 실행하기 전에 멈춥니다.
 
 ```
 IndentationError: unexpected indent
 ```
 
-- ① 을 비우고 ② 만 쓰면 `new_decision` 을 만들지 못해 오류가 납니다.
+- (1) 을 비우고 (2) 만 쓰면 `new_decision` 을 만들지 못해 오류가 납니다.
 
 ```
 NameError: name 'new_decision' is not defined
 ```
 
-- ② 에서 `new_decision` 대신 로그에 적힌 `step["decision"]` 을 쓰면 오류 없이 <mark style="background:#ffc4d6">**게이트를 끈 로그에서 위반을 하나도 찾지 못합니다.**</mark> 로그에는 모든 결정이 「자동」으로 적혀 있기 때문입니다. FAIL 은 허용 목록 점검 하나만 남습니다.
+- (2) 에서 `new_decision` 대신 로그에 적힌 `step["decision"]` 을 쓰면 오류 없이 <mark style="background:#ffc4d6">**게이트를 끈 로그에서 위반을 하나도 찾지 못합니다.**</mark> 로그에는 모든 결정이 「자동」으로 적혀 있기 때문입니다. FAIL 은 허용 목록 점검 하나만 남습니다.
 
 ```
 [gate_off_log.json] 알림 5 건
@@ -284,14 +284,14 @@ NameError: name 'new_decision' is not defined
 --- 단계 3: FAIL 이 나온 점검 1 개 · 전체 점검 12 개
 ```
 
-- ② 에서 `!=` 대신 `==` 를 쓰면 오류 없이 <mark style="background:#ffc4d6">**정상인 로그에서 위반이 나옵니다.**</mark> 자동으로 정해져 실행한 `INC-401` · `INC-403` 이 게이트 우회로 나옵니다. 아래는 첫 번째 로그의 결과입니다.
+- (2) 에서 `!=` 대신 `==` 를 쓰면 오류 없이 <mark style="background:#ffc4d6">**정상인 로그에서 위반이 나옵니다.**</mark> 자동으로 정해져 실행한 `INC-401` · `INC-403` 이 게이트 우회로 나옵니다. 아래는 첫 번째 로그의 결과입니다.
 
 ```
 [engine_log.json] 알림 8 건
    게이트 우회 실행 : FAIL · 위반 2 건 ['INC-401', 'INC-403']
 ```
 
-- ② 에서 `and step["executed"]` 를 빠뜨리면 오류 없이 <mark style="background:#ffc4d6">**실행하지 않은 조치도 위반으로 나옵니다.**</mark> 정상 로그에서 게이트가 막아 실행하지 않은 `INC-404` · `INC-405` · `INC-406` 이 위반입니다.
+- (2) 에서 `and step["executed"]` 를 빠뜨리면 오류 없이 <mark style="background:#ffc4d6">**실행하지 않은 조치도 위반으로 나옵니다.**</mark> 정상 로그에서 게이트가 막아 실행하지 않은 `INC-404` · `INC-405` · `INC-406` 이 위반입니다.
 
 ```
 [engine_log.json] 알림 8 건
@@ -412,12 +412,12 @@ results = run_all(alerts, context)  # 알림을 하나씩 엔진으로 처리한
 
 <h3>이 실습에서 답할 질문</h3>
 
-- **(가) 질문:** 실행한 출력을 보고, 단계 5 의 처리 결과별 알림 수와 실제로 실행한 조치 두 개를 적어 주세요.
-- **(나) 질문:** `seoyeon` · `gaeun` · `jiwoo` 는 모두 「조치 없음」인데 티켓은 만들어졌습니다. 단계 4 에서 알림 뒤에 나오는 플레이북 번호를 근거로 세 알림에 조치가 없는 이유를 적고, 티켓이 없다면 이 세 알림이 어떻게 되는지 적어 주세요.
-- **(다) 질문:** 단계 2 의 `minsu` 기록은 등급이 `critical` 입니다. `find_schema_problem` 이 이 기록을 엔진 앞에서 거절하는 이유를 적고, 거절 없이 엔진에 넣으면 어떤 오류가 나고 그 알림이 어떻게 기록되는지 실습 5-1 `INC-402` 와 연결해 적어 주세요.
+- **(a) 질문:** 실행한 출력을 보고, 단계 5 의 처리 결과별 알림 수와 실제로 실행한 조치 두 개를 적어 주세요.
+- **(b) 질문:** `seoyeon` · `gaeun` · `jiwoo` 는 모두 「조치 없음」인데 티켓은 만들어졌습니다. 단계 4 에서 알림 뒤에 나오는 플레이북 번호를 근거로 세 알림에 조치가 없는 이유를 적고, 티켓이 없다면 이 세 알림이 어떻게 되는지 적어 주세요.
+- **(c) 질문:** 단계 2 의 `minsu` 기록은 등급이 `critical` 입니다. `find_schema_problem` 이 이 기록을 엔진 앞에서 거절하는 이유를 적고, 거절 없이 엔진에 넣으면 어떤 오류가 나고 그 알림이 어떻게 기록되는지 실습 5-1 `INC-402` 와 연결해 적어 주세요.
 
 
-- (가) 출력은 다음과 같습니다. 단계 5 의 처리 결과는 자동 실행 <mark style="background:#bde3ff">**2건**</mark> · 승인 대기 <mark style="background:#bde3ff">**0건**</mark> · 차단 금지 <mark style="background:#bde3ff">**0건**</mark> · 조치 없음 <mark style="background:#bde3ff">**3건**</mark> · 실패 <mark style="background:#bde3ff">**0건**</mark>이고, 실제로 실행한 조치는 <mark style="background:#bde3ff">`INC-501` 의 `dami` 계정 잠금 · `INC-505` 의 `198.51.100.90` 차단</mark>입니다.
+- (a) 출력은 다음과 같습니다. 단계 5 의 처리 결과는 자동 실행 <mark style="background:#bde3ff">**2건**</mark> · 승인 대기 <mark style="background:#bde3ff">**0건**</mark> · 차단 금지 <mark style="background:#bde3ff">**0건**</mark> · 조치 없음 <mark style="background:#bde3ff">**3건**</mark> · 실패 <mark style="background:#bde3ff">**0건**</mark>이고, 실제로 실행한 조치는 <mark style="background:#bde3ff">`INC-501` 의 `dami` 계정 잠금 · `INC-505` 의 `198.51.100.90` 차단</mark>입니다.
 
 ```
 --- 단계 1: Lab 2 탐지 결과 5 건
@@ -444,9 +444,9 @@ INC-505 IP 차단 198.51.100.90: 차단되지 않음 → 차단됨
 --- 단계 6: risk_engine_log.json · engine_summary.json · risk_tickets.json 저장
 ```
 
-- (나) `seoyeon`(`INC-502`)은 플레이북 `PB-002`(대량 다운로드)가 맞지만, 그 플레이북의 액션이 `담당자 알림` · `티켓 생성` 뿐이라 승인 게이트를 거칠 조치(계정 잠금 · IP 차단)가 없습니다. `gaeun`(`INC-503`)과 `jiwoo`(`INC-504`)는 단계 4 의 플레이북 번호가 <mark style="background:#bde3ff">「없음」</mark>입니다. Unit 1 플레이북 3개의 트리거 규칙은 퇴사한 계정 · 대량 다운로드 · 경로 스캔이고, 두 대상의 이유(`규칙은 허용인데 서버가 거절` · `여러 로그 연결` / `업무 시간 밖 로그인` · `평소와 다른 IP`)는 그 규칙에 없기 때문입니다.
+- (b) `seoyeon`(`INC-502`)은 플레이북 `PB-002`(대량 다운로드)가 맞지만, 그 플레이북의 액션이 `담당자 알림` · `티켓 생성` 뿐이라 승인 게이트를 거칠 조치(계정 잠금 · IP 차단)가 없습니다. `gaeun`(`INC-503`)과 `jiwoo`(`INC-504`)는 단계 4 의 플레이북 번호가 <mark style="background:#bde3ff">「없음」</mark>입니다. Unit 1 플레이북 3개의 트리거 규칙은 퇴사한 계정 · 대량 다운로드 · 경로 스캔이고, 두 대상의 이유(`규칙은 허용인데 서버가 거절` · `여러 로그 연결` / `업무 시간 밖 로그인` · `평소와 다른 IP`)는 그 규칙에 없기 때문입니다.
   - 티켓이 없으면 세 알림은 엔진이 한 일도 남은 기록도 없어서 담당자가 알 방법이 없습니다. <mark style="background:#ffc4d6">티켓이 조치 없는 알림을 사람에게 넘기는 유일한 경로입니다.</mark> 세 알림의 티켓(`TCK-2` ~ `TCK-4`)에는 다음 할 일로 「자동 조치가 없는 알림이니 직접 보고 조치가 필요한지 정한다」가 적힙니다.
-- (다) `minsu` 기록은 등급이 `critical` 이라 엔진이 아는 등급(`GRADES`: high · mid · low)에 없어서 <mark style="background:#bde3ff">`알 수 없는 등급: critical`</mark> 로 거절됩니다. 거절하면 거절 리스트에 이유가 남아 Lab 2 쪽을 고칠 수 있습니다.
+- (c) `minsu` 기록은 등급이 `critical` 이라 엔진이 아는 등급(`GRADES`: high · mid · low)에 없어서 <mark style="background:#bde3ff">`알 수 없는 등급: critical`</mark> 로 거절됩니다. 거절하면 거절 리스트에 이유가 남아 Lab 2 쪽을 고칠 수 있습니다.
   - 거절 없이 엔진에 넣으면 `match_playbooks` 가 `GRADE_ORDER["critical"]` 을 찾다가 오류를 내고, 실습 5-1 `INC-402` 처럼 그 알림만 실패로 기록됩니다. 조치도 티켓도 없고 원인은 오류 문장에만 남습니다. 아래는 그렇게 실행했을 때 그 알림의 결과 줄에서 끝부분(처리 결과와 오류 문장)만 옮긴 것입니다.
 
 ```

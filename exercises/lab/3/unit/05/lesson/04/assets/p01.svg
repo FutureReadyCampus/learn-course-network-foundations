@@ -17,10 +17,10 @@
 <text x="275" y="62" font-size="15" fill="#666660" text-anchor="start">프로그램</text>
 <rect x="275" y="74" width="190" height="188" rx="8" fill="#e6eefb" stroke="#2f6fd0" stroke-width="1.5"/>
 <text x="287" y="131.4" font-size="16" fill="#292929" text-anchor="start" font-weight="bold">policy_check.py</text>
-<text x="287" y="152.9" font-size="15" fill="#292929" text-anchor="start">① 게이트 우회 실행</text>
-<text x="287" y="173.9" font-size="15" fill="#292929" text-anchor="start">② 허용 목록 IP 차단</text>
-<text x="287" y="194.9" font-size="15" fill="#292929" text-anchor="start">③ VIP 계정 잠금</text>
-<text x="287" y="215.9" font-size="15" fill="#292929" text-anchor="start">④ 티켓 없는 조치</text>
+<text x="287" y="152.9" font-size="15" fill="#292929" text-anchor="start">(1) 게이트 우회 실행</text>
+<text x="287" y="173.9" font-size="15" fill="#292929" text-anchor="start">(2) 허용 목록 IP 차단</text>
+<text x="287" y="194.9" font-size="15" fill="#292929" text-anchor="start">(3) VIP 계정 잠금</text>
+<text x="287" y="215.9" font-size="15" fill="#292929" text-anchor="start">(4) 티켓 없는 조치</text>
 <line x1="252" y1="102" x2="272" y2="102" stroke="#666660" stroke-width="2" marker-end="url(#a-p01)"/>
 <line x1="252" y1="168" x2="272" y2="168" stroke="#666660" stroke-width="2" marker-end="url(#a-p01)"/>
 <line x1="252" y1="234" x2="272" y2="234" stroke="#666660" stroke-width="2" marker-end="url(#a-p01)"/>

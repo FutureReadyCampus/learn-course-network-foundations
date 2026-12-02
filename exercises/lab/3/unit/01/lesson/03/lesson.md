@@ -23,18 +23,18 @@ source:
 
 ## 2.1 이번에 쓰는 파일과 프로그램이 처리하는 순서
 
-실습 1-1에서는 사람이 `system_state.json` 을 열어 값을 직접 고쳤습니다. 실습 1-2에서는 <mark>같은 일을 프로그램이 합니다.</mark> `incident.py` 는 완성본을 그대로 붙여 넣고, `playbook_runner.py` 에서는 승인을 확인하는 두 줄(① · ②)만 직접 씁니다. 나머지 줄은 미리 채워 두었습니다.
+실습 1-1에서는 사람이 `system_state.json` 을 열어 값을 직접 고쳤습니다. 실습 1-2에서는 <mark>같은 일을 프로그램이 합니다.</mark> `incident.py` 는 완성본을 그대로 붙여 넣고, `playbook_runner.py` 에서는 승인을 확인하는 두 줄((1) · (2))만 직접 씁니다. 나머지 줄은 미리 채워 두었습니다.
 
 **가. 오늘 쓰는 파일 네 개**
 
 | 파일 | 들어 있는 것 | 오늘 |
 |---|---|---|
 | `incident.py` | 상태 바꾸기 · 플레이북 찾기 · 액션 실행 · 감사 기록 만들기 함수 | 완성본을 붙여 넣는다 |
-| `playbook_runner.py` | `run_playbook`(한 건에 플레이북 실행) · `process_incidents`(5건을 하나씩 처리) | **`run_playbook` 의 두 줄(① · ②)을 직접 쓴다** |
+| `playbook_runner.py` | `run_playbook`(한 건에 플레이북 실행) · `process_incidents`(5건을 하나씩 처리) | **`run_playbook` 의 두 줄((1) · (2))을 직접 쓴다** |
 | `exercise1-2_run.py` | 파일을 읽어 `process_incidents` 를 부르고, 결과를 출력 · 저장하는 시작 파일 | 그대로 붙여 넣고 터미널에서 실행한다 |
 | `action_log.json` | 프로그램이 실행한 일을 한 건씩 적은 감사 기록 파일 | 실행하면 자동으로 생긴다 |
 
-**나. 인시던트 한 건을 처리하는 순서** — `run_playbook` 이 한 번 실행되면 아래 순서로 한 건을 처리합니다. 직접 쓰는 ① · ② 는 그림의 「예」 쪽(승인 대기를 기록하고 멈추는 곳)에 있습니다.
+**나. 인시던트 한 건을 처리하는 순서** — `run_playbook` 이 한 번 실행되면 아래 순서로 한 건을 처리합니다. 직접 쓰는 (1) · (2) 는 그림의 「예」 쪽(승인 대기를 기록하고 멈추는 곳)에 있습니다.
 
 <figure class="page-figure"><img src="assets/u01l03_f02.svg" alt="상태를 분류됨으로 옮긴 뒤, 승인이 자동이 아니면 승인 대기를 기록하고 멈추고, 자동이면 액션을 실행·기록하고 조치됨으로 옮깁니다"></figure>
 
@@ -88,7 +88,7 @@ source:
 | `run_playbook` | 인시던트 · 플레이북 · 연습용 시스템 · 기록 리스트 | 실행했으면 `True`, 승인 대기면 `False` (**직접 쓴다**) |
 | `process_incidents` | 인시던트 리스트 · 플레이북 리스트 · 연습용 시스템 · 기록 리스트 | 승인 대기 건의 리스트 (미리 채움) |
 
-- **직접 쓰는 곳은 두 군데**(① · ②)이고, 함수 한 개(`run_playbook`) 안의 승인 확인 부분입니다.
+- **직접 쓰는 곳은 두 군데**((1) · (2))이고, 함수 한 개(`run_playbook`) 안의 승인 확인 부분입니다.
 
 <h2>문법 상자 · 직접 쓰는 곳의 모양 (예시 값 · 읽기만 합니다)</h2>
 
@@ -118,7 +118,7 @@ def stop_here():                         # return 을 만나면 그 자리에서
 
 <h2>할 일</h2>
 
-1. `incident.py` · `playbook_runner.py` · `exercise1-2_run.py` 세 파일을 만듭니다. `incident.py` 와 실행 파일은 그대로 붙여 넣고, `playbook_runner.py` 의 `# ←` 가 있는 <mark>두 곳</mark>(① · ②)을 한 줄씩 채웁니다.
+1. `incident.py` · `playbook_runner.py` · `exercise1-2_run.py` 세 파일을 만듭니다. `incident.py` 와 실행 파일은 그대로 붙여 넣고, `playbook_runner.py` 의 `# ←` 가 있는 <mark>두 곳</mark>((1) · (2))을 한 줄씩 채웁니다.
 2. 실행해서 <mark>인시던트마다 실행 결과</mark>(단계 3), <mark>실행 전후 상태</mark>(단계 2 · 4), <mark>승인 대기</mark>(단계 5), <mark>감사 기록</mark>(단계 6)를 읽습니다.
 
 <h3><code>incident.py</code></h3>
@@ -244,7 +244,7 @@ def make_log_entry(incident, playbook, action, result):                         
 
 <h3><code>playbook_runner.py</code></h3>
 
-- **무엇인가**: 플레이북 하나를 실행하는 **프로그램의 핵심**입니다. 승인을 확인하고, 액션을 차례로 실행하고, 기록을 남깁니다. 승인을 확인하는 두 줄(① · ②)을 직접 씁니다.
+- **무엇인가**: 플레이북 하나를 실행하는 **프로그램의 핵심**입니다. 승인을 확인하고, 액션을 차례로 실행하고, 기록을 남깁니다. 승인을 확인하는 두 줄((1) · (2))을 직접 씁니다.
 - **어디에 쓰나**: 실행 파일이 인시던트 5건을 이 파일의 함수에 넘겨 처리합니다.
 
 ```python exercise
@@ -257,10 +257,10 @@ def run_playbook(incident, playbook, state, action_log):                        
     """
     change_status(incident, "분류됨")                                            # 대응을 시작하기 전에 분류됨 상태로 옮긴다
     # [승인 확인] 승인 값이 「자동」이 아니면 승인 대기를 기록하고 멈춘다
-    # ① playbook 의 "approval" 값이 "자동" 이 아니면 (if, !=)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
+    # (1) playbook 의 "approval" 값이 "자동" 이 아니면 (if, !=)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
 #|     if playbook["approval"] != "자동":
         action_log.append(make_log_entry(incident, playbook, "전체", "승인 대기"))  # 승인 대기로 기록한다
-        # ② False 를 리턴해 여기서 끝낸다 (액션을 실행하지 않는다)   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
+        # (2) False 를 리턴해 여기서 끝낸다 (액션을 실행하지 않는다)   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
 #|         return False
     # [액션 실행] 승인이 「자동」이면 액션을 차례로 실행하고 한 건씩 기록한다
     for action in playbook["actions"]:                                           # 액션을 하나씩 꺼낸다
@@ -295,13 +295,13 @@ def process_incidents(incidents, registry, state, action_log):                  
 
 | 빈칸 | 쓰는 줄 | 들여쓰기 |
 |---|---|---|
-| ① | 승인 값이 「자동」이 아니면 (`if`) | 4칸 |
-| ② | `False` 를 리턴해 끝냄 (`return`) | 8칸 |
+| (1) | 승인 값이 「자동」이 아니면 (`if`) | 4칸 |
+| (2) | `False` 를 리턴해 끝냄 (`return`) | 8칸 |
 
-- 주석 줄은 그대로 두고, **각 주석 바로 아래 줄**에 씁니다. ① 은 함수 안의 `if` 줄이라 4칸, ② 는 그 `if` 안쪽이라 바로 위 `action_log.append(…)` 줄과 같은 8칸에서 시작합니다.
-- 채우기 전에 실행하면 `IndentationError: unexpected indent` 가 나옵니다. ① 의 `if` 가 없어서 8칸으로 들여 쓴 `action_log.append(…)` 줄이 갈 곳이 없기 때문이니 정상입니다.
-- ① 확인: ① 만 쓰고 실행하면 오류 없이 끝나지만, 단계 3 에 `INC-002 seoyeon mid -> PB-002 실행 완료 (상태: 조치됨)` 가 나오고 단계 5 는 `승인 대기 0 건` 입니다. 승인 대기 기록은 남겼는데 멈추지 않고 액션까지 실행한 것입니다. ② 를 아직 안 써서 생기는 결과이니 정상입니다. 막히면: 위 문법 상자의 `playbook["approval"] != "자동"` 앞에 `if`, 끝에 `:` 를 붙입니다.
-- ② 확인: ② 까지 쓰고 실행하면 단계 3 에 `INC-002 seoyeon mid -> PB-002 승인 대기 (상태: 분류됨)` 가 나와야 합니다. 그래도 `실행 완료` 가 나오면 ② 의 들여쓰기가 8칸인지 봅니다. 막히면: `return` 뒤에 한 칸 띄우고 `False` 를 씁니다. 앞의 `change_status` 처럼 `True` · `False` 를 리턴하는 함수와 같은 모양입니다.
+- 주석 줄은 그대로 두고, **각 주석 바로 아래 줄**에 씁니다. (1) 은 함수 안의 `if` 줄이라 4칸, (2) 는 그 `if` 안쪽이라 바로 위 `action_log.append(…)` 줄과 같은 8칸에서 시작합니다.
+- 채우기 전에 실행하면 `IndentationError: unexpected indent` 가 나옵니다. (1) 의 `if` 가 없어서 8칸으로 들여 쓴 `action_log.append(…)` 줄이 갈 곳이 없기 때문이니 정상입니다.
+- (1) 확인: (1) 만 쓰고 실행하면 오류 없이 끝나지만, 단계 3 에 `INC-002 seoyeon mid -> PB-002 실행 완료 (상태: 조치됨)` 가 나오고 단계 5 는 `승인 대기 0 건` 입니다. 승인 대기 기록은 남겼는데 멈추지 않고 액션까지 실행한 것입니다. (2) 를 아직 안 써서 생기는 결과이니 정상입니다. 막히면: 위 문법 상자의 `playbook["approval"] != "자동"` 앞에 `if`, 끝에 `:` 를 붙입니다.
+- (2) 확인: (2) 까지 쓰고 실행하면 단계 3 에 `INC-002 seoyeon mid -> PB-002 승인 대기 (상태: 분류됨)` 가 나와야 합니다. 그래도 `실행 완료` 가 나오면 (2) 의 들여쓰기가 8칸인지 봅니다. 막히면: `return` 뒤에 한 칸 띄우고 `False` 를 씁니다. 앞의 `change_status` 처럼 `True` · `False` 를 리턴하는 함수와 같은 모양입니다.
 
 <h3><code>exercise1-2_run.py</code></h3>
 
@@ -357,10 +357,10 @@ for entry in action_log:                                                        
 - [ ] `exercise1-2_run.py` 를 만들고 코드 상자 내용을 붙여 넣어 저장했다
 <!-- /checklist -->
 
-2. **[VS Code]** `playbook_runner.py` 의 <mark>`# ←` 두 곳(① · ②)을 채웁니다</mark>. 위 2.1 의 그림에서 「예」 쪽을 보고 씁니다. 막히면 위 「직접 쓰는 곳」의 확인과 힌트를 봅니다.
+2. **[VS Code]** `playbook_runner.py` 의 <mark>`# ←` 두 곳((1) · (2))을 채웁니다</mark>. 위 2.1 의 그림에서 「예」 쪽을 보고 씁니다. 막히면 위 「직접 쓰는 곳」의 확인과 힌트를 봅니다.
 
 <!-- checklist -->
-- [ ] `playbook_runner.py` 를 만들어 붙여 넣고 ① · ② 를 채워 저장했다
+- [ ] `playbook_runner.py` 를 만들어 붙여 넣고 (1) · (2) 를 채워 저장했다
 <!-- /checklist -->
 
 3. **[터미널]** <mark>`pwd` 의 결과가 `soar_response` 로 끝나는지</mark> 확인하고 실행합니다.
@@ -414,9 +414,9 @@ for entry in action_log:                                                        
 
 | 하려는 일 | 코드 · 말 |
 |---|---|
-| 값이 다르면 (①) | `if playbook["approval"] != "자동":` |
+| 값이 다르면 (1) | `if playbook["approval"] != "자동":` |
 | 리스트에 추가 | `action_log.append(make_log_entry(incident, playbook, "전체", "승인 대기"))` |
-| 여기서 끝내기 (②) | `return False` |
+| 여기서 끝내기 (2) | `return False` |
 | 액션 실행하고 결과 받기 | `result = run_action(action, incident, state)` |
 | 상태 옮기기 | `change_status(incident, "조치됨")` |
 
